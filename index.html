@@ -30,6 +30,7 @@
       --green: #30d158;
       --green-soft: rgba(48, 209, 88, 0.16);
       --orange: #ff9f0a;
+      --red: #ff453a;
       --key-bg: #2c2c2e;
       --key-active: #48484a;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -56,6 +57,7 @@
       --green: #28cd41;
       --green-soft: rgba(40, 205, 65, 0.14);
       --orange: #ff9500;
+      --red: #ff3b30;
       --key-bg: #e5e5ea;
       --key-active: #d1d1d6;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
@@ -100,8 +102,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
       padding: 4px 2px;
+    }
+
+    .topbar-title {
+      min-width: 0;
     }
 
     .topbar-title h1 {
@@ -113,14 +120,53 @@
     }
 
     .topbar-subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+
+    .sync-dot.syncing {
+      background: var(--orange);
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .sync-dot.error {
+      background: var(--red);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spinning svg {
+      animation: spin 0.9s linear infinite;
     }
 
     .topbar-actions {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -979,6 +1025,26 @@
       margin-bottom: 6px;
     }
 
+    .sync-card {
+      background: var(--bg-elevated-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .sync-card-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .action-list {
       display: flex;
       flex-direction: column;
@@ -1003,7 +1069,7 @@
     }
 
     .action-row-btn.danger {
-      color: #ff453a;
+      color: var(--red);
       background: rgba(255, 69, 58, 0.12);
       border-color: rgba(255, 69, 58, 0.2);
     }
@@ -1062,9 +1128,19 @@
     <header class="topbar">
       <div class="topbar-title">
         <h1>Совместные траты</h1>
-        <div class="topbar-subtitle" id="periodSubtitle">Текущий расчёт</div>
+        <div class="topbar-subtitle">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="periodSubtitle">Подключение к облаку…</span>
+        </div>
       </div>
       <div class="topbar-actions">
+        <button class="icon-btn" id="syncBtn" aria-label="Обновить данные" title="Синхронизировать">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
         <button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Тема"></button>
         <button class="icon-btn" id="settingsBtn" aria-label="Настройки" title="Настройки">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1119,7 +1195,6 @@
         <!-- Guy Column -->
         <section class="person-col">
           <div class="avatar-ring guy" aria-hidden="true">
-            <!-- Minimalist Guy Icon -->
             <svg viewBox="0 0 48 48" fill="none">
               <circle cx="24" cy="17.5" r="8.5" fill="currentColor" opacity="0.92"/>
               <path d="M16.5 15.5C17 10.8 20.4 8.5 24.5 8.5C29 8.5 32 11 32 15C30 13.4 27.6 12.8 24.2 12.8C20.8 12.8 18.2 13.8 16.5 15.5Z" fill="var(--bg-elevated)" opacity="0.28"/>
@@ -1139,7 +1214,6 @@
         <!-- Girl Column -->
         <section class="person-col">
           <div class="avatar-ring girl" aria-hidden="true">
-            <!-- Minimalist Girl Icon -->
             <svg viewBox="0 0 48 48" fill="none">
               <path d="M13.5 22.5C13.5 13.8 18 8.5 24 8.5C30 8.5 34.5 13.8 34.5 22.5V26.5C34.5 28 33.4 29 32 29H16C14.6 29 13.5 28 13.5 26.5V22.5Z" fill="currentColor" opacity="0.35"/>
               <circle cx="24" cy="18" r="8" fill="currentColor" opacity="0.95"/>
@@ -1263,10 +1337,18 @@
   <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
-      <div class="sheet-title">Настройки и отчёт</div>
+      <div class="sheet-title">Настройки и синхронизация</div>
       <button class="close-circle" data-close-sheet aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
+    </div>
+
+    <div class="sync-card">
+      <div class="sync-card-left">
+        <span class="sync-dot" id="settingsSyncDot"></span>
+        <span id="settingsSyncText">Google Таблица подключена</span>
+      </div>
+      <button class="settle-mini-btn" id="settingsSyncNowBtn">Обновить</button>
     </div>
 
     <div class="field-group">
@@ -1280,13 +1362,13 @@
     </div>
 
     <div class="action-list">
+      <button class="action-row-btn" id="saveNamesBtn" style="background: var(--guy-soft); color: var(--guy); border-color: var(--guy-glow);">
+        <span>Сохранить имена для обоих</span>
+        <span>✓</span>
+      </button>
       <button class="action-row-btn" id="copyReportBtn">
         <span>Скопировать итог текстом</span>
         <span>↗</span>
-      </button>
-      <button class="action-row-btn" id="saveNamesBtn" style="background: var(--guy-soft); color: var(--guy); border-color: var(--guy-glow);">
-        <span>Сохранить имена</span>
-        <span>✓</span>
       </button>
       <button class="action-row-btn danger" id="clearAllBtn">
         <span>Очистить текущий счёт</span>
@@ -1301,7 +1383,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'joint_expenses_ios_v1';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxisXXZEKwDpzFzltQ3oQeu2nV7-u5YbGaXiZwUHpVlmZJbL-ewrDPshxkFj-KiX1cjcg/exec';
+    const STORAGE_KEY = 'joint_expenses_ios_cloud_v2';
+    const THEME_KEY = 'joint_expenses_ios_theme_v1';
 
     const CATEGORIES = [
       {
@@ -1363,20 +1447,27 @@
     ];
 
     const defaultState = {
-      theme: 'dark',
       names: { guy: 'Парень', girl: 'Девушка' },
       expenses: [],
       archive: []
     };
 
     let state = loadState();
+    let currentTheme = localStorage.getItem(THEME_KEY) || 'dark';
     let activeTab = 'columns';
     let modalPayer = 'guy';
     let modalCategory = 'groceries';
     let editingId = null;
     let selectedDetailId = null;
-    let calcTokens = []; // e.g. ['500', '+', '250']
+    let calcTokens = [];
     let currentInput = '0';
+
+    // Cloud Sync State
+    let syncStatus = 'syncing'; // 'ok' | 'syncing' | 'error'
+    let lastSyncTs = null;
+    let pendingWrites = 0;
+    let writeQueue = Promise.resolve();
+    let isPulling = false;
 
     function loadState() {
       try {
@@ -1384,7 +1475,6 @@
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         return {
-          theme: parsed.theme || 'dark',
           names: {
             guy: (parsed.names && parsed.names.guy) || 'Парень',
             girl: (parsed.names && parsed.names.girl) || 'Девушка'
@@ -1397,8 +1487,131 @@
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyServerPayload(data) {
+      if (!data || !data.ok) return false;
+      state = {
+        names: {
+          guy: (data.names && data.names.guy) || 'Парень',
+          girl: (data.names && data.names.girl) || 'Девушка'
+        },
+        expenses: Array.isArray(data.expenses) ? data.expenses : [],
+        archive: Array.isArray(data.archive) ? data.archive : []
+      };
+      saveLocalCache();
+      lastSyncTs = Date.now();
+      return true;
+    }
+
+    function setSyncUI(status, customNote = '') {
+      syncStatus = status;
+      const dot = document.getElementById('syncDot');
+      const sDot = document.getElementById('settingsSyncDot');
+      const syncBtn = document.getElementById('syncBtn');
+      const sText = document.getElementById('settingsSyncText');
+
+      dot.className = 'sync-dot' + (status === 'ok' ? '' : ' ' + status);
+      sDot.className = 'sync-dot' + (status === 'ok' ? '' : ' ' + status);
+      syncBtn.classList.toggle('spinning', status === 'syncing');
+
+      if (status === 'syncing') {
+        sText.textContent = customNote || 'Синхронизация с Google…';
+      } else if (status === 'error') {
+        sText.textContent = customNote || 'Нет связи с Google Таблицей';
+      } else {
+        const t = lastSyncTs
+          ? new Date(lastSyncTs).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        sText.textContent = t ? `Синхронизировано в ${t}` : 'Google Таблица подключена';
+      }
+      updateSubtitle();
+    }
+
+    function updateSubtitle() {
+      const sub = document.getElementById('periodSubtitle');
+      const count = state.expenses.length;
+      const countText = count === 0
+        ? 'Нет записей'
+        : `${count} ${declension(count, ['запись', 'записи', 'записей'])}`;
+
+      if (syncStatus === 'syncing') {
+        sub.textContent = pendingWrites > 0 ? 'Сохранение в облако…' : 'Обновление…';
+      } else if (syncStatus === 'error') {
+        sub.textContent = `${countText} · оффлайн`;
+      } else {
+        const t = lastSyncTs
+          ? new Date(lastSyncTs).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        sub.textContent = t ? `${countText} · обн. ${t}` : countText;
+      }
+    }
+
+    async function pullFromCloud(showErrorToast = false) {
+      if (isPulling || pendingWrites > 0) return;
+      isPulling = true;
+      setSyncUI('syncing');
+      try {
+        const res = await fetch(`${API_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Server error');
+        if (pendingWrites === 0) {
+          applyServerPayload(data);
+          render();
+          if (document.getElementById('settingsSheet').classList.contains('open')) {
+            renderArchive();
+          }
+        }
+        setSyncUI('ok');
+      } catch (err) {
+        setSyncUI('error');
+        if (showErrorToast) showToast('Не удалось обновить — проверь сеть');
+      } finally {
+        isPulling = false;
+      }
+    }
+
+    function pushActionToCloud(payload, successToast = '') {
+      pendingWrites++;
+      setSyncUI('syncing');
+
+      writeQueue = writeQueue.then(async () => {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Server error');
+
+          pendingWrites = Math.max(0, pendingWrites - 1);
+          if (pendingWrites === 0) {
+            applyServerPayload(data);
+            render();
+            if (document.getElementById('settingsSheet').classList.contains('open')) {
+              renderArchive();
+            }
+            setSyncUI('ok');
+          }
+          if (successToast) showToast(successToast);
+        } catch (err) {
+          pendingWrites = Math.max(0, pendingWrites - 1);
+          setSyncUI('error');
+          showToast('Ошибка отправки — нажмите обновить');
+        }
+      });
     }
 
     function fmtMoney(n) {
@@ -1428,7 +1641,7 @@
     }
 
     function applyTheme() {
-      const isLight = state.theme === 'light';
+      const isLight = currentTheme === 'light';
       document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
       document.getElementById('themeColorMeta').setAttribute('content', isLight ? '#f2f2f7' : '#000000');
       document.getElementById('themeBtn').innerHTML = isLight
@@ -1445,7 +1658,7 @@
       }
       const total = guy + girl;
       const half = total / 2;
-      const diff = (guy - girl) / 2; // >0 => girl owes guy; <0 => guy owes girl
+      const diff = (guy - girl) / 2;
       return { guy, girl, total, half, diff };
     }
 
@@ -1454,7 +1667,6 @@
       const gName = state.names.guy;
       const fName = state.names.girl;
 
-      // Names & Totals
       document.getElementById('guyNameDisplay').textContent = gName;
       document.getElementById('girlNameDisplay').textContent = fName;
       document.getElementById('payerPillGuy').textContent = gName;
@@ -1465,14 +1677,9 @@
       document.getElementById('guyTotalDisplay').textContent = fmtMoney(guy);
       document.getElementById('girlTotalDisplay').textContent = fmtMoney(girl);
 
-      const count = state.expenses.length;
-      document.getElementById('periodSubtitle').textContent = count === 0
-        ? 'Пока нет записей'
-        : `${count} ${declension(count, ['запись', 'записи', 'записей'])} в текущем счёте`;
-
+      updateSubtitle();
       document.getElementById('settleBtn').disabled = total === 0;
 
-      // Ratio bar
       const guyPct = total > 0 ? Math.round((guy / total) * 100) : 50;
       const girlPct = total > 0 ? 100 - guyPct : 50;
       document.getElementById('ratioGuy').style.width = guyPct + '%';
@@ -1480,7 +1687,6 @@
       document.getElementById('pctGuyLabel').textContent = `${gName} · ${guyPct}%`;
       document.getElementById('pctGirlLabel').textContent = `${fName} · ${girlPct}%`;
 
-      // Balance Banner
       const banner = document.getElementById('balanceBanner');
       const dot = document.getElementById('balanceDot');
       const text = document.getElementById('balanceText');
@@ -1679,7 +1885,6 @@
         calcTokens = [];
         currentInput = String(res);
       } else {
-        // Digits '0'-'9' or '00'
         if (currentInput === '0' || currentInput === '') {
           currentInput = (key === '00' || key === '0') ? '0' : key;
         } else if ((currentInput + key).length <= 8) {
@@ -1764,7 +1969,7 @@
         el.innerHTML = '<div style="font-size:13px;color:var(--text-tertiary);padding:8px 2px;">Закрытых счетов пока нет</div>';
         return;
       }
-      el.innerHTML = state.archive.slice(0, 12).map(a => `
+      el.innerHTML = state.archive.slice(0, 15).map(a => `
         <div class="archive-item">
           <div class="archive-top">
             <span>${new Date(a.closedAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
@@ -1791,9 +1996,12 @@
     }
 
     /* Event Listeners */
+    document.getElementById('syncBtn').addEventListener('click', () => pullFromCloud(true));
+    document.getElementById('settingsSyncNowBtn').addEventListener('click', () => pullFromCloud(true));
+
     document.getElementById('themeBtn').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, currentTheme);
       applyTheme();
     });
 
@@ -1801,7 +2009,6 @@
     document.getElementById('backdrop').addEventListener('click', closeAllSheets);
     document.querySelectorAll('[data-close-sheet]').forEach(btn => btn.addEventListener('click', closeAllSheets));
 
-    // Tabs
     document.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
@@ -1812,12 +2019,10 @@
       });
     });
 
-    // Open Add Modal buttons
     document.querySelectorAll('[data-open-add]').forEach(btn => {
       btn.addEventListener('click', () => openAddModal(btn.dataset.openAdd));
     });
 
-    // Delegate click on expense chips & feed items
     document.addEventListener('click', e => {
       const detailTarget = e.target.closest('[data-detail-id]');
       if (detailTarget) {
@@ -1832,7 +2037,6 @@
       }
     });
 
-    // Payer switch inside modal
     document.querySelectorAll('[data-select-payer]').forEach(btn => {
       btn.addEventListener('click', () => {
         modalPayer = btn.dataset.selectPayer;
@@ -1841,7 +2045,6 @@
       });
     });
 
-    // Keypad & quick pills
     document.querySelectorAll('[data-key]').forEach(btn => {
       btn.addEventListener('click', () => handleKey(btn.dataset.key));
     });
@@ -1849,7 +2052,7 @@
       btn.addEventListener('click', () => handleQuickAmount(Number(btn.dataset.quick)));
     });
 
-    // Submit Expense
+    // Submit Expense (Optimistic UI + Cloud Sync)
     document.getElementById('submitExpenseBtn').addEventListener('click', () => {
       const amount = evaluateCalc();
       if (amount <= 0) return;
@@ -1858,30 +2061,36 @@
       if (editingId) {
         const idx = state.expenses.findIndex(e => e.id === editingId);
         if (idx !== -1) {
-          state.expenses[idx] = {
+          const updatedItem = {
             ...state.expenses[idx],
             payer: modalPayer,
             category: modalCategory,
             amount,
             note
           };
+          state.expenses[idx] = updatedItem;
+          saveLocalCache();
+          render();
+          closeAllSheets();
+          showToast('Сохраняю изменения…');
+          pushActionToCloud({ action: 'edit', item: updatedItem }, 'Запись обновлена');
         }
-        showToast('Запись обновлена');
       } else {
-        state.expenses.push({
+        const newItem = {
           id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           payer: modalPayer,
           category: modalCategory,
           amount,
           note,
           ts: Date.now()
-        });
+        };
+        state.expenses.push(newItem);
+        saveLocalCache();
+        render();
+        closeAllSheets();
         showToast(`Внесено ${fmtMoney(amount)}`);
+        pushActionToCloud({ action: 'add', item: newItem });
       }
-
-      saveState();
-      render();
-      closeAllSheets();
     });
 
     // Detail actions
@@ -1894,18 +2103,21 @@
       const item = state.expenses.find(e => e.id === selectedDetailId);
       if (!item) return;
       item.payer = item.payer === 'guy' ? 'girl' : 'guy';
-      saveState();
+      saveLocalCache();
       render();
       closeAllSheets();
       showToast('Трата перенесена');
+      pushActionToCloud({ action: 'swap', id: item.id });
     });
 
     document.getElementById('detailDeleteBtn').addEventListener('click', () => {
-      state.expenses = state.expenses.filter(e => e.id !== selectedDetailId);
-      saveState();
+      const delId = selectedDetailId;
+      state.expenses = state.expenses.filter(e => e.id !== delId);
+      saveLocalCache();
       render();
       closeAllSheets();
       showToast('Запись удалена');
+      pushActionToCloud({ action: 'delete', id: delId });
     });
 
     // Settle / Close Period
@@ -1918,18 +2130,20 @@
       if (diff >= 1) balanceLine = `${fName} → ${gName}: ${fmtMoney(diff)}`;
       else if (diff <= -1) balanceLine = `${gName} → ${fName}: ${fmtMoney(Math.abs(diff))}`;
 
-      const ok = confirm(`Закрыть текущий счёт на ${fmtMoney(total)}?\n${balanceLine}\n\nИтог сохранится в архиве, а список обнулится.`);
+      const ok = confirm(`Закрыть текущий счёт на ${fmtMoney(total)}?\n${balanceLine}\n\nИтог сохранится в архиве у обоих, а список обнулится.`);
       if (!ok) return;
 
-      state.archive.unshift({
+      const record = {
         closedAt: Date.now(),
         total,
         summary: `${gName}: ${fmtMoney(guy)} · ${fName}: ${fmtMoney(girl)} (${balanceLine})`
-      });
+      };
+      state.archive.unshift(record);
       state.expenses = [];
-      saveState();
+      saveLocalCache();
       render();
       showToast('Счёт закрыт и сохранён в архив');
+      pushActionToCloud({ action: 'settle', record });
     });
 
     // Settings actions
@@ -1937,10 +2151,11 @@
       const g = document.getElementById('inputGuyName').value.trim() || 'Парень';
       const f = document.getElementById('inputGirlName').value.trim() || 'Девушка';
       state.names = { guy: g, girl: f };
-      saveState();
+      saveLocalCache();
       render();
       closeAllSheets();
       showToast('Имена сохранены');
+      pushActionToCloud({ action: 'names', names: state.names });
     });
 
     document.getElementById('copyReportBtn').addEventListener('click', async () => {
@@ -1972,17 +2187,29 @@
         showToast('Счёт уже пуст');
         return;
       }
-      if (!confirm('Очистить все траты без сохранения в архив?')) return;
+      if (!confirm('Очистить все траты у обоих без сохранения в архив?')) return;
       state.expenses = [];
-      saveState();
+      saveLocalCache();
       render();
       closeAllSheets();
       showToast('Текущий счёт очищен');
+      pushActionToCloud({ action: 'clear' });
     });
+
+    // Auto-sync when returning to PWA or periodically
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pullFromCloud(false);
+    });
+    window.addEventListener('focus', () => pullFromCloud(false));
+    window.addEventListener('online', () => pullFromCloud(false));
+    setInterval(() => {
+      if (document.visibilityState === 'visible') pullFromCloud(false);
+    }, 25000);
 
     // Init
     applyTheme();
     render();
+    pullFromCloud(false);
   </script>
 </body>
 </html>

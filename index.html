@@ -15,11 +15,12 @@
       --bg: #000000;
       --bg-elevated: #1c1c1e;
       --bg-elevated-2: #2c2c2e;
-      --bg-glass: rgba(28, 28, 30, 0.78);
+      --bg-elevated-3: #3a3a3c;
+      --bg-glass: rgba(28, 28, 30, 0.82);
       --border: rgba(255, 255, 255, 0.09);
       --border-subtle: rgba(255, 255, 255, 0.05);
       --text: #ffffff;
-      --text-secondary: rgba(235, 235, 245, 0.6);
+      --text-secondary: rgba(235, 235, 245, 0.62);
       --text-tertiary: rgba(235, 235, 245, 0.34);
       --guy: #0a84ff;
       --guy-soft: rgba(10, 132, 255, 0.16);
@@ -42,12 +43,13 @@
       --bg: #f2f2f7;
       --bg-elevated: #ffffff;
       --bg-elevated-2: #efeff4;
-      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-elevated-3: #e5e5ea;
+      --bg-glass: rgba(255, 255, 255, 0.86);
       --border: rgba(0, 0, 0, 0.07);
       --border-subtle: rgba(0, 0, 0, 0.04);
       --text: #000000;
-      --text-secondary: rgba(60, 60, 67, 0.62);
-      --text-tertiary: rgba(60, 60, 67, 0.34);
+      --text-secondary: rgba(60, 60, 67, 0.64);
+      --text-tertiary: rgba(60, 60, 67, 0.36);
       --guy: #007aff;
       --guy-soft: rgba(0, 122, 255, 0.12);
       --guy-glow: rgba(0, 122, 255, 0.22);
@@ -198,7 +200,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 20px 18px 18px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
       position: relative;
@@ -209,9 +211,9 @@
       content: "";
       position: absolute;
       inset: -40% -20% auto -20%;
-      height: 140px;
-      background: radial-gradient(circle at 25% 50%, var(--guy-soft), transparent 55%),
-                  radial-gradient(circle at 75% 50%, var(--girl-soft), transparent 55%);
+      height: 150px;
+      background: radial-gradient(circle at 22% 50%, var(--guy-soft), transparent 55%),
+                  radial-gradient(circle at 78% 50%, var(--girl-soft), transparent 55%);
       pointer-events: none;
     }
 
@@ -220,7 +222,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .summary-label {
@@ -232,7 +234,7 @@
     }
 
     .summary-total {
-      font-size: 36px;
+      font-size: 35px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -240,20 +242,57 @@
       margin-top: 4px;
     }
 
-    .summary-half {
-      font-size: 13px;
+    .summary-expected {
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-top: 5px;
       font-variant-numeric: tabular-nums;
+      line-height: 1.35;
     }
+
+    .summary-expected strong.guy { color: var(--guy); font-weight: 600; }
+    .summary-expected strong.girl { color: var(--girl); font-weight: 600; }
+
+    .summary-top-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .ratio-pill-btn {
+      border: 1px solid var(--guy-glow);
+      background: var(--guy-soft);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .ratio-pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .ratio-pill-btn .r-guy { color: var(--guy); }
+    .ratio-pill-btn .r-girl { color: var(--girl); }
+    .ratio-pill-btn .r-sep { color: var(--text-tertiary); font-weight: 500; }
 
     .settle-mini-btn {
       border: 1px solid var(--border);
       background: var(--bg-elevated-2);
-      color: var(--text);
-      font-size: 12px;
+      color: var(--text-secondary);
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -272,7 +311,12 @@
     /* Ratio Progress Bar */
     .ratio-wrap {
       position: relative;
-      margin-top: 16px;
+      margin-top: 15px;
+    }
+
+    .ratio-bar-outer {
+      position: relative;
+      height: 8px;
     }
 
     .ratio-bar {
@@ -298,11 +342,24 @@
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .ratio-target-mark {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--text);
+      transform: translateX(-50%);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .ratio-labels {
       display: flex;
       justify-content: space-between;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 7px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
@@ -311,7 +368,7 @@
     /* Balance Pill */
     .balance-banner {
       position: relative;
-      margin-top: 14px;
+      margin-top: 13px;
       padding: 11px 14px;
       border-radius: 16px;
       background: var(--bg-elevated-2);
@@ -397,32 +454,75 @@
       min-width: 0;
     }
 
+    .avatar-btn {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.14s ease;
+    }
+
+    .avatar-btn:active {
+      transform: scale(0.93);
+    }
+
     .avatar-ring {
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      margin-bottom: 10px;
+      overflow: hidden;
     }
 
     .avatar-ring.guy {
       background: var(--guy-soft);
       color: var(--guy);
-      box-shadow: 0 0 0 1px var(--guy-glow);
+      box-shadow: 0 0 0 2px var(--guy-glow);
     }
 
     .avatar-ring.girl {
       background: var(--girl-soft);
       color: var(--girl);
-      box-shadow: 0 0 0 1px var(--girl-glow);
+      box-shadow: 0 0 0 2px var(--girl-glow);
     }
 
     .avatar-ring svg {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .avatar-cam-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-elevated-2);
+      border: 2px solid var(--bg-elevated);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-cam-badge svg {
+      width: 12px;
+      height: 12px;
     }
 
     .person-name {
@@ -437,16 +537,23 @@
     }
 
     .person-total {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       margin-top: 3px;
-      margin-bottom: 12px;
     }
 
     .person-total.guy { color: var(--guy); }
     .person-total.girl { color: var(--girl); }
+
+    .person-plan {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      margin-bottom: 11px;
+    }
 
     .add-pill-btn {
       width: 100%;
@@ -540,16 +647,42 @@
       flex: 1;
     }
 
+    .expense-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
     .expense-chip-amount {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text);
       line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .split-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--bg-elevated-3);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .split-badge.custom {
+      background: var(--guy-soft);
+      color: var(--guy);
     }
 
     .expense-chip-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -563,6 +696,14 @@
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 14px;
+    }
+
+    .panel-hint {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding: 0 2px;
+      line-height: 1.4;
     }
 
     .feed-list {
@@ -609,6 +750,7 @@
       margin-top: 2px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
@@ -630,19 +772,24 @@
       color: var(--girl);
     }
 
+    .feed-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
     .feed-amount {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* Stats */
+    /* Stats / Categories Tab */
     .stat-row {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 10px 4px;
+      gap: 7px;
+      padding: 11px 4px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -654,32 +801,78 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .stat-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .stat-name {
       font-size: 14px;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-shares {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
     }
 
     .stat-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stat-sum {
       font-size: 14px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      text-align: right;
     }
 
     .stat-pct {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
-      margin-left: 4px;
+      display: block;
+    }
+
+    .cat-split-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .cat-split-pill.custom {
+      background: var(--guy-soft);
+      border-color: var(--guy-glow);
+      color: var(--guy);
+    }
+
+    .cat-split-pill:active {
+      transform: scale(0.92);
     }
 
     .stat-track {
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
       background: var(--bg-elevated-2);
       overflow: hidden;
@@ -688,6 +881,15 @@
     .stat-fill {
       height: 100%;
       border-radius: 999px;
+    }
+
+    .cat-section-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin: 14px 4px 6px;
     }
 
     .hidden {
@@ -727,7 +929,7 @@
       transform: translateY(105%);
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 101;
-      max-height: 92dvh;
+      max-height: 93dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -741,14 +943,14 @@
       height: 5px;
       border-radius: 999px;
       background: var(--text-tertiary);
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
     .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .sheet-title {
@@ -775,7 +977,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .payer-pill {
@@ -783,7 +985,7 @@
       background: var(--bg-elevated-2);
       color: var(--text-secondary);
       border-radius: 999px;
-      padding: 9px 12px;
+      padding: 7px 12px;
       font-size: 14px;
       font-weight: 600;
       display: flex;
@@ -806,25 +1008,33 @@
       color: var(--girl);
     }
 
+    .payer-mini-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
     /* Calculator Display */
     .calc-display {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 14px 18px;
+      border-radius: 20px;
+      padding: 12px 16px;
       text-align: right;
       margin-bottom: 12px;
     }
 
     .calc-expr {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      min-height: 18px;
+      min-height: 16px;
       font-variant-numeric: tabular-nums;
     }
 
     .calc-value {
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -834,49 +1044,54 @@
       white-space: nowrap;
     }
 
-    /* Round Expense Category Buttons */
+    /* 2-Row Horizontal Scrollable Round Category Buttons (13 items) */
     .cat-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px 8px;
-      margin-bottom: 14px;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: 74px;
+      gap: 10px 4px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      margin: 0 -4px 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .cat-grid::-webkit-scrollbar { display: none; }
 
     .cat-btn {
       background: transparent;
       border: none;
-      padding: 0;
+      padding: 0 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       color: var(--text-secondary);
+      position: relative;
     }
 
     .cat-circle {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: var(--bg-elevated-2);
       border: 2px solid transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+      position: relative;
     }
 
     .cat-circle svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
     }
 
     .cat-btn:active .cat-circle {
       transform: scale(0.9);
-    }
-
-    .cat-btn.selected {
-      color: var(--text);
     }
 
     .cat-btn.selected .cat-circle {
@@ -885,19 +1100,130 @@
     }
 
     .cat-name {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       text-align: center;
-      line-height: 1.1;
+      line-height: 1.15;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-custom-dot {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--guy);
+      border: 2px solid var(--bg-elevated);
+    }
+
+    /* Per-expense Split Picker inside Add Sheet */
+    .split-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .split-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-box-preview strong.guy { color: var(--guy); }
+    .split-box-preview strong.girl { color: var(--girl); }
+
+    .split-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .split-chips::-webkit-scrollbar { display: none; }
+
+    .split-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+
+    .split-chip.active {
+      background: var(--guy-soft);
+      border-color: var(--guy);
+      color: var(--guy);
+    }
+
+    .split-chip:active {
+      transform: scale(0.93);
+    }
+
+    .inline-slider-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slider-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .slider-readout .guy { color: var(--guy); }
+    .slider-readout .girl { color: var(--girl); }
+
+    .ios-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+      background: linear-gradient(90deg, var(--guy) 50%, var(--girl) 50%);
+    }
+
+    .ios-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
     }
 
     /* Quick Round Amount Pills */
     .quick-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 2px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .quick-row::-webkit-scrollbar { display: none; }
@@ -907,8 +1233,8 @@
       background: var(--bg-elevated-2);
       color: var(--text);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -927,12 +1253,12 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      border-radius: 16px;
-      padding: 11px 14px;
+      border-radius: 15px;
+      padding: 10px 13px;
       font-size: 15px;
       font-family: inherit;
       outline: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .note-input::placeholder {
@@ -943,17 +1269,17 @@
     .keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
     .key-btn {
-      height: 54px;
-      border-radius: 27px;
+      height: 50px;
+      border-radius: 25px;
       border: none;
       background: var(--key-bg);
       color: var(--text);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 500;
       font-family: inherit;
       display: flex;
@@ -976,7 +1302,7 @@
 
     .key-btn.muted {
       color: var(--text-secondary);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
     }
 
@@ -984,7 +1310,7 @@
       width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 15px;
+      padding: 14px;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
@@ -1010,9 +1336,161 @@
       opacity: 0.42;
     }
 
-    /* Settings & Detail Sheet elements */
-    .field-group {
+    /* Ratio Modal Specifics */
+    .ratio-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 14px;
+    }
+
+    .ratio-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .ratio-box-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .ratio-box-pct {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 2px;
+    }
+
+    .ratio-box-pct.guy { color: var(--guy); }
+    .ratio-box-pct.girl { color: var(--girl); }
+
+    .ratio-box-rub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .preset-btn {
+      flex: 1 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--guy-soft);
+      border-color: var(--guy);
+      color: var(--guy);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.94);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active {
+      transform: scale(0.9);
+    }
+
+    .ratio-preview-note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Settings & Avatar Upload Cards */
+    .avatar-settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-setting-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar-setting-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .mini-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-pill.danger {
+      color: var(--red);
+      background: rgba(255, 69, 58, 0.12);
+      border-color: rgba(255, 69, 58, 0.22);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
     }
 
     .field-label {
@@ -1123,6 +1601,9 @@
 <body>
   <div class="toast" id="toast">Готово</div>
 
+  <!-- Hidden File Input for Avatar Upload -->
+  <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
+
   <div class="app">
     <!-- Top Header -->
     <header class="topbar">
@@ -1154,18 +1635,29 @@
     <!-- Joint Account Summary Card -->
     <section class="summary-card">
       <div class="summary-top">
-        <div>
+        <div style="min-width:0">
           <div class="summary-label">Совместный счёт</div>
           <div class="summary-total" id="totalAmount">0 ₽</div>
-          <div class="summary-half" id="halfAmount">По 0 ₽ с каждого</div>
+          <div class="summary-expected" id="expectedSharesLine">Доли: 0 ₽ / 0 ₽</div>
         </div>
-        <button class="settle-mini-btn" id="settleBtn">Закрыть счёт</button>
+        <div class="summary-top-actions">
+          <button class="ratio-pill-btn" id="openGlobalRatioBtn" title="Выбрать соотношение долей">
+            <span class="r-guy" id="ratioPillGuy">50</span>
+            <span class="r-sep">/</span>
+            <span class="r-girl" id="ratioPillGirl">50</span>
+            <span style="font-size:10px;opacity:0.7">▾</span>
+          </button>
+          <button class="settle-mini-btn" id="settleBtn">Закрыть счёт</button>
+        </div>
       </div>
 
       <div class="ratio-wrap">
-        <div class="ratio-bar">
-          <div class="ratio-guy" id="ratioGuy" style="width: 50%"></div>
-          <div class="ratio-girl" id="ratioGirl" style="width: 50%"></div>
+        <div class="ratio-bar-outer">
+          <div class="ratio-bar">
+            <div class="ratio-guy" id="ratioGuy" style="width: 50%"></div>
+            <div class="ratio-girl" id="ratioGirl" style="width: 50%"></div>
+          </div>
+          <div class="ratio-target-mark" id="ratioTargetMark" style="left: 50%" title="Целевая доля"></div>
         </div>
         <div class="ratio-labels">
           <span id="pctGuyLabel">Парень · 50%</span>
@@ -1186,7 +1678,7 @@
     <nav class="segmented" role="tablist">
       <button class="seg-btn active" data-tab="columns">Двое</button>
       <button class="seg-btn" data-tab="feed">Лента</button>
-      <button class="seg-btn" data-tab="stats">Категории</button>
+      <button class="seg-btn" data-tab="stats">Статьи</button>
     </nav>
 
     <!-- Main View: Two Columns (Guy & Girl) -->
@@ -1194,15 +1686,15 @@
       <div class="columns-grid">
         <!-- Guy Column -->
         <section class="person-col">
-          <div class="avatar-ring guy" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <circle cx="24" cy="17.5" r="8.5" fill="currentColor" opacity="0.92"/>
-              <path d="M16.5 15.5C17 10.8 20.4 8.5 24.5 8.5C29 8.5 32 11 32 15C30 13.4 27.6 12.8 24.2 12.8C20.8 12.8 18.2 13.8 16.5 15.5Z" fill="var(--bg-elevated)" opacity="0.28"/>
-              <path d="M10.5 39.5C11.4 32.5 16.8 28.5 24 28.5C31.2 28.5 36.6 32.5 37.5 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <button class="avatar-btn" data-avatar-click="guy" aria-label="Сменить фото парня">
+            <div class="avatar-ring guy" id="guyAvatarSlot"></div>
+            <span class="avatar-cam-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </span>
+          </button>
           <div class="person-name" id="guyNameDisplay">Парень</div>
           <div class="person-total guy" id="guyTotalDisplay">0 ₽</div>
+          <div class="person-plan" id="guyPlanDisplay">Доля: 0 ₽</div>
           <button class="add-pill-btn guy" data-open-add="guy">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Внести
@@ -1213,15 +1705,15 @@
 
         <!-- Girl Column -->
         <section class="person-col">
-          <div class="avatar-ring girl" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <path d="M13.5 22.5C13.5 13.8 18 8.5 24 8.5C30 8.5 34.5 13.8 34.5 22.5V26.5C34.5 28 33.4 29 32 29H16C14.6 29 13.5 28 13.5 26.5V22.5Z" fill="currentColor" opacity="0.35"/>
-              <circle cx="24" cy="18" r="8" fill="currentColor" opacity="0.95"/>
-              <path d="M11 39.5C12.2 32.6 17.2 28.5 24 28.5C30.8 28.5 35.8 32.6 37 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <button class="avatar-btn" data-avatar-click="girl" aria-label="Сменить фото девушки">
+            <div class="avatar-ring girl" id="girlAvatarSlot"></div>
+            <span class="avatar-cam-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </span>
+          </button>
           <div class="person-name" id="girlNameDisplay">Девушка</div>
           <div class="person-total girl" id="girlTotalDisplay">0 ₽</div>
+          <div class="person-plan" id="girlPlanDisplay">Доля: 0 ₽</div>
           <button class="add-pill-btn girl" data-open-add="girl">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Внести
@@ -1237,8 +1729,9 @@
       <div class="feed-list" id="unifiedFeedList"></div>
     </section>
 
-    <!-- Category Stats Tab -->
+    <!-- Category Stats & Per-Category Split Tab -->
     <section id="tab-stats" class="card-panel hidden">
+      <div class="panel-hint">Нажмите на соотношение справа от любой статьи расходов, чтобы задать для неё отдельные доли парня и девушки.</div>
       <div id="statsList"></div>
     </section>
   </div>
@@ -1250,7 +1743,7 @@
   <div class="sheet" id="addSheet" role="dialog" aria-modal="true">
     <div class="sheet-grabber"></div>
     <div class="sheet-header">
-      <div class="sheet-title" id="addSheetTitle">Новая трата</div>
+      <div class="sheet-title" id="addSheetTitle">Внести трату</div>
       <button class="close-circle" data-close-sheet aria-label="Закрыть">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -1266,8 +1759,24 @@
       <div class="calc-value" id="calcValue">0 ₽</div>
     </div>
 
-    <!-- Round Category Buttons -->
+    <!-- Scrollable 2-row Round Category Buttons -->
     <div class="cat-grid" id="catGrid"></div>
+
+    <!-- Per-Expense Split Ratio Picker -->
+    <div class="split-box">
+      <div class="split-box-head">
+        <span>Деление траты</span>
+        <span class="split-box-preview" id="expenseSplitPreview">50/50</span>
+      </div>
+      <div class="split-chips" id="expenseSplitChips"></div>
+      <div class="inline-slider-wrap hidden" id="expenseCustomSliderWrap">
+        <div class="slider-readout">
+          <span class="guy" id="expSliderGuyLbl">Парень 50%</span>
+          <span class="girl" id="expSliderGirlLbl">Девушка 50%</span>
+        </div>
+        <input type="range" min="0" max="100" step="1" value="50" class="ios-range" id="expCustomSlider" />
+      </div>
+    </div>
 
     <!-- Quick Add Round Pills -->
     <div class="quick-row">
@@ -1281,7 +1790,7 @@
 
     <input type="text" class="note-input" id="noteInput" placeholder="Комментарий (необязательно)" maxlength="42" autocomplete="off" />
 
-    <!-- iOS Circular Keypad with Calculator ops -->
+    <!-- iOS Circular Keypad -->
     <div class="keypad">
       <button class="key-btn" data-key="7">7</button>
       <button class="key-btn" data-key="8">8</button>
@@ -1307,6 +1816,85 @@
     <button class="submit-btn guy" id="submitExpenseBtn" disabled>Внести</button>
   </div>
 
+  <!-- Global / Category Ratio Sheet -->
+  <div class="sheet" id="ratioSheet" role="dialog" aria-modal="true">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="ratioSheetTitle">Соотношение долей</div>
+      <button class="close-circle" data-close-sheet aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="ratio-hero">
+      <div class="ratio-box">
+        <div class="ratio-box-name" id="ratioBoxGuyName">Парень</div>
+        <div class="ratio-box-pct guy" id="ratioBoxGuyPct">50%</div>
+        <div class="ratio-box-rub" id="ratioBoxGuyRub">0 ₽</div>
+      </div>
+      <div class="ratio-box">
+        <div class="ratio-box-name" id="ratioBoxGirlName">Девушка</div>
+        <div class="ratio-box-pct girl" id="ratioBoxGirlPct">50%</div>
+        <div class="ratio-box-rub" id="ratioBoxGirlRub">0 ₽</div>
+      </div>
+    </div>
+
+    <div class="stepper-row">
+      <button class="step-btn" id="ratioMinusBtn" aria-label="Уменьшить долю парня">−</button>
+      <input type="range" min="0" max="100" step="1" value="50" class="ios-range" id="ratioSheetSlider" />
+      <button class="step-btn" id="ratioPlusBtn" aria-label="Увеличить долю парня">+</button>
+    </div>
+
+    <div class="preset-grid" id="ratioPresetGrid">
+      <button class="preset-btn" data-preset="50">50 / 50</button>
+      <button class="preset-btn" data-preset="60">60 / 40</button>
+      <button class="preset-btn" data-preset="70">70 / 30</button>
+      <button class="preset-btn" data-preset="40">40 / 60</button>
+      <button class="preset-btn" data-preset="30">30 / 70</button>
+      <button class="preset-btn" data-preset="80">80 / 20</button>
+      <button class="preset-btn" data-preset="100">100 / 0</button>
+      <button class="preset-btn" data-preset="0">0 / 100</button>
+    </div>
+
+    <div class="ratio-preview-note" id="ratioPreviewNote"></div>
+
+    <div class="action-list">
+      <button class="submit-btn guy" id="applyRatioBtn">Применить</button>
+      <button class="action-row-btn hidden" id="resetCatRatioBtn">
+        <span>Вернуть общее правило для этой статьи</span>
+        <span>↺</span>
+      </button>
+      <button class="action-row-btn hidden" id="applyToAllBtn">
+        <span>Применить ко всем тратам и статьям</span>
+        <span>✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Avatar Action Sheet -->
+  <div class="sheet" id="avatarSheet" role="dialog" aria-modal="true">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="avatarSheetTitle">Аватарка</div>
+      <button class="close-circle" data-close-sheet aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div style="display:flex;justify-content:center;margin:6px 0 16px;">
+      <div class="avatar-ring guy" id="avatarSheetPreview" style="width:96px;height:96px;"></div>
+    </div>
+    <div class="action-list">
+      <button class="action-row-btn" id="avatarChooseBtn" style="background:var(--guy-soft);color:var(--guy);border-color:var(--guy-glow);">
+        <span>Загрузить фото с телефона</span>
+        <span>+</span>
+      </button>
+      <button class="action-row-btn danger hidden" id="avatarRemoveBtn">
+        <span>Удалить фото и вернуть иконку</span>
+        <span>✕</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Expense Detail / Delete Sheet -->
   <div class="sheet" id="detailSheet" role="dialog" aria-modal="true">
     <div class="sheet-grabber"></div>
@@ -1316,10 +1904,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <div id="detailSummary" style="margin-bottom: 14px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55;"></div>
+    <div id="detailSummary" style="margin-bottom: 14px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.6;"></div>
     <div class="action-list">
       <button class="action-row-btn" id="detailEditBtn">
-        <span>Редактировать сумму или категорию</span>
+        <span>Редактировать сумму, статью или долю</span>
         <span>›</span>
       </button>
       <button class="action-row-btn" id="detailSwapBtn">
@@ -1349,6 +1937,24 @@
         <span id="settingsSyncText">Google Таблица подключена</span>
       </div>
       <button class="settle-mini-btn" id="settingsSyncNowBtn">Обновить</button>
+    </div>
+
+    <div class="field-label">Аватарки</div>
+    <div class="avatar-settings-grid">
+      <div class="avatar-setting-card">
+        <div class="avatar-ring guy" id="settingsGuyAvatar" style="width:62px;height:62px;"></div>
+        <div class="avatar-setting-actions">
+          <button class="mini-pill" data-upload-avatar="guy">Фото</button>
+          <button class="mini-pill danger hidden" id="settingsDelGuyAvatar" data-delete-avatar="guy">✕</button>
+        </div>
+      </div>
+      <div class="avatar-setting-card">
+        <div class="avatar-ring girl" id="settingsGirlAvatar" style="width:62px;height:62px;"></div>
+        <div class="avatar-setting-actions">
+          <button class="mini-pill" data-upload-avatar="girl">Фото</button>
+          <button class="mini-pill danger hidden" id="settingsDelGirlAvatar" data-delete-avatar="girl">✕</button>
+        </div>
+      </div>
     </div>
 
     <div class="field-group">
@@ -1384,27 +1990,82 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxisXXZEKwDpzFzltQ3oQeu2nV7-u5YbGaXiZwUHpVlmZJbL-ewrDPshxkFj-KiX1cjcg/exec';
-    const STORAGE_KEY = 'joint_expenses_ios_cloud_v2';
+    const STORAGE_KEY = 'joint_expenses_ios_cloud_v3';
     const THEME_KEY = 'joint_expenses_ios_theme_v1';
+
+    const DEFAULT_GUY_SVG = `<svg viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="17.5" r="8.5" fill="currentColor" opacity="0.92"/>
+      <path d="M16.5 15.5C17 10.8 20.4 8.5 24.5 8.5C29 8.5 32 11 32 15C30 13.4 27.6 12.8 24.2 12.8C20.8 12.8 18.2 13.8 16.5 15.5Z" fill="var(--bg-elevated)" opacity="0.28"/>
+      <path d="M10.5 39.5C11.4 32.5 16.8 28.5 24 28.5C31.2 28.5 36.6 32.5 37.5 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    </svg>`;
+
+    const DEFAULT_GIRL_SVG = `<svg viewBox="0 0 48 48" fill="none">
+      <path d="M13.5 22.5C13.5 13.8 18 8.5 24 8.5C30 8.5 34.5 13.8 34.5 22.5V26.5C34.5 28 33.4 29 32 29H16C14.6 29 13.5 28 13.5 26.5V22.5Z" fill="currentColor" opacity="0.35"/>
+      <circle cx="24" cy="18" r="8" fill="currentColor" opacity="0.95"/>
+      <path d="M11 39.5C12.2 32.6 17.2 28.5 24 28.5C30.8 28.5 35.8 32.6 37 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    </svg>`;
 
     const CATEGORIES = [
       {
         id: 'groceries',
         name: 'Продукты',
+        fullName: 'Продукты',
         color: '#30d158',
         bg: 'rgba(48, 209, 88, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>'
       },
       {
+        id: 'rent',
+        name: 'Квартплата',
+        fullName: 'Квартплата',
+        color: '#5e5ce6',
+        bg: 'rgba(94, 92, 230, 0.18)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"></circle><path d="M10.85 12.15L19 4"></path><path d="M18 5l2 2"></path><path d="M15 8l2 2"></path></svg>'
+      },
+      {
+        id: 'utilities',
+        name: 'Коммуналка',
+        fullName: 'Коммунальные платежи',
+        color: '#40c8e0',
+        bg: 'rgba(64, 200, 224, 0.16)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path><path d="M12 17a3 3 0 0 0 3-3"></path></svg>'
+      },
+      {
+        id: 'fuel',
+        name: 'Бензин',
+        fullName: 'Бензин',
+        color: '#ffd60a',
+        bg: 'rgba(255, 214, 10, 0.16)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"></path><path d="M15 11h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L19 5"></path><rect x="6" y="6" width="6" height="5" rx="1"></rect><line x1="2" y1="22" x2="16" y2="22"></line></svg>'
+      },
+      {
         id: 'cafe',
         name: 'Кафе',
+        fullName: 'Кафе и рестораны',
         color: '#ff9f0a',
         bg: 'rgba(255, 159, 10, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>'
       },
       {
+        id: 'flat_repair',
+        name: 'Ремонт кв.',
+        fullName: 'Ремонт квартиры',
+        color: '#ff6b35',
+        bg: 'rgba(255, 107, 53, 0.18)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="6" rx="2"></rect><path d="M17 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7a2 2 0 0 0-2 2v1"></path><rect x="8" y="15" width="4" height="6" rx="1"></rect></svg>'
+      },
+      {
+        id: 'car_repair',
+        name: 'Ремонт авто',
+        fullName: 'Ремонт авто',
+        color: '#30b0c7',
+        bg: 'rgba(48, 176, 199, 0.18)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>'
+      },
+      {
         id: 'home',
         name: 'Дом',
+        fullName: 'Дом и быт',
         color: '#0a84ff',
         bg: 'rgba(10, 132, 255, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
@@ -1412,13 +2073,23 @@
       {
         id: 'transport',
         name: 'Дорога',
+        fullName: 'Дорога и такси',
         color: '#64d2ff',
         bg: 'rgba(100, 210, 255, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>'
       },
       {
+        id: 'health',
+        name: 'Здоровье',
+        fullName: 'Здоровье',
+        color: '#ff453a',
+        bg: 'rgba(255, 69, 58, 0.16)',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
+      },
+      {
         id: 'fun',
         name: 'Отдых',
+        fullName: 'Отдых и досуг',
         color: '#bf5af2',
         bg: 'rgba(191, 90, 242, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
@@ -1426,28 +2097,28 @@
       {
         id: 'gifts',
         name: 'Подарки',
+        fullName: 'Подарки',
         color: '#ff375f',
         bg: 'rgba(255, 55, 95, 0.16)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>'
       },
       {
-        id: 'health',
-        name: 'Здоровье',
-        color: '#ff453a',
-        bg: 'rgba(255, 69, 58, 0.16)',
-        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
-      },
-      {
         id: 'other',
         name: 'Другое',
+        fullName: 'Другое',
         color: '#98989d',
         bg: 'rgba(152, 152, 157, 0.18)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>'
       }
     ];
 
+    const EXPENSE_PRESETS = [50, 70, 60, 40, 30, 100, 0];
+
     const defaultState = {
       names: { guy: 'Парень', girl: 'Девушка' },
+      avatars: { guy: '', girl: '' },
+      defaultGuyShare: 50,
+      categorySplits: {},
       expenses: [],
       archive: []
     };
@@ -1457,21 +2128,36 @@
     let activeTab = 'columns';
     let modalPayer = 'guy';
     let modalCategory = 'groceries';
+    let modalGuyShare = null; // null = auto (category split or global split), else 0..100
+    let modalCustomSliderOpen = false;
     let editingId = null;
     let selectedDetailId = null;
     let calcTokens = [];
     let currentInput = '0';
 
+    // Ratio Sheet state
+    let ratioSheetTarget = 'global'; // 'global' or category id
+    let ratioSheetVal = 50;
+
+    // Avatar upload target
+    let avatarTarget = 'guy';
+
     // Cloud Sync State
-    let syncStatus = 'syncing'; // 'ok' | 'syncing' | 'error'
+    let syncStatus = 'syncing';
     let lastSyncTs = null;
     let pendingWrites = 0;
     let writeQueue = Promise.resolve();
     let isPulling = false;
 
+    function clampPct(v, fallback = 50) {
+      const n = Number(v);
+      if (isNaN(n)) return fallback;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('joint_expenses_ios_cloud_v2');
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         return {
@@ -1479,12 +2165,34 @@
             guy: (parsed.names && parsed.names.guy) || 'Парень',
             girl: (parsed.names && parsed.names.girl) || 'Девушка'
           },
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          avatars: {
+            guy: (parsed.avatars && parsed.avatars.guy) || '',
+            girl: (parsed.avatars && parsed.avatars.girl) || ''
+          },
+          defaultGuyShare: parsed.defaultGuyShare !== undefined ? clampPct(parsed.defaultGuyShare, 50) : 50,
+          categorySplits: (parsed.categorySplits && typeof parsed.categorySplits === 'object') ? parsed.categorySplits : {},
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses.map(normalizeExpense) : [],
           archive: Array.isArray(parsed.archive) ? parsed.archive : []
         };
       } catch (e) {
         return structuredClone(defaultState);
       }
+    }
+
+    function normalizeExpense(e) {
+      let gs = null;
+      if (e.guyShare !== null && e.guyShare !== undefined && e.guyShare !== '') {
+        gs = clampPct(e.guyShare, 50);
+      }
+      return {
+        id: String(e.id),
+        payer: e.payer === 'girl' ? 'girl' : 'guy',
+        category: String(e.category || 'other'),
+        amount: Number(e.amount) || 0,
+        note: String(e.note || ''),
+        ts: Number(e.ts) || Date.now(),
+        guyShare: gs
+      };
     }
 
     function saveLocalCache() {
@@ -1495,12 +2203,25 @@
 
     function applyServerPayload(data) {
       if (!data || !data.ok) return false;
+      const nextAvatars = ('avatars' in data && data.avatars)
+        ? { guy: String(data.avatars.guy || ''), girl: String(data.avatars.girl || '') }
+        : state.avatars;
+      const nextDefaultShare = ('defaultGuyShare' in data && data.defaultGuyShare !== undefined)
+        ? clampPct(data.defaultGuyShare, 50)
+        : state.defaultGuyShare;
+      const nextCatSplits = ('categorySplits' in data && data.categorySplits && typeof data.categorySplits === 'object')
+        ? data.categorySplits
+        : state.categorySplits;
+
       state = {
         names: {
           guy: (data.names && data.names.guy) || 'Парень',
           girl: (data.names && data.names.girl) || 'Девушка'
         },
-        expenses: Array.isArray(data.expenses) ? data.expenses : [],
+        avatars: nextAvatars,
+        defaultGuyShare: nextDefaultShare,
+        categorySplits: nextCatSplits,
+        expenses: Array.isArray(data.expenses) ? data.expenses.map(normalizeExpense) : [],
         archive: Array.isArray(data.archive) ? data.archive : []
       };
       saveLocalCache();
@@ -1568,6 +2289,7 @@
           applyServerPayload(data);
           render();
           if (document.getElementById('settingsSheet').classList.contains('open')) {
+            renderSettingsAvatars();
             renderArchive();
           }
         }
@@ -1601,6 +2323,7 @@
             applyServerPayload(data);
             render();
             if (document.getElementById('settingsSheet').classList.contains('open')) {
+              renderSettingsAvatars();
               renderArchive();
             }
             setSyncUI('ok');
@@ -1632,12 +2355,87 @@
       return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
     }
 
+    // Effective Guy Share % for a category (category override or global default)
+    function getCategoryGuyShare(catId) {
+      if (state.categorySplits && state.categorySplits[catId] !== undefined && state.categorySplits[catId] !== null) {
+        return clampPct(state.categorySplits[catId], state.defaultGuyShare);
+      }
+      return state.defaultGuyShare;
+    }
+
+    // Effective Guy Share % for an expense entry
+    function getEffectiveGuyShare(item) {
+      if (item.guyShare !== null && item.guyShare !== undefined) {
+        return clampPct(item.guyShare, state.defaultGuyShare);
+      }
+      return getCategoryGuyShare(item.category);
+    }
+
+    function isCustomSplitForItem(item) {
+      if (item.guyShare !== null && item.guyShare !== undefined) return true;
+      if (state.categorySplits && state.categorySplits[item.category] !== undefined) return true;
+      return false;
+    }
+
+    function computeTotals(overrideGlobalShare = null, overrideAll = false) {
+      let guyPaid = 0;
+      let girlPaid = 0;
+      let guyExpected = 0;
+      let girlExpected = 0;
+      let customCount = 0;
+
+      for (const item of state.expenses) {
+        if (item.payer === 'guy') guyPaid += item.amount;
+        else girlPaid += item.amount;
+
+        let gs;
+        if (overrideAll && overrideGlobalShare !== null) {
+          gs = overrideGlobalShare;
+        } else if (item.guyShare !== null && item.guyShare !== undefined) {
+          gs = clampPct(item.guyShare, state.defaultGuyShare);
+          customCount++;
+        } else if (state.categorySplits && state.categorySplits[item.category] !== undefined) {
+          gs = clampPct(state.categorySplits[item.category], state.defaultGuyShare);
+          customCount++;
+        } else {
+          gs = overrideGlobalShare !== null ? overrideGlobalShare : state.defaultGuyShare;
+        }
+
+        const gExp = item.amount * (gs / 100);
+        guyExpected += gExp;
+        girlExpected += (item.amount - gExp);
+      }
+
+      const total = guyPaid + girlPaid;
+      const diff = guyPaid - guyExpected; // >0 => girl owes guy; <0 => guy owes girl
+      const effectiveGuyPct = total > 0 ? Math.round((guyExpected / total) * 100) : (overrideGlobalShare !== null ? overrideGlobalShare : state.defaultGuyShare);
+
+      return { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, customCount, effectiveGuyPct };
+    }
+
+    function renderAvatarContent(who) {
+      const src = state.avatars && state.avatars[who];
+      if (src) {
+        return `<img src="${src}" alt="${escapeHtml(state.names[who])}" />`;
+      }
+      return who === 'guy' ? DEFAULT_GUY_SVG : DEFAULT_GIRL_SVG;
+    }
+
+    function renderPayerPillContent(who) {
+      const src = state.avatars && state.avatars[who];
+      const name = escapeHtml(state.names[who]);
+      if (src) {
+        return `<img class="payer-mini-avatar" src="${src}" alt="" /><span>${name}</span>`;
+      }
+      return `<span>${name}</span>`;
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function applyTheme() {
@@ -1649,44 +2447,50 @@
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
     }
 
-    function computeTotals() {
-      let guy = 0;
-      let girl = 0;
-      for (const item of state.expenses) {
-        if (item.payer === 'guy') guy += item.amount;
-        else girl += item.amount;
-      }
-      const total = guy + girl;
-      const half = total / 2;
-      const diff = (guy - girl) / 2;
-      return { guy, girl, total, half, diff };
-    }
-
     function render() {
-      const { guy, girl, total, half, diff } = computeTotals();
+      const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, customCount, effectiveGuyPct } = computeTotals();
       const gName = state.names.guy;
       const fName = state.names.girl;
+      const defG = state.defaultGuyShare;
+      const defF = 100 - defG;
 
+      // Avatars
+      document.getElementById('guyAvatarSlot').innerHTML = renderAvatarContent('guy');
+      document.getElementById('girlAvatarSlot').innerHTML = renderAvatarContent('girl');
+
+      // Names & Totals
       document.getElementById('guyNameDisplay').textContent = gName;
       document.getElementById('girlNameDisplay').textContent = fName;
-      document.getElementById('payerPillGuy').textContent = gName;
-      document.getElementById('payerPillGirl').textContent = fName;
+      document.getElementById('payerPillGuy').innerHTML = renderPayerPillContent('guy');
+      document.getElementById('payerPillGirl').innerHTML = renderPayerPillContent('girl');
 
       document.getElementById('totalAmount').textContent = fmtMoney(total);
-      document.getElementById('halfAmount').textContent = `По ${fmtMoney(half)} с каждого`;
-      document.getElementById('guyTotalDisplay').textContent = fmtMoney(guy);
-      document.getElementById('girlTotalDisplay').textContent = fmtMoney(girl);
+      document.getElementById('expectedSharesLine').innerHTML =
+        `К оплате: <strong class="guy">${fmtMoney(guyExpected)}</strong> · <strong class="girl">${fmtMoney(girlExpected)}</strong>`;
+
+      // Top Ratio Pill
+      const hasAnyCustom = customCount > 0 || Object.keys(state.categorySplits || {}).length > 0;
+      document.getElementById('ratioPillGuy').textContent = hasAnyCustom && total > 0 ? effectiveGuyPct : defG;
+      document.getElementById('ratioPillGirl').textContent = hasAnyCustom && total > 0 ? (100 - effectiveGuyPct) : defF;
+
+      document.getElementById('guyTotalDisplay').textContent = fmtMoney(guyPaid);
+      document.getElementById('girlTotalDisplay').textContent = fmtMoney(girlPaid);
+      document.getElementById('guyPlanDisplay').textContent = `Доля: ${fmtMoney(guyExpected)}`;
+      document.getElementById('girlPlanDisplay').textContent = `Доля: ${fmtMoney(girlExpected)}`;
 
       updateSubtitle();
       document.getElementById('settleBtn').disabled = total === 0;
 
-      const guyPct = total > 0 ? Math.round((guy / total) * 100) : 50;
-      const girlPct = total > 0 ? 100 - guyPct : 50;
-      document.getElementById('ratioGuy').style.width = guyPct + '%';
-      document.getElementById('ratioGirl').style.width = girlPct + '%';
-      document.getElementById('pctGuyLabel').textContent = `${gName} · ${guyPct}%`;
-      document.getElementById('pctGirlLabel').textContent = `${fName} · ${girlPct}%`;
+      // Paid Ratio Bar + Target Marker
+      const paidGuyPct = total > 0 ? Math.round((guyPaid / total) * 100) : defG;
+      const paidGirlPct = total > 0 ? 100 - paidGuyPct : defF;
+      document.getElementById('ratioGuy').style.width = paidGuyPct + '%';
+      document.getElementById('ratioGirl').style.width = paidGirlPct + '%';
+      document.getElementById('ratioTargetMark').style.left = effectiveGuyPct + '%';
+      document.getElementById('pctGuyLabel').textContent = `${gName} · факт ${paidGuyPct}% (доля ${effectiveGuyPct}%)`;
+      document.getElementById('pctGirlLabel').textContent = `${fName} · ${paidGirlPct}% (${100 - effectiveGuyPct}%)`;
 
+      // Balance Banner
       const banner = document.getElementById('balanceBanner');
       const dot = document.getElementById('balanceDot');
       const text = document.getElementById('balanceText');
@@ -1695,7 +2499,7 @@
       if (Math.abs(diff) < 1) {
         banner.className = 'balance-banner even';
         dot.style.background = 'var(--green)';
-        text.textContent = total === 0 ? 'Добавьте первую трату' : 'В расчёте — баланс ровный';
+        text.textContent = total === 0 ? 'Добавьте первую трату' : 'В расчёте — доли совпали';
         amount.textContent = '0 ₽';
       } else if (diff > 0) {
         banner.className = 'balance-banner';
@@ -1730,6 +2534,8 @@
       }
       el.innerHTML = items.map(item => {
         const cat = getCategory(item.category);
+        const gs = getEffectiveGuyShare(item);
+        const showBadge = gs !== state.defaultGuyShare || item.guyShare !== null;
         const subtitle = item.note ? escapeHtml(item.note) : `${cat.name} · ${fmtDateShort(item.ts)}`;
         return `
           <button class="expense-chip" data-detail-id="${item.id}">
@@ -1737,7 +2543,10 @@
               ${cat.icon}
             </span>
             <span class="expense-chip-info">
-              <div class="expense-chip-amount">${fmtMoney(item.amount)}</div>
+              <div class="expense-chip-top">
+                <span class="expense-chip-amount">${fmtMoney(item.amount)}</span>
+                ${showBadge ? `<span class="split-badge custom">${gs}/${100 - gs}</span>` : ''}
+              </div>
               <div class="expense-chip-meta">${subtitle}</div>
             </span>
           </button>
@@ -1755,7 +2564,9 @@
       el.innerHTML = items.map(item => {
         const cat = getCategory(item.category);
         const whoName = item.payer === 'guy' ? state.names.guy : state.names.girl;
-        const title = item.note ? `${cat.name} · ${escapeHtml(item.note)}` : cat.name;
+        const title = item.note ? `${cat.fullName} · ${escapeHtml(item.note)}` : cat.fullName;
+        const gs = getEffectiveGuyShare(item);
+        const isCustom = isCustomSplitForItem(item);
         return `
           <div class="feed-item" data-detail-id="${item.id}">
             <div class="feed-left">
@@ -1766,11 +2577,14 @@
                 <div class="feed-title">${title}</div>
                 <div class="feed-sub">
                   <span class="who-tag ${item.payer}">${escapeHtml(whoName)}</span>
+                  <span class="split-badge ${isCustom ? 'custom' : ''}">${gs}/${100 - gs}</span>
                   <span>${fmtDateShort(item.ts)}</span>
                 </div>
               </div>
             </div>
-            <div class="feed-amount">${fmtMoney(item.amount)}</div>
+            <div class="feed-right">
+              <div class="feed-amount">${fmtMoney(item.amount)}</div>
+            </div>
           </div>
         `;
       }).join('');
@@ -1778,47 +2592,125 @@
 
     function renderStats(total) {
       const el = document.getElementById('statsList');
-      if (total === 0) {
-        el.innerHTML = '<div class="col-empty" style="padding: 28px 10px;">Статистика по категориям появится после первых трат.</div>';
-        return;
+      const byCat = {};
+      for (const cat of CATEGORIES) {
+        byCat[cat.id] = { amount: 0, guyExp: 0, girlExp: 0, count: 0 };
       }
-      const sums = {};
       for (const item of state.expenses) {
-        sums[item.category] = (sums[item.category] || 0) + item.amount;
+        const key = byCat[item.category] ? item.category : 'other';
+        const gs = getEffectiveGuyShare(item);
+        const gExp = item.amount * (gs / 100);
+        byCat[key].amount += item.amount;
+        byCat[key].guyExp += gExp;
+        byCat[key].girlExp += (item.amount - gExp);
+        byCat[key].count++;
       }
-      const rows = Object.entries(sums)
-        .map(([catId, amount]) => ({ cat: getCategory(catId), amount }))
-        .sort((a, b) => b.amount - a.amount);
 
-      el.innerHTML = rows.map(r => {
-        const pct = Math.round((r.amount / total) * 100);
+      const activeCats = CATEGORIES.filter(c => byCat[c.id].amount > 0)
+        .sort((a, b) => byCat[b.id].amount - byCat[a.id].amount);
+      const emptyCats = CATEGORIES.filter(c => byCat[c.id].amount === 0);
+
+      const renderRow = (cat, withBar) => {
+        const st = byCat[cat.id];
+        const hasCatRule = state.categorySplits && state.categorySplits[cat.id] !== undefined;
+        const ruleShare = hasCatRule ? clampPct(state.categorySplits[cat.id], state.defaultGuyShare) : state.defaultGuyShare;
+        const pillText = hasCatRule ? `${ruleShare}/${100 - ruleShare}` : `Общ. ${ruleShare}/${100 - ruleShare}`;
+        const pct = total > 0 ? Math.round((st.amount / total) * 100) : 0;
+
         return `
           <div class="stat-row">
             <div class="stat-top">
               <div class="stat-left">
-                <span class="cat-circle-sm" style="background:${r.cat.bg};color:${r.cat.color}">${r.cat.icon}</span>
-                <span>${r.cat.name}</span>
+                <span class="cat-circle-sm" style="background:${cat.bg};color:${cat.color}">${cat.icon}</span>
+                <div style="min-width:0">
+                  <div class="stat-name">${cat.fullName}</div>
+                  ${st.amount > 0
+                    ? `<div class="stat-shares">${escapeHtml(state.names.guy)}: ${fmtMoney(st.guyExp)} · ${escapeHtml(state.names.girl)}: ${fmtMoney(st.girlExp)}</div>`
+                    : `<div class="stat-shares">Нет трат в этом счёте</div>`
+                  }
+                </div>
               </div>
-              <div class="stat-right">${fmtMoney(r.amount)} <span class="stat-pct">${pct}%</span></div>
+              <div class="stat-right">
+                ${st.amount > 0 ? `<div class="stat-sum">${fmtMoney(st.amount)}<span class="stat-pct">${pct}%</span></div>` : ''}
+                <button class="cat-split-pill ${hasCatRule ? 'custom' : ''}" data-open-cat-ratio="${cat.id}">${pillText}</button>
+              </div>
             </div>
-            <div class="stat-track">
-              <div class="stat-fill" style="width:${pct}%; background:${r.cat.color}"></div>
-            </div>
+            ${withBar ? `<div class="stat-track"><div class="stat-fill" style="width:${pct}%; background:${cat.color}"></div></div>` : ''}
           </div>
         `;
-      }).join('');
+      };
+
+      let html = '';
+      if (activeCats.length > 0) {
+        html += activeCats.map(c => renderRow(c, true)).join('');
+      }
+      if (emptyCats.length > 0) {
+        if (activeCats.length > 0) {
+          html += `<div class="cat-section-label">Остальные статьи расходов</div>`;
+        }
+        html += emptyCats.map(c => renderRow(c, false)).join('');
+      }
+      el.innerHTML = html;
     }
 
     function renderCategoryGrid() {
       const grid = document.getElementById('catGrid');
-      grid.innerHTML = CATEGORIES.map(cat => `
-        <button type="button" class="cat-btn ${cat.id === modalCategory ? 'selected' : ''}" data-cat="${cat.id}" style="color:${cat.id === modalCategory ? cat.color : ''}">
-          <span class="cat-circle" style="background:${cat.id === modalCategory ? cat.bg : 'var(--bg-elevated-2)'}; color:${cat.color}">
-            ${cat.icon}
-          </span>
-          <span class="cat-name" style="color:${cat.id === modalCategory ? 'var(--text)' : 'var(--text-secondary)'}">${cat.name}</span>
-        </button>
-      `).join('');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const hasRule = state.categorySplits && state.categorySplits[cat.id] !== undefined;
+        return `
+          <button type="button" class="cat-btn ${cat.id === modalCategory ? 'selected' : ''}" data-cat="${cat.id}" style="color:${cat.id === modalCategory ? cat.color : ''}">
+            <span class="cat-circle" style="background:${cat.id === modalCategory ? cat.bg : 'var(--bg-elevated-2)'}; color:${cat.color}">
+              ${cat.icon}
+              ${hasRule ? '<span class="cat-custom-dot"></span>' : ''}
+            </span>
+            <span class="cat-name" style="color:${cat.id === modalCategory ? 'var(--text)' : 'var(--text-secondary)'}">${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateRangeBackground(sliderEl, val) {
+      sliderEl.style.background = `linear-gradient(90deg, var(--guy) ${val}%, var(--girl) ${val}%)`;
+    }
+
+    function renderExpenseSplitUI() {
+      const catDefault = getCategoryGuyShare(modalCategory);
+      const effectiveShare = modalGuyShare !== null ? modalGuyShare : catDefault;
+      const amount = evaluateCalc();
+      const gRub = amount * (effectiveShare / 100);
+      const fRub = amount - gRub;
+
+      const previewEl = document.getElementById('expenseSplitPreview');
+      if (amount > 0) {
+        previewEl.innerHTML = `<strong class="guy">${effectiveShare}% (${fmtMoney(gRub)})</strong> / <strong class="girl">${100 - effectiveShare}% (${fmtMoney(fRub)})</strong>`;
+      } else {
+        previewEl.innerHTML = `<strong class="guy">${effectiveShare}%</strong> / <strong class="girl">${100 - effectiveShare}%</strong>`;
+      }
+
+      const chipsEl = document.getElementById('expenseSplitChips');
+      const isPreset = modalGuyShare !== null && EXPENSE_PRESETS.includes(modalGuyShare);
+      const isCustomOther = modalGuyShare !== null && !isPreset;
+
+      const autoLabel = (state.categorySplits && state.categorySplits[modalCategory] !== undefined)
+        ? `Статья (${catDefault}/${100 - catDefault})`
+        : `Общее (${catDefault}/${100 - catDefault})`;
+
+      let chipsHtml = `<button type="button" class="split-chip ${modalGuyShare === null && !modalCustomSliderOpen ? 'active' : ''}" data-exp-split="auto">${autoLabel}</button>`;
+      for (const p of EXPENSE_PRESETS) {
+        chipsHtml += `<button type="button" class="split-chip ${modalGuyShare === p && !modalCustomSliderOpen ? 'active' : ''}" data-exp-split="${p}">${p}/${100 - p}</button>`;
+      }
+      chipsHtml += `<button type="button" class="split-chip ${modalCustomSliderOpen || isCustomOther ? 'active' : ''}" data-exp-split="custom">${isCustomOther ? `${modalGuyShare}/${100 - modalGuyShare}` : 'Своё…'}</button>`;
+      chipsEl.innerHTML = chipsHtml;
+
+      const wrap = document.getElementById('expenseCustomSliderWrap');
+      wrap.classList.toggle('hidden', !modalCustomSliderOpen);
+      if (modalCustomSliderOpen) {
+        const slider = document.getElementById('expCustomSlider');
+        slider.value = effectiveShare;
+        updateRangeBackground(slider, effectiveShare);
+        document.getElementById('expSliderGuyLbl').textContent = `${state.names.guy} ${effectiveShare}%`;
+        document.getElementById('expSliderGirlLbl').textContent = `${state.names.girl} ${100 - effectiveShare}%`;
+      }
     }
 
     /* Calculator Logic */
@@ -1852,6 +2744,8 @@
       submitBtn.textContent = editingId
         ? (total > 0 ? `Сохранить · ${fmtMoney(total)}` : 'Сохранить')
         : (total > 0 ? `Внести · ${fmtMoney(total)}` : 'Внести');
+
+      renderExpenseSplitUI();
     }
 
     function handleKey(key) {
@@ -1901,6 +2795,151 @@
       updateCalcDisplay();
     }
 
+    /* Ratio Sheet Logic (Global OR Per-Category) */
+    function openRatioSheet(target = 'global') {
+      ratioSheetTarget = target;
+      if (target === 'global') {
+        ratioSheetVal = state.defaultGuyShare;
+        document.getElementById('ratioSheetTitle').textContent = 'Общее соотношение долей';
+      } else {
+        const cat = getCategory(target);
+        ratioSheetVal = getCategoryGuyShare(target);
+        document.getElementById('ratioSheetTitle').textContent = `Доли · ${cat.fullName}`;
+      }
+      updateRatioSheetUI();
+      openSheet('ratioSheet');
+    }
+
+    function updateRatioSheetUI() {
+      const gVal = clampPct(ratioSheetVal, 50);
+      const fVal = 100 - gVal;
+      const gName = state.names.guy;
+      const fName = state.names.girl;
+
+      document.getElementById('ratioBoxGuyName').textContent = gName;
+      document.getElementById('ratioBoxGirlName').textContent = fName;
+      document.getElementById('ratioBoxGuyPct').textContent = `${gVal}%`;
+      document.getElementById('ratioBoxGirlPct').textContent = `${fVal}%`;
+
+      const slider = document.getElementById('ratioSheetSlider');
+      slider.value = gVal;
+      updateRangeBackground(slider, gVal);
+
+      document.querySelectorAll('#ratioPresetGrid .preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.preset) === gVal);
+      });
+
+      const resetCatBtn = document.getElementById('resetCatRatioBtn');
+      const applyAllBtn = document.getElementById('applyToAllBtn');
+      const noteEl = document.getElementById('ratioPreviewNote');
+
+      if (ratioSheetTarget === 'global') {
+        resetCatBtn.classList.add('hidden');
+        const sim = computeTotals(gVal, false);
+        document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(sim.guyExpected);
+        document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(sim.girlExpected);
+
+        let transferLine = 'Баланс ровный (0 ₽)';
+        if (sim.diff >= 1) transferLine = `${fName} → ${gName}: ${fmtMoney(sim.diff)}`;
+        else if (sim.diff <= -1) transferLine = `${gName} → ${fName}: ${fmtMoney(Math.abs(sim.diff))}`;
+
+        const hasOverrides = sim.customCount > 0 || Object.keys(state.categorySplits || {}).length > 0;
+        applyAllBtn.classList.toggle('hidden', !hasOverrides);
+
+        noteEl.innerHTML = sim.total > 0
+          ? `Итог при счёте <strong>${fmtMoney(sim.total)}</strong>: ${escapeHtml(transferLine)}${hasOverrides ? '<br><span style="opacity:0.75">Статьи и траты с личными долями сохранят свои правила.</span>' : ''}`
+          : `Все новые траты по умолчанию будут делиться <strong>${gVal}% / ${fVal}%</strong>.`;
+      } else {
+        applyAllBtn.classList.add('hidden');
+        const hasCatRule = state.categorySplits && state.categorySplits[ratioSheetTarget] !== undefined;
+        resetCatBtn.classList.toggle('hidden', !hasCatRule);
+
+        const catExpenses = state.expenses.filter(e => e.category === ratioSheetTarget);
+        const catTotal = catExpenses.reduce((s, e) => s + e.amount, 0);
+        const catGuyRub = catTotal * (gVal / 100);
+        const catGirlRub = catTotal - catGuyRub;
+        document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(catGuyRub);
+        document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(catGirlRub);
+
+        const cat = getCategory(ratioSheetTarget);
+        noteEl.innerHTML = catTotal > 0
+          ? `По статье «<strong>${cat.fullName}</strong>» внесено ${fmtMoney(catTotal)}. Расчёт: ${escapeHtml(gName)} — ${fmtMoney(catGuyRub)}, ${escapeHtml(fName)} — ${fmtMoney(catGirlRub)}.`
+          : `Для статьи «<strong>${cat.fullName}</strong>» по умолчанию будет применяться соотношение <strong>${gVal}% / ${fVal}%</strong>.`;
+      }
+    }
+
+    /* Avatar Compression & Upload */
+    function openAvatarSheet(who) {
+      avatarTarget = who;
+      const name = state.names[who];
+      document.getElementById('avatarSheetTitle').textContent = `Фото · ${name}`;
+      const prev = document.getElementById('avatarSheetPreview');
+      prev.className = `avatar-ring ${who}`;
+      prev.innerHTML = renderAvatarContent(who);
+      const hasPhoto = Boolean(state.avatars && state.avatars[who]);
+      document.getElementById('avatarRemoveBtn').classList.toggle('hidden', !hasPhoto);
+      openSheet('avatarSheet');
+    }
+
+    function triggerAvatarPick(who) {
+      avatarTarget = who;
+      const input = document.getElementById('avatarFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    function compressAvatarFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode error'));
+          img.onload = () => {
+            const targetSize = 160;
+            const canvas = document.createElement('canvas');
+            canvas.width = targetSize;
+            canvas.height = targetSize;
+            const ctx = canvas.getContext('2d');
+
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+
+            ctx.fillStyle = '#1c1c1e';
+            ctx.fillRect(0, 0, targetSize, targetSize);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.74);
+            if (dataUrl.length > 42000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.56);
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setAvatar(who, dataUrl) {
+      if (!state.avatars) state.avatars = { guy: '', girl: '' };
+      state.avatars[who] = dataUrl || '';
+      saveLocalCache();
+      render();
+      renderSettingsAvatars();
+      closeAllSheets();
+      showToast(dataUrl ? 'Аватарка обновлена' : 'Фото удалено');
+      pushActionToCloud({ action: 'avatar', who, dataUrl: dataUrl || '' });
+    }
+
+    function renderSettingsAvatars() {
+      document.getElementById('settingsGuyAvatar').innerHTML = renderAvatarContent('guy');
+      document.getElementById('settingsGirlAvatar').innerHTML = renderAvatarContent('girl');
+      document.getElementById('settingsDelGuyAvatar').classList.toggle('hidden', !(state.avatars && state.avatars.guy));
+      document.getElementById('settingsDelGirlAvatar').classList.toggle('hidden', !(state.avatars && state.avatars.girl));
+    }
+
     /* Sheets Management */
     function openSheet(id) {
       closeAllSheets();
@@ -1917,6 +2956,8 @@
     function openAddModal(payer, existingItem = null) {
       modalPayer = existingItem ? existingItem.payer : payer;
       modalCategory = existingItem ? existingItem.category : 'groceries';
+      modalGuyShare = existingItem ? existingItem.guyShare : null;
+      modalCustomSliderOpen = modalGuyShare !== null && !EXPENSE_PRESETS.includes(modalGuyShare);
       editingId = existingItem ? existingItem.id : null;
       calcTokens = [];
       currentInput = existingItem ? String(existingItem.amount) : '0';
@@ -1942,14 +2983,18 @@
       const cat = getCategory(item.category);
       const who = item.payer === 'guy' ? state.names.guy : state.names.girl;
       const other = item.payer === 'guy' ? state.names.girl : state.names.guy;
+      const gs = getEffectiveGuyShare(item);
+      const gRub = item.amount * (gs / 100);
+      const fRub = item.amount - gRub;
       const fullDate = new Date(item.ts).toLocaleString('ru-RU', {
         day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
       });
 
       document.getElementById('detailTitle').textContent = fmtMoney(item.amount);
       document.getElementById('detailSummary').innerHTML = `
-        <div><strong style="color:var(--text)">${cat.name}</strong>${item.note ? ' · ' + escapeHtml(item.note) : ''}</div>
+        <div><strong style="color:var(--text)">${cat.fullName}</strong>${item.note ? ' · ' + escapeHtml(item.note) : ''}</div>
         <div>Оплатил(а): <strong style="color:var(--text)">${escapeHtml(who)}</strong></div>
+        <div>Доли <strong style="color:var(--text)">${gs}/${100 - gs}</strong> · ${escapeHtml(state.names.guy)}: ${fmtMoney(gRub)}, ${escapeHtml(state.names.girl)}: ${fmtMoney(fRub)}</div>
         <div>${fullDate}</div>
       `;
       document.getElementById('detailSwapText').textContent = `Перенести на «${other}»`;
@@ -1959,6 +3004,7 @@
     function openSettingsModal() {
       document.getElementById('inputGuyName').value = state.names.guy;
       document.getElementById('inputGirlName').value = state.names.girl;
+      renderSettingsAvatars();
       renderArchive();
       openSheet('settingsSheet');
     }
@@ -1998,6 +3044,7 @@
     /* Event Listeners */
     document.getElementById('syncBtn').addEventListener('click', () => pullFromCloud(true));
     document.getElementById('settingsSyncNowBtn').addEventListener('click', () => pullFromCloud(true));
+    document.getElementById('openGlobalRatioBtn').addEventListener('click', () => openRatioSheet('global'));
 
     document.getElementById('themeBtn').addEventListener('click', () => {
       currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -2023,7 +3070,39 @@
       btn.addEventListener('click', () => openAddModal(btn.dataset.openAdd));
     });
 
+    document.querySelectorAll('[data-avatar-click]').forEach(btn => {
+      btn.addEventListener('click', () => openAvatarSheet(btn.dataset.avatarClick));
+    });
+
+    document.getElementById('avatarChooseBtn').addEventListener('click', () => triggerAvatarPick(avatarTarget));
+    document.getElementById('avatarRemoveBtn').addEventListener('click', () => setAvatar(avatarTarget, ''));
+
+    document.querySelectorAll('[data-upload-avatar]').forEach(btn => {
+      btn.addEventListener('click', () => triggerAvatarPick(btn.dataset.uploadAvatar));
+    });
+    document.querySelectorAll('[data-delete-avatar]').forEach(btn => {
+      btn.addEventListener('click', () => setAvatar(btn.dataset.deleteAvatar, ''));
+    });
+
+    document.getElementById('avatarFileInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        showToast('Обработка фото…');
+        const dataUrl = await compressAvatarFile(file);
+        setAvatar(avatarTarget, dataUrl);
+      } catch (err) {
+        showToast('Не удалось загрузить фото');
+      }
+    });
+
+    // Delegated clicks
     document.addEventListener('click', e => {
+      const catRatioBtn = e.target.closest('[data-open-cat-ratio]');
+      if (catRatioBtn) {
+        openRatioSheet(catRatioBtn.dataset.openCatRatio);
+        return;
+      }
       const detailTarget = e.target.closest('[data-detail-id]');
       if (detailTarget) {
         openDetailModal(detailTarget.dataset.detailId);
@@ -2033,10 +3112,98 @@
       if (catTarget) {
         modalCategory = catTarget.dataset.cat;
         renderCategoryGrid();
+        renderExpenseSplitUI();
+        return;
+      }
+      const expSplitBtn = e.target.closest('[data-exp-split]');
+      if (expSplitBtn) {
+        const val = expSplitBtn.dataset.expSplit;
+        if (val === 'auto') {
+          modalGuyShare = null;
+          modalCustomSliderOpen = false;
+        } else if (val === 'custom') {
+          if (modalGuyShare === null) modalGuyShare = getCategoryGuyShare(modalCategory);
+          modalCustomSliderOpen = !modalCustomSliderOpen;
+        } else {
+          modalGuyShare = clampPct(val, 50);
+          modalCustomSliderOpen = false;
+        }
+        renderExpenseSplitUI();
         return;
       }
     });
 
+    // Inline custom slider inside Add Sheet
+    document.getElementById('expCustomSlider').addEventListener('input', e => {
+      modalGuyShare = clampPct(e.target.value, 50);
+      renderExpenseSplitUI();
+    });
+
+    // Ratio Sheet controls
+    document.getElementById('ratioSheetSlider').addEventListener('input', e => {
+      ratioSheetVal = clampPct(e.target.value, 50);
+      updateRatioSheetUI();
+    });
+    document.getElementById('ratioMinusBtn').addEventListener('click', () => {
+      ratioSheetVal = Math.max(0, ratioSheetVal - 1);
+      updateRatioSheetUI();
+    });
+    document.getElementById('ratioPlusBtn').addEventListener('click', () => {
+      ratioSheetVal = Math.min(100, ratioSheetVal + 1);
+      updateRatioSheetUI();
+    });
+    document.querySelectorAll('#ratioPresetGrid .preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ratioSheetVal = clampPct(btn.dataset.preset, 50);
+        updateRatioSheetUI();
+      });
+    });
+
+    document.getElementById('applyRatioBtn').addEventListener('click', () => {
+      const val = clampPct(ratioSheetVal, 50);
+      if (ratioSheetTarget === 'global') {
+        state.defaultGuyShare = val;
+        saveLocalCache();
+        render();
+        closeAllSheets();
+        showToast(`Соотношение ${val}/${100 - val}`);
+        pushActionToCloud({ action: 'split', defaultGuyShare: val, resetAll: false });
+      } else {
+        if (!state.categorySplits) state.categorySplits = {};
+        state.categorySplits[ratioSheetTarget] = val;
+        saveLocalCache();
+        render();
+        closeAllSheets();
+        const cat = getCategory(ratioSheetTarget);
+        showToast(`${cat.name}: ${val}/${100 - val}`);
+        pushActionToCloud({ action: 'categorySplit', category: ratioSheetTarget, guyShare: val });
+      }
+    });
+
+    document.getElementById('resetCatRatioBtn').addEventListener('click', () => {
+      if (ratioSheetTarget === 'global') return;
+      if (state.categorySplits) delete state.categorySplits[ratioSheetTarget];
+      saveLocalCache();
+      render();
+      closeAllSheets();
+      showToast('Возвращено общее правило');
+      pushActionToCloud({ action: 'categorySplit', category: ratioSheetTarget, guyShare: null });
+    });
+
+    document.getElementById('applyToAllBtn').addEventListener('click', () => {
+      const val = clampPct(ratioSheetVal, 50);
+      if (!confirm(`Применить ${val}/${100 - val} ко всем текущим тратам и сбросить индивидуальные доли по статьям?`)) return;
+      state.defaultGuyShare = val;
+      state.categorySplits = {};
+      state.expenses = state.expenses.map(e => ({ ...e, guyShare: null }));
+      saveLocalCache();
+      render();
+      closeAllSheets();
+      showToast(`Все траты пересчитаны ${val}/${100 - val}`);
+      pushActionToCloud({ action: 'split', defaultGuyShare: val, resetAll: true });
+    });
+
+    // Payer switch inside modal
     document.querySelectorAll('[data-select-payer]').forEach(btn => {
       btn.addEventListener('click', () => {
         modalPayer = btn.dataset.selectPayer;
@@ -2045,6 +3212,7 @@
       });
     });
 
+    // Keypad & quick pills
     document.querySelectorAll('[data-key]').forEach(btn => {
       btn.addEventListener('click', () => handleKey(btn.dataset.key));
     });
@@ -2052,7 +3220,7 @@
       btn.addEventListener('click', () => handleQuickAmount(Number(btn.dataset.quick)));
     });
 
-    // Submit Expense (Optimistic UI + Cloud Sync)
+    // Submit Expense
     document.getElementById('submitExpenseBtn').addEventListener('click', () => {
       const amount = evaluateCalc();
       if (amount <= 0) return;
@@ -2066,7 +3234,8 @@
             payer: modalPayer,
             category: modalCategory,
             amount,
-            note
+            note,
+            guyShare: modalGuyShare
           };
           state.expenses[idx] = updatedItem;
           saveLocalCache();
@@ -2082,7 +3251,8 @@
           category: modalCategory,
           amount,
           note,
-          ts: Date.now()
+          ts: Date.now(),
+          guyShare: modalGuyShare
         };
         state.expenses.push(newItem);
         saveLocalCache();
@@ -2122,7 +3292,7 @@
 
     // Settle / Close Period
     document.getElementById('settleBtn').addEventListener('click', () => {
-      const { guy, girl, total, diff } = computeTotals();
+      const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, effectiveGuyPct } = computeTotals();
       if (total === 0) return;
       const gName = state.names.guy;
       const fName = state.names.girl;
@@ -2130,13 +3300,13 @@
       if (diff >= 1) balanceLine = `${fName} → ${gName}: ${fmtMoney(diff)}`;
       else if (diff <= -1) balanceLine = `${gName} → ${fName}: ${fmtMoney(Math.abs(diff))}`;
 
-      const ok = confirm(`Закрыть текущий счёт на ${fmtMoney(total)}?\n${balanceLine}\n\nИтог сохранится в архиве у обоих, а список обнулится.`);
+      const ok = confirm(`Закрыть текущий счёт на ${fmtMoney(total)} (${effectiveGuyPct}/${100 - effectiveGuyPct})?\n${balanceLine}\n\nИтог сохранится в архиве у обоих, а список обнулится.`);
       if (!ok) return;
 
       const record = {
         closedAt: Date.now(),
         total,
-        summary: `${gName}: ${fmtMoney(guy)} · ${fName}: ${fmtMoney(girl)} (${balanceLine})`
+        summary: `${gName}: ${fmtMoney(guyPaid)} (доля ${fmtMoney(guyExpected)}) · ${fName}: ${fmtMoney(girlPaid)} (доля ${fmtMoney(girlExpected)}) · ${balanceLine}`
       };
       state.archive.unshift(record);
       state.expenses = [];
@@ -2159,7 +3329,7 @@
     });
 
     document.getElementById('copyReportBtn').addEventListener('click', async () => {
-      const { guy, girl, total, half, diff } = computeTotals();
+      const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, effectiveGuyPct } = computeTotals();
       const gName = state.names.guy;
       const fName = state.names.girl;
       let verdict = 'В расчёте (0 ₽)';
@@ -2168,9 +3338,9 @@
 
       const report = [
         'Совместные траты',
-        `Общий счёт: ${fmtMoney(total)} (по ${fmtMoney(half)})`,
-        `${gName}: ${fmtMoney(guy)}`,
-        `${fName}: ${fmtMoney(girl)}`,
+        `Общий счёт: ${fmtMoney(total)} (${effectiveGuyPct}/${100 - effectiveGuyPct})`,
+        `${gName}: внесено ${fmtMoney(guyPaid)} (доля ${fmtMoney(guyExpected)})`,
+        `${fName}: внесено ${fmtMoney(girlPaid)} (доля ${fmtMoney(girlExpected)})`,
         `Итог: ${verdict}`
       ].join('\n');
 
@@ -2196,7 +3366,7 @@
       pushActionToCloud({ action: 'clear' });
     });
 
-    // Auto-sync when returning to PWA or periodically
+    // Auto-sync
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') pullFromCloud(false);
     });

@@ -16,27 +16,36 @@
       --bg-elevated: #1c1c1e;
       --bg-elevated-2: #2c2c2e;
       --bg-elevated-3: #3a3a3c;
-      --bg-glass: rgba(28, 28, 30, 0.82);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-subtle: rgba(255, 255, 255, 0.05);
+      --bg-glass: rgba(28, 28, 30, 0.76);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.055);
+      --specular: rgba(255, 255, 255, 0.14);
       --text: #ffffff;
-      --text-secondary: rgba(235, 235, 245, 0.62);
+      --text-secondary: rgba(235, 235, 245, 0.64);
       --text-tertiary: rgba(235, 235, 245, 0.34);
       --guy: #0a84ff;
       --guy-soft: rgba(10, 132, 255, 0.16);
-      --guy-glow: rgba(10, 132, 255, 0.32);
+      --guy-glow: rgba(10, 132, 255, 0.36);
       --girl: #ff375f;
       --girl-soft: rgba(255, 55, 95, 0.16);
-      --girl-glow: rgba(255, 55, 95, 0.32);
+      --girl-glow: rgba(255, 55, 95, 0.36);
       --green: #30d158;
       --green-soft: rgba(48, 209, 88, 0.16);
+      --green-glow: rgba(48, 209, 88, 0.35);
       --orange: #ff9f0a;
       --red: #ff453a;
       --key-bg: #2c2c2e;
       --key-active: #48484a;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --ripple: rgba(255, 255, 255, 0.22);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      /* iOS Spring Timing Curves */
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-soft: cubic-bezier(0.22, 1.12, 0.36, 1);
+      --spring-snappy: cubic-bezier(0.25, 1.25, 0.4, 1);
+      --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -44,25 +53,28 @@
       --bg-elevated: #ffffff;
       --bg-elevated-2: #efeff4;
       --bg-elevated-3: #e5e5ea;
-      --bg-glass: rgba(255, 255, 255, 0.86);
-      --border: rgba(0, 0, 0, 0.07);
-      --border-subtle: rgba(0, 0, 0, 0.04);
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border: rgba(0, 0, 0, 0.075);
+      --border-subtle: rgba(0, 0, 0, 0.045);
+      --specular: rgba(255, 255, 255, 0.9);
       --text: #000000;
       --text-secondary: rgba(60, 60, 67, 0.64);
       --text-tertiary: rgba(60, 60, 67, 0.36);
       --guy: #007aff;
       --guy-soft: rgba(0, 122, 255, 0.12);
-      --guy-glow: rgba(0, 122, 255, 0.22);
+      --guy-glow: rgba(0, 122, 255, 0.24);
       --girl: #ff2d55;
       --girl-soft: rgba(255, 45, 85, 0.12);
-      --girl-glow: rgba(255, 45, 85, 0.22);
+      --girl-glow: rgba(255, 45, 85, 0.24);
       --green: #28cd41;
       --green-soft: rgba(40, 205, 65, 0.14);
+      --green-glow: rgba(40, 205, 65, 0.28);
       --orange: #ff9500;
       --red: #ff3b30;
       --key-bg: #e5e5ea;
       --key-active: #d1d1d6;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      --ripple: rgba(0, 0, 0, 0.1);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
     }
 
     * {
@@ -86,11 +98,269 @@
       -webkit-font-smoothing: antialiased;
       min-height: 100dvh;
       overflow-x: hidden;
+      transition: background-color 0.45s var(--ios-ease), color 0.35s var(--ios-ease);
     }
 
     body {
       padding-top: calc(var(--safe-top) + 12px);
-      padding-bottom: calc(var(--safe-bottom) + 28px);
+      padding-bottom: calc(var(--safe-bottom) + 32px);
+    }
+
+    /* ============================================================
+       STYLISH iOS SPLASH / PRELOADER OVERLAY
+       ============================================================ */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.65s var(--ios-ease), transform 0.72s var(--ios-ease), filter 0.65s var(--ios-ease);
+      will-change: opacity, transform, filter;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.08);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .splash-aurora {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .splash-aurora.a1 {
+      background: var(--guy);
+      transform: translate(-75px, -55px);
+      animation: splashOrbA 2.6s var(--ios-ease) infinite alternate;
+    }
+
+    .splash-aurora.a2 {
+      background: var(--girl);
+      transform: translate(75px, 55px);
+      animation: splashOrbB 2.6s var(--ios-ease) infinite alternate;
+    }
+
+    @keyframes splashOrbA {
+      0% { transform: translate(-90px, -65px) scale(0.9); opacity: 0.32; }
+      100% { transform: translate(-35px, -25px) scale(1.15); opacity: 0.56; }
+    }
+
+    @keyframes splashOrbB {
+      0% { transform: translate(90px, 65px) scale(0.9); opacity: 0.32; }
+      100% { transform: translate(35px, 25px) scale(1.15); opacity: 0.56; }
+    }
+
+    .splash-emblem {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--specular);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--specular);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: emblemPop 0.85s var(--spring) both;
+    }
+
+    @keyframes emblemPop {
+      0% { opacity: 0; transform: scale(0.52) rotate(-10deg); }
+      60% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .splash-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.36) 50%, transparent 65%);
+      transform: translateX(-110%);
+      animation: emblemSheen 1.4s var(--ios-ease) 0.42s both;
+    }
+
+    @keyframes emblemSheen {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(130%) skewX(-18deg); }
+    }
+
+    .splash-disc {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      mix-blend-mode: screen;
+    }
+
+    [data-theme="light"] .splash-disc {
+      mix-blend-mode: multiply;
+    }
+
+    .splash-disc.guy {
+      background: radial-gradient(circle at 35% 35%, #5ac8fa, var(--guy));
+      box-shadow: 0 0 26px var(--guy-glow);
+      animation: discGuyMerge 0.95s var(--spring) 0.12s both;
+    }
+
+    .splash-disc.girl {
+      background: radial-gradient(circle at 65% 35%, #ff6482, var(--girl));
+      box-shadow: 0 0 26px var(--girl-glow);
+      animation: discGirlMerge 0.95s var(--spring) 0.12s both;
+    }
+
+    @keyframes discGuyMerge {
+      0% { transform: translate(-44px, 12px) scale(0.4); opacity: 0; }
+      100% { transform: translate(-13px, 0) scale(1); opacity: 0.96; }
+    }
+
+    @keyframes discGirlMerge {
+      0% { transform: translate(44px, -12px) scale(0.4); opacity: 0; }
+      100% { transform: translate(13px, 0) scale(1); opacity: 0.94; }
+    }
+
+    .splash-ring-wave {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      border: 2px solid var(--guy);
+      opacity: 0;
+      animation: splashRingPulse 1.3s var(--ios-ease) 0.45s both;
+      pointer-events: none;
+    }
+
+    @keyframes splashRingPulse {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .splash-title {
+      margin-top: 26px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: splashTextIn 0.7s var(--ios-ease) 0.34s both;
+    }
+
+    .splash-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      opacity: 0;
+      animation: splashTextIn 0.7s var(--ios-ease) 0.48s both;
+    }
+
+    @keyframes splashTextIn {
+      0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .splash-loader {
+      margin-top: 30px;
+      width: 132px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-elevated-2);
+      overflow: hidden;
+      opacity: 0;
+      animation: splashTextIn 0.5s var(--ios-ease) 0.56s both;
+    }
+
+    .splash-loader-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--guy), var(--girl));
+      animation: splashProgress 1.15s cubic-bezier(0.45, 0.05, 0.25, 1) 0.3s forwards;
+    }
+
+    @keyframes splashProgress {
+      0% { width: 6%; }
+      55% { width: 72%; }
+      100% { width: 100%; }
+    }
+
+    /* ============================================================
+       AMBIENT BACKGROUND & APP SHELL (iOS PageSheet Scale Depth!)
+       ============================================================ */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.16;
+      will-change: transform;
+    }
+
+    [data-theme="light"] .ambient-orb {
+      opacity: 0.12;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 280px;
+      height: 280px;
+      top: -90px;
+      left: -80px;
+      background: var(--guy);
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-2 {
+      width: 260px;
+      height: 260px;
+      top: 40px;
+      right: -100px;
+      background: var(--girl);
+      animation: floatOrb2 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 38px) scale(1.16); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-42px, 52px) scale(1.14); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.42s var(--ios-ease), border-radius 0.42s var(--ios-ease), filter 0.38s var(--ios-ease), opacity 0.38s var(--ios-ease);
+      transform-origin: center top;
+      will-change: transform, filter;
+    }
+
+    body.sheet-open .app-shell {
+      transform: scale(0.948) translateY(6px);
+      filter: brightness(0.84);
+      pointer-events: none;
     }
 
     .app {
@@ -99,7 +369,79 @@
       padding: 0 16px;
     }
 
-    /* Header */
+    /* Choreographed Entrance after Splash */
+    .reveal-stagger {
+      opacity: 0;
+      transform: translateY(20px) scale(0.975);
+      transition: opacity 0.62s var(--ios-ease), transform 0.68s var(--spring-soft);
+      will-change: opacity, transform;
+    }
+
+    body.app-ready .reveal-stagger {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.app-ready .reveal-stagger[data-delay="1"] { transition-delay: 0.04s; }
+    body.app-ready .reveal-stagger[data-delay="2"] { transition-delay: 0.11s; }
+    body.app-ready .reveal-stagger[data-delay="3"] { transition-delay: 0.18s; }
+    body.app-ready .reveal-stagger[data-delay="4"] { transition-delay: 0.25s; }
+
+    /* Tap Ripple Effect */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tap-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ripple);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      animation: rippleExpand 0.56s var(--ios-ease) forwards;
+      z-index: 5;
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+    }
+
+    /* Floating Delta Pop (+500 ₽ rising from column) */
+    .float-delta {
+      position: fixed;
+      z-index: 250;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      pointer-events: none;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      animation: floatDeltaUp 1.05s var(--ios-ease) forwards;
+    }
+
+    .float-delta.guy { color: var(--guy); }
+    .float-delta.girl { color: var(--girl); }
+
+    @keyframes floatDeltaUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -54px) scale(0.95); }
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
     .topbar {
       display: flex;
       align-items: center;
@@ -139,21 +481,24 @@
       border-radius: 50%;
       background: var(--green);
       flex-shrink: 0;
-      transition: background 0.25s ease;
+      box-shadow: 0 0 8px var(--green-glow);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
     .sync-dot.syncing {
       background: var(--orange);
-      animation: pulse 1s ease-in-out infinite;
+      box-shadow: 0 0 10px rgba(255, 159, 10, 0.55);
+      animation: dotPulse 0.9s ease-in-out infinite;
     }
 
     .sync-dot.error {
       background: var(--red);
+      box-shadow: 0 0 10px rgba(255, 69, 58, 0.55);
     }
 
-    @keyframes pulse {
+    @keyframes dotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 0.38; transform: scale(0.75); }
     }
 
     @keyframes spin {
@@ -162,7 +507,7 @@
     }
 
     .spinning svg {
-      animation: spin 0.9s linear infinite;
+      animation: spin 0.85s cubic-bezier(0.55, 0.25, 0.45, 0.75) infinite;
     }
 
     .topbar-actions {
@@ -182,39 +527,69 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease;
+      transition: transform 0.28s var(--spring), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .icon-btn:active {
-      transform: scale(0.91);
+      transform: scale(0.84);
       background: var(--bg-elevated-2);
     }
 
     .icon-btn svg {
       width: 18px;
       height: 18px;
+      transition: transform 0.5s var(--spring);
     }
 
-    /* Hero Joint Account Card */
+    .icon-btn.theme-spin svg {
+      animation: themeMorph 0.55s var(--spring);
+    }
+
+    @keyframes themeMorph {
+      0% { transform: rotate(-180deg) scale(0.4); opacity: 0; }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    .icon-btn.sync-done {
+      animation: syncPop 0.48s var(--spring);
+    }
+
+    @keyframes syncPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.16); border-color: var(--green); color: var(--green); }
+      100% { transform: scale(1); }
+    }
+
+    /* ============================================================
+       HERO JOINT ACCOUNT CARD
+       ============================================================ */
     .summary-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 18px 18px 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
       margin-bottom: 14px;
       position: relative;
       overflow: hidden;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
     .summary-card::before {
       content: "";
       position: absolute;
-      inset: -40% -20% auto -20%;
-      height: 150px;
+      inset: -45% -25% auto -25%;
+      height: 165px;
       background: radial-gradient(circle at 22% 50%, var(--guy-soft), transparent 55%),
                   radial-gradient(circle at 78% 50%, var(--girl-soft), transparent 55%);
       pointer-events: none;
+      animation: cardAurora 9s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    @keyframes cardAurora {
+      0% { transform: translateX(-10px) scale(1); opacity: 0.85; }
+      100% { transform: translateX(12px) scale(1.08); opacity: 1; }
     }
 
     .summary-top {
@@ -240,6 +615,19 @@
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
       margin-top: 4px;
+      display: inline-block;
+      transform-origin: left center;
+      transition: transform 0.32s var(--spring);
+    }
+
+    .num-bump {
+      animation: numBump 0.42s var(--spring);
+    }
+
+    @keyframes numBump {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.07); }
+      100% { transform: scale(1); }
     }
 
     .summary-expected {
@@ -275,11 +663,11 @@
       gap: 5px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      transition: transform 0.14s ease, background 0.15s ease;
+      transition: transform 0.28s var(--spring), background 0.22s ease, box-shadow 0.22s ease;
     }
 
     .ratio-pill-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.88);
     }
 
     .ratio-pill-btn .r-guy { color: var(--guy); }
@@ -296,19 +684,19 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s ease, opacity 0.15s ease;
+      transition: transform 0.26s var(--spring), opacity 0.22s ease, background-color 0.22s ease;
     }
 
     .settle-mini-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.89);
     }
 
     .settle-mini-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.36;
       pointer-events: none;
     }
 
-    /* Ratio Progress Bar */
+    /* Ratio Progress Bar with Liquid Sheen */
     .ratio-wrap {
       position: relative;
       margin-top: 15px;
@@ -326,33 +714,49 @@
       overflow: hidden;
       display: flex;
       gap: 2px;
+      position: relative;
+    }
+
+    .ratio-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: barSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes barSheen {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
     }
 
     .ratio-guy {
-      background: var(--guy);
+      background: linear-gradient(90deg, #0066e6, var(--guy));
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.65s var(--spring-soft);
     }
 
     .ratio-girl {
-      background: var(--girl);
+      background: linear-gradient(90deg, var(--girl), #ff5c7c);
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.65s var(--spring-soft);
     }
 
     .ratio-target-mark {
       position: absolute;
-      top: -3px;
-      bottom: -3px;
-      width: 2.5px;
-      border-radius: 2px;
+      top: -4px;
+      bottom: -4px;
+      width: 3px;
+      border-radius: 3px;
       background: var(--text);
       transform: translateX(-50%);
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.65);
       pointer-events: none;
-      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: left 0.62s var(--spring);
     }
 
     .ratio-labels {
@@ -365,7 +769,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Balance Pill */
+    /* Balance Banner */
     .balance-banner {
       position: relative;
       margin-top: 13px;
@@ -378,11 +782,23 @@
       gap: 10px;
       font-size: 13.5px;
       font-weight: 500;
+      transition: background-color 0.42s var(--ios-ease), color 0.35s ease, box-shadow 0.42s ease, transform 0.35s var(--spring);
     }
 
     .balance-banner.even {
       background: var(--green-soft);
       color: var(--green);
+      box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.22);
+    }
+
+    .balance-banner.even.celebrate-even {
+      animation: evenGlowPulse 0.9s var(--spring);
+    }
+
+    @keyframes evenGlowPulse {
+      0% { transform: scale(0.97); box-shadow: 0 0 0 0 var(--green-glow); }
+      45% { transform: scale(1.025); box-shadow: 0 0 24px 2px var(--green-glow); }
+      100% { transform: scale(1); box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.22); }
     }
 
     .balance-banner-left {
@@ -397,6 +813,7 @@
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
+      transition: background-color 0.35s ease, transform 0.35s var(--spring);
     }
 
     .balance-amount {
@@ -404,38 +821,90 @@
       font-size: 15px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      display: inline-block;
     }
 
-    /* Segmented View Switch */
+    /* ============================================================
+       iOS SLIDING SEGMENTED CONTROL
+       ============================================================ */
     .segmented {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 3px;
       margin-bottom: 14px;
+      isolation: isolate;
+    }
+
+    .seg-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 12px;
+      background: var(--bg-elevated-2);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--specular);
+      z-index: 0;
+      transition: transform 0.44s var(--spring-soft), background-color 0.35s ease;
+      will-change: transform;
     }
 
     .seg-btn {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 600;
       padding: 8px 6px;
-      border-radius: 11px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: color 0.28s ease, transform 0.22s var(--spring);
+    }
+
+    .seg-btn:active {
+      transform: scale(0.93);
     }
 
     .seg-btn.active {
-      background: var(--bg-elevated-2);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
 
-    /* Two Side-by-Side Columns (Guy & Girl) */
+    /* Tab Panels Smooth Directional Transitions */
+    .tab-stage {
+      position: relative;
+    }
+
+    .tab-pane {
+      will-change: transform, opacity;
+    }
+
+    .tab-pane.enter-right {
+      animation: tabEnterRight 0.4s var(--ios-ease) both;
+    }
+
+    .tab-pane.enter-left {
+      animation: tabEnterLeft 0.4s var(--ios-ease) both;
+    }
+
+    @keyframes tabEnterRight {
+      0% { opacity: 0; transform: translateX(26px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes tabEnterLeft {
+      0% { opacity: 0; transform: translateX(-26px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* ============================================================
+       TWO SIDE-BY-SIDE COLUMNS (GUY & GIRL)
+       ============================================================ */
     .columns-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -452,6 +921,28 @@
       flex-direction: column;
       align-items: center;
       min-width: 0;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: background-color 0.4s ease, border-color 0.35s ease, box-shadow 0.4s ease, transform 0.35s var(--spring);
+    }
+
+    .person-col.col-flash-guy {
+      animation: colFlashGuy 0.72s var(--ios-ease);
+    }
+
+    .person-col.col-flash-girl {
+      animation: colFlashGirl 0.72s var(--ios-ease);
+    }
+
+    @keyframes colFlashGuy {
+      0% { box-shadow: 0 0 0 0 var(--guy-glow); }
+      35% { box-shadow: 0 0 0 2px var(--guy), 0 12px 28px var(--guy-glow); }
+      100% { box-shadow: inset 0 1px 0 var(--specular); }
+    }
+
+    @keyframes colFlashGirl {
+      0% { box-shadow: 0 0 0 0 var(--girl-glow); }
+      35% { box-shadow: 0 0 0 2px var(--girl), 0 12px 28px var(--girl-glow); }
+      100% { box-shadow: inset 0 1px 0 var(--specular); }
     }
 
     .avatar-btn {
@@ -461,11 +952,11 @@
       background: transparent;
       cursor: pointer;
       margin-bottom: 10px;
-      transition: transform 0.14s ease;
+      transition: transform 0.34s var(--spring);
     }
 
     .avatar-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.86);
     }
 
     .avatar-ring {
@@ -477,23 +968,35 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
+      transition: box-shadow 0.35s ease, transform 0.4s var(--spring);
     }
 
     .avatar-ring.guy {
       background: var(--guy-soft);
       color: var(--guy);
-      box-shadow: 0 0 0 2px var(--guy-glow);
+      box-shadow: 0 0 0 2px var(--guy-glow), 0 8px 20px rgba(10, 132, 255, 0.16);
     }
 
     .avatar-ring.girl {
       background: var(--girl-soft);
       color: var(--girl);
-      box-shadow: 0 0 0 2px var(--girl-glow);
+      box-shadow: 0 0 0 2px var(--girl-glow), 0 8px 20px rgba(255, 55, 95, 0.16);
+    }
+
+    .avatar-ring.avatar-updated {
+      animation: avatarPop 0.62s var(--spring);
+    }
+
+    @keyframes avatarPop {
+      0% { transform: scale(0.65); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
     }
 
     .avatar-ring svg {
       width: 42px;
       height: 42px;
+      transition: transform 0.35s var(--spring);
     }
 
     .avatar-ring img {
@@ -502,6 +1005,12 @@
       object-fit: cover;
       border-radius: 50%;
       display: block;
+      animation: photoFadeIn 0.45s var(--ios-ease);
+    }
+
+    @keyframes photoFadeIn {
+      from { opacity: 0; transform: scale(1.12); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .avatar-cam-badge {
@@ -517,7 +1026,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s var(--spring), background-color 0.25s ease;
+    }
+
+    .avatar-btn:active .avatar-cam-badge {
+      transform: scale(1.16) rotate(-10deg);
     }
 
     .avatar-cam-badge svg {
@@ -542,6 +1056,7 @@
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       margin-top: 3px;
+      display: inline-block;
     }
 
     .person-total.guy { color: var(--guy); }
@@ -568,23 +1083,31 @@
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      transition: transform 0.14s ease, filter 0.15s ease;
+      transition: transform 0.28s var(--spring), filter 0.18s ease, box-shadow 0.25s ease;
       margin-bottom: 14px;
     }
 
+    .add-pill-btn svg {
+      transition: transform 0.34s var(--spring);
+    }
+
+    .add-pill-btn:active svg {
+      transform: rotate(90deg) scale(1.15);
+    }
+
     .add-pill-btn.guy {
-      background: var(--guy);
-      box-shadow: 0 6px 18px var(--guy-glow);
+      background: linear-gradient(180deg, #1b90ff, var(--guy));
+      box-shadow: 0 7px 20px var(--guy-glow);
     }
 
     .add-pill-btn.girl {
-      background: var(--girl);
-      box-shadow: 0 6px 18px var(--girl-glow);
+      background: linear-gradient(180deg, #ff4d72, var(--girl));
+      box-shadow: 0 7px 20px var(--girl-glow);
     }
 
     .add-pill-btn:active {
-      transform: scale(0.95);
-      filter: brightness(0.92);
+      transform: scale(0.91);
+      filter: brightness(0.93);
     }
 
     .col-divider {
@@ -607,6 +1130,12 @@
       color: var(--text-tertiary);
       padding: 18px 6px;
       line-height: 1.4;
+      animation: fadeSoft 0.4s var(--ios-ease);
+    }
+
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .expense-chip {
@@ -619,12 +1148,58 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease;
+      transition: transform 0.28s var(--spring), background-color 0.22s ease, border-color 0.25s ease, opacity 0.28s ease;
       text-align: left;
+      will-change: transform, opacity;
     }
 
     .expense-chip:active {
-      transform: scale(0.97);
+      transform: scale(0.93);
+      background: var(--bg-elevated-3);
+    }
+
+    .item-enter {
+      animation: itemCascadeIn 0.48s var(--spring-soft) both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    @keyframes itemCascadeIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .item-new-pop {
+      animation: itemNewPop 0.65s var(--spring) both;
+    }
+
+    @keyframes itemNewPop {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.84); box-shadow: 0 0 0 2px var(--guy); }
+      55% { opacity: 1; transform: translateY(2px) scale(1.035); box-shadow: 0 0 22px var(--guy-glow); }
+      100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: none; }
+    }
+
+    .item-new-pop.girl-pop {
+      animation: itemNewPopGirl 0.65s var(--spring) both;
+    }
+
+    @keyframes itemNewPopGirl {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.84); box-shadow: 0 0 0 2px var(--girl); }
+      55% { opacity: 1; transform: translateY(2px) scale(1.035); box-shadow: 0 0 22px var(--girl-glow); }
+      100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: none; }
+    }
+
+    .item-removing {
+      overflow: hidden !important;
+      pointer-events: none;
+      transition: transform 0.3s var(--ios-ease), opacity 0.25s ease, max-height 0.32s var(--ios-ease), padding 0.32s var(--ios-ease), margin 0.32s var(--ios-ease) !important;
+      opacity: 0 !important;
+      transform: scale(0.84) translateX(-12px) !important;
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      border-width: 0 !important;
     }
 
     .cat-circle-sm {
@@ -635,6 +1210,12 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.3s var(--spring);
+    }
+
+    .expense-chip:active .cat-circle-sm,
+    .feed-item:active .cat-circle-sm {
+      transform: scale(0.9) rotate(-8deg);
     }
 
     .cat-circle-sm svg {
@@ -690,12 +1271,15 @@
       margin-top: 2px;
     }
 
-    /* Feed & Stats Views */
+    /* ============================================================
+       FEED & STATS VIEWS
+       ============================================================ */
     .card-panel {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 14px;
+      box-shadow: inset 0 1px 0 var(--specular);
     }
 
     .panel-hint {
@@ -721,11 +1305,12 @@
       border-radius: 18px;
       background: var(--bg-elevated-2);
       cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.28s var(--spring), background-color 0.22s ease;
     }
 
     .feed-item:active {
-      transform: scale(0.98);
+      transform: scale(0.95);
+      background: var(--bg-elevated-3);
     }
 
     .feed-left {
@@ -858,7 +1443,7 @@
       font-variant-numeric: tabular-nums;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.12s ease;
+      transition: transform 0.26s var(--spring), background-color 0.22s ease, border-color 0.22s ease;
     }
 
     .cat-split-pill.custom {
@@ -868,7 +1453,7 @@
     }
 
     .cat-split-pill:active {
-      transform: scale(0.92);
+      transform: scale(0.86);
     }
 
     .stat-track {
@@ -881,6 +1466,14 @@
     .stat-fill {
       height: 100%;
       border-radius: 999px;
+      transform-origin: left center;
+      animation: growBarX 0.72s var(--ios-ease) both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    @keyframes growBarX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
 
     .cat-section-label {
@@ -896,16 +1489,18 @@
       display: none !important;
     }
 
-    /* iOS Bottom Sheet Overlay */
+    /* ============================================================
+       iOS SPRING BOTTOM SHEETS (WITH SWIPE-DOWN DRAG)
+       ============================================================ */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.56);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.34s var(--ios-ease);
       z-index: 100;
     }
 
@@ -922,20 +1517,35 @@
       margin: 0 auto;
       max-width: 500px;
       background: var(--bg-elevated);
-      border-top-left-radius: 30px;
-      border-top-right-radius: 30px;
-      border-top: 1px solid var(--border);
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      border-top: 1px solid var(--specular);
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.45);
       padding: 10px 18px calc(var(--safe-bottom) + 18px);
-      transform: translateY(105%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(108%);
+      transition: transform 0.48s var(--spring-soft);
       z-index: 101;
       max-height: 93dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      will-change: transform;
     }
 
     .sheet.open {
       transform: translateY(0);
+    }
+
+    .sheet.dragging {
+      transition: none !important;
+    }
+
+    .sheet-drag-zone {
+      padding: 4px 0 8px;
+      margin: -4px -18px 4px;
+      padding-left: 18px;
+      padding-right: 18px;
+      touch-action: none;
+      cursor: grab;
     }
 
     .sheet-grabber {
@@ -943,14 +1553,20 @@
       height: 5px;
       border-radius: 999px;
       background: var(--text-tertiary);
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
+      transition: width 0.25s var(--spring), background-color 0.25s ease;
+    }
+
+    .sheet.dragging .sheet-grabber {
+      width: 54px;
+      background: var(--text-secondary);
     }
 
     .sheet-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
     .sheet-title {
@@ -970,22 +1586,57 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.28s var(--spring), background-color 0.2s ease;
     }
 
-    /* Person Switcher inside Sheet */
+    .close-circle:active {
+      transform: scale(0.82) rotate(90deg);
+    }
+
+    /* Sliding Payer Switcher inside Sheet */
     .payer-switch {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
       margin-bottom: 12px;
+      isolation: isolate;
+    }
+
+    .payer-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 999px;
+      background: var(--guy-soft);
+      border: 1px solid var(--guy);
+      box-shadow: 0 4px 14px var(--guy-glow);
+      z-index: 0;
+      transition: transform 0.42s var(--spring-soft), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .payer-slider.is-girl {
+      transform: translateX(100%);
+      background: var(--girl-soft);
+      border-color: var(--girl);
+      box-shadow: 0 4px 14px var(--girl-glow);
     }
 
     .payer-pill {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated-2);
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
       color: var(--text-secondary);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 8px 12px;
       font-size: 14px;
       font-weight: 600;
       display: flex;
@@ -993,20 +1644,15 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 0.25s ease, transform 0.24s var(--spring);
     }
 
-    .payer-pill.active.guy {
-      background: var(--guy-soft);
-      border-color: var(--guy);
-      color: var(--guy);
+    .payer-pill:active {
+      transform: scale(0.93);
     }
 
-    .payer-pill.active.girl {
-      background: var(--girl-soft);
-      border-color: var(--girl);
-      color: var(--girl);
-    }
+    .payer-pill.active.guy { color: var(--guy); }
+    .payer-pill.active.girl { color: var(--girl); }
 
     .payer-mini-avatar {
       width: 22px;
@@ -1024,6 +1670,7 @@
       padding: 12px 16px;
       text-align: right;
       margin-bottom: 12px;
+      transition: border-color 0.25s ease;
     }
 
     .calc-expr {
@@ -1031,6 +1678,7 @@
       color: var(--text-secondary);
       min-height: 16px;
       font-variant-numeric: tabular-nums;
+      transition: opacity 0.2s ease;
     }
 
     .calc-value {
@@ -1042,9 +1690,21 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      display: inline-block;
+      transform-origin: right center;
     }
 
-    /* 2-Row Horizontal Scrollable Round Category Buttons (13 items) */
+    .calc-tick {
+      animation: calcTick 0.22s var(--spring);
+    }
+
+    @keyframes calcTick {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.045); }
+      100% { transform: scale(1); }
+    }
+
+    /* 2-Row Horizontal Scrollable Round Category Buttons */
     .cat-grid {
       display: grid;
       grid-template-rows: repeat(2, auto);
@@ -1052,7 +1712,7 @@
       grid-auto-columns: 74px;
       gap: 10px 4px;
       overflow-x: auto;
-      padding: 2px 2px 6px;
+      padding: 4px 2px 6px;
       margin: 0 -4px 10px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -1081,22 +1741,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.34s var(--spring), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease;
       position: relative;
     }
 
     .cat-circle svg {
       width: 21px;
       height: 21px;
+      transition: transform 0.36s var(--spring);
     }
 
     .cat-btn:active .cat-circle {
-      transform: scale(0.9);
+      transform: scale(0.84);
     }
 
     .cat-btn.selected .cat-circle {
       border-color: currentColor;
-      transform: scale(1.04);
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px var(--cat-glow, rgba(10, 132, 255, 0.25));
+    }
+
+    .cat-btn.selected .cat-circle svg {
+      animation: iconBounce 0.45s var(--spring);
+    }
+
+    @keyframes iconBounce {
+      0% { transform: scale(0.75) rotate(-12deg); }
+      55% { transform: scale(1.18) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
     .cat-name {
@@ -1108,6 +1780,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      transition: color 0.22s ease;
     }
 
     .cat-custom-dot {
@@ -1164,23 +1837,36 @@
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.14s ease;
+      transition: transform 0.26s var(--spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
 
     .split-chip.active {
       background: var(--guy-soft);
       border-color: var(--guy);
       color: var(--guy);
+      transform: scale(1.03);
     }
 
     .split-chip:active {
-      transform: scale(0.93);
+      transform: scale(0.88);
     }
 
     .inline-slider-wrap {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 1px solid transparent;
+      transition: max-height 0.38s var(--ios-ease), opacity 0.28s ease, margin-top 0.32s ease, padding-top 0.32s ease, border-color 0.32s ease;
+    }
+
+    .inline-slider-wrap.expanded {
+      max-height: 92px;
+      opacity: 1;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
+      border-top-color: var(--border-subtle);
     }
 
     .slider-readout {
@@ -1213,8 +1899,14 @@
       height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
       cursor: pointer;
+      transition: transform 0.22s var(--spring), box-shadow 0.22s ease;
+    }
+
+    .ios-range:active::-webkit-slider-thumb {
+      transform: scale(1.22);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
     }
 
     /* Quick Round Amount Pills */
@@ -1240,11 +1932,13 @@
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s ease;
+      transition: transform 0.26s var(--spring), background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .quick-pill:active {
-      transform: scale(0.93);
+      transform: scale(0.86);
+      background: var(--guy-soft);
+      border-color: var(--guy-glow);
     }
 
     /* Note input */
@@ -1259,6 +1953,12 @@
       font-family: inherit;
       outline: none;
       margin-bottom: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .note-input:focus {
+      border-color: var(--guy);
+      box-shadow: 0 0 0 3px var(--guy-soft);
     }
 
     .note-input::placeholder {
@@ -1286,11 +1986,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease;
+      transition: transform 0.22s var(--spring), background-color 0.14s ease;
     }
 
     .key-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.86);
       background: var(--key-active);
     }
 
@@ -1298,6 +1998,10 @@
       background: rgba(255, 159, 10, 0.18);
       color: var(--orange);
       font-weight: 600;
+    }
+
+    .key-btn.op:active {
+      background: rgba(255, 159, 10, 0.36);
     }
 
     .key-btn.muted {
@@ -1315,25 +2019,26 @@
       font-weight: 700;
       color: #ffffff;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.15s ease;
+      transition: transform 0.28s var(--spring), opacity 0.22s ease, background 0.32s ease, box-shadow 0.32s ease;
     }
 
     .submit-btn.guy {
-      background: var(--guy);
-      box-shadow: 0 8px 22px var(--guy-glow);
+      background: linear-gradient(180deg, #1b90ff, var(--guy));
+      box-shadow: 0 8px 24px var(--guy-glow);
     }
 
     .submit-btn.girl {
-      background: var(--girl);
-      box-shadow: 0 8px 22px var(--girl-glow);
+      background: linear-gradient(180deg, #ff4d72, var(--girl));
+      box-shadow: 0 8px 24px var(--girl-glow);
     }
 
     .submit-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.94);
     }
 
     .submit-btn:disabled {
-      opacity: 0.42;
+      opacity: 0.38;
+      box-shadow: none;
     }
 
     /* Ratio Modal Specifics */
@@ -1350,6 +2055,7 @@
       border-radius: 20px;
       padding: 14px 12px;
       text-align: center;
+      transition: transform 0.3s var(--spring), border-color 0.25s ease;
     }
 
     .ratio-box-name {
@@ -1364,6 +2070,7 @@
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       margin: 4px 0 2px;
+      display: inline-block;
     }
 
     .ratio-box-pct.guy { color: var(--guy); }
@@ -1394,17 +2101,18 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: transform 0.26s var(--spring), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
 
     .preset-btn.active {
       background: var(--guy-soft);
       border-color: var(--guy);
       color: var(--guy);
+      transform: scale(1.04);
     }
 
     .preset-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.88);
     }
 
     .stepper-row {
@@ -1428,10 +2136,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.25s var(--spring), background-color 0.2s ease;
     }
 
     .step-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.82);
+      background: var(--bg-elevated-3);
     }
 
     .ratio-preview-note {
@@ -1481,6 +2191,11 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .mini-pill:active {
+      transform: scale(0.88);
     }
 
     .mini-pill.danger {
@@ -1544,6 +2259,12 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      transition: transform 0.26s var(--spring), background-color 0.2s ease;
+    }
+
+    .action-row-btn:active {
+      transform: scale(0.95);
+      background: var(--bg-elevated-3);
     }
 
     .action-row-btn.danger {
@@ -1557,6 +2278,8 @@
       border-radius: 16px;
       background: var(--bg-elevated-2);
       margin-bottom: 8px;
+      animation: itemCascadeIn 0.42s var(--spring-soft) both;
+      animation-delay: var(--stagger, 0ms);
     }
 
     .archive-top {
@@ -1572,168 +2295,222 @@
       margin-top: 4px;
     }
 
-    /* Toast */
+    /* Dynamic Island Style Toast */
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 14px);
+      top: calc(var(--safe-top) + 12px);
       left: 50%;
-      transform: translate(-50%, -120%);
+      transform: translate(-50%, -140%) scale(0.72);
       background: var(--bg-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--specular);
       color: var(--text);
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      box-shadow: var(--shadow);
-      z-index: 200;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      z-index: 220;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.46s var(--spring), opacity 0.28s ease;
       white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
-      transform: translate(-50%, 0);
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast">Готово</div>
+  <!-- Confetti Layer -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Stylish iOS Launch Splash Screen -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-aurora a1"></div>
+    <div class="splash-aurora a2"></div>
+    <div class="splash-ring-wave"></div>
+    <div class="splash-emblem">
+      <div class="splash-disc guy"></div>
+      <div class="splash-disc girl"></div>
+    </div>
+    <div class="splash-title">Совместные траты</div>
+    <div class="splash-sub">Умный счёт для двоих</div>
+    <div class="splash-loader">
+      <div class="splash-loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Living Background Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Dynamic Island Toast -->
+  <div class="toast" id="toast">
+    <span class="toast-dot" id="toastDot"></span>
+    <span id="toastText">Готово</span>
+  </div>
 
   <!-- Hidden File Input for Avatar Upload -->
   <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
 
-  <div class="app">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="topbar-title">
-        <h1>Совместные траты</h1>
-        <div class="topbar-subtitle">
-          <span class="sync-dot" id="syncDot"></span>
-          <span id="periodSubtitle">Подключение к облаку…</span>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <button class="icon-btn" id="syncBtn" aria-label="Обновить данные" title="Синхронизировать">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Тема"></button>
-        <button class="icon-btn" id="settingsBtn" aria-label="Настройки" title="Настройки">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Joint Account Summary Card -->
-    <section class="summary-card">
-      <div class="summary-top">
-        <div style="min-width:0">
-          <div class="summary-label">Совместный счёт</div>
-          <div class="summary-total" id="totalAmount">0 ₽</div>
-          <div class="summary-expected" id="expectedSharesLine">Доли: 0 ₽ / 0 ₽</div>
-        </div>
-        <div class="summary-top-actions">
-          <button class="ratio-pill-btn" id="openGlobalRatioBtn" title="Выбрать соотношение долей">
-            <span class="r-guy" id="ratioPillGuy">50</span>
-            <span class="r-sep">/</span>
-            <span class="r-girl" id="ratioPillGirl">50</span>
-            <span style="font-size:10px;opacity:0.7">▾</span>
-          </button>
-          <button class="settle-mini-btn" id="settleBtn">Закрыть счёт</button>
-        </div>
-      </div>
-
-      <div class="ratio-wrap">
-        <div class="ratio-bar-outer">
-          <div class="ratio-bar">
-            <div class="ratio-guy" id="ratioGuy" style="width: 50%"></div>
-            <div class="ratio-girl" id="ratioGirl" style="width: 50%"></div>
+  <div class="app-shell">
+    <div class="app">
+      <!-- Top Header -->
+      <header class="topbar reveal-stagger" data-delay="1">
+        <div class="topbar-title">
+          <h1>Совместные траты</h1>
+          <div class="topbar-subtitle">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="periodSubtitle">Подключение к облаку…</span>
           </div>
-          <div class="ratio-target-mark" id="ratioTargetMark" style="left: 50%" title="Целевая доля"></div>
         </div>
-        <div class="ratio-labels">
-          <span id="pctGuyLabel">Парень · 50%</span>
-          <span id="pctGirlLabel">Девушка · 50%</span>
-        </div>
-      </div>
-
-      <div class="balance-banner even" id="balanceBanner">
-        <div class="balance-banner-left">
-          <span class="balance-dot" id="balanceDot" style="background: var(--green)"></span>
-          <span id="balanceText">В расчёте — баланс ровный</span>
-        </div>
-        <span class="balance-amount" id="balanceAmount">0 ₽</span>
-      </div>
-    </section>
-
-    <!-- View Mode Switch -->
-    <nav class="segmented" role="tablist">
-      <button class="seg-btn active" data-tab="columns">Двое</button>
-      <button class="seg-btn" data-tab="feed">Лента</button>
-      <button class="seg-btn" data-tab="stats">Статьи</button>
-    </nav>
-
-    <!-- Main View: Two Columns (Guy & Girl) -->
-    <main id="tab-columns">
-      <div class="columns-grid">
-        <!-- Guy Column -->
-        <section class="person-col">
-          <button class="avatar-btn" data-avatar-click="guy" aria-label="Сменить фото парня">
-            <div class="avatar-ring guy" id="guyAvatarSlot"></div>
-            <span class="avatar-cam-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            </span>
+        <div class="topbar-actions">
+          <button class="icon-btn ripple-host" id="syncBtn" aria-label="Обновить данные" title="Синхронизировать">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
           </button>
-          <div class="person-name" id="guyNameDisplay">Парень</div>
-          <div class="person-total guy" id="guyTotalDisplay">0 ₽</div>
-          <div class="person-plan" id="guyPlanDisplay">Доля: 0 ₽</div>
-          <button class="add-pill-btn guy" data-open-add="guy">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Внести
+          <button class="icon-btn ripple-host" id="themeBtn" aria-label="Сменить тему" title="Тема"></button>
+          <button class="icon-btn ripple-host" id="settingsBtn" aria-label="Настройки" title="Настройки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
           </button>
-          <div class="col-divider"></div>
-          <div class="col-expenses" id="guyExpensesList"></div>
+        </div>
+      </header>
+
+      <!-- Joint Account Summary Card -->
+      <section class="summary-card reveal-stagger" data-delay="2">
+        <div class="summary-top">
+          <div style="min-width:0">
+            <div class="summary-label">Совместный счёт</div>
+            <div class="summary-total" id="totalAmount">0 ₽</div>
+            <div class="summary-expected">
+              К оплате: <strong class="guy" id="expectedGuyAmt">0 ₽</strong> · <strong class="girl" id="expectedGirlAmt">0 ₽</strong>
+            </div>
+          </div>
+          <div class="summary-top-actions">
+            <button class="ratio-pill-btn ripple-host" id="openGlobalRatioBtn" title="Выбрать соотношение долей">
+              <span class="r-guy" id="ratioPillGuy">50</span>
+              <span class="r-sep">/</span>
+              <span class="r-girl" id="ratioPillGirl">50</span>
+              <span style="font-size:10px;opacity:0.7">▾</span>
+            </button>
+            <button class="settle-mini-btn ripple-host" id="settleBtn">Закрыть счёт</button>
+          </div>
+        </div>
+
+        <div class="ratio-wrap">
+          <div class="ratio-bar-outer">
+            <div class="ratio-bar">
+              <div class="ratio-guy" id="ratioGuy" style="width: 50%"></div>
+              <div class="ratio-girl" id="ratioGirl" style="width: 50%"></div>
+            </div>
+            <div class="ratio-target-mark" id="ratioTargetMark" style="left: 50%" title="Целевая доля"></div>
+          </div>
+          <div class="ratio-labels">
+            <span id="pctGuyLabel">Парень · 50%</span>
+            <span id="pctGirlLabel">Девушка · 50%</span>
+          </div>
+        </div>
+
+        <div class="balance-banner even" id="balanceBanner">
+          <div class="balance-banner-left">
+            <span class="balance-dot" id="balanceDot" style="background: var(--green)"></span>
+            <span id="balanceText">В расчёте — баланс ровный</span>
+          </div>
+          <span class="balance-amount" id="balanceAmount">0 ₽</span>
+        </div>
+      </section>
+
+      <!-- Sliding iOS Segmented View Switch -->
+      <nav class="segmented reveal-stagger" data-delay="3" role="tablist">
+        <div class="seg-indicator" id="segIndicator"></div>
+        <button class="seg-btn active" data-tab="columns" data-tab-index="0">Двое</button>
+        <button class="seg-btn" data-tab="feed" data-tab-index="1">Лента</button>
+        <button class="seg-btn" data-tab="stats" data-tab-index="2">Статьи</button>
+      </nav>
+
+      <!-- Animated Tab Stage -->
+      <div class="tab-stage reveal-stagger" data-delay="4">
+        <!-- Main View: Two Columns (Guy & Girl) -->
+        <main id="tab-columns" class="tab-pane">
+          <div class="columns-grid">
+            <!-- Guy Column -->
+            <section class="person-col" id="guyColCard">
+              <button class="avatar-btn" data-avatar-click="guy" aria-label="Сменить фото парня">
+                <div class="avatar-ring guy" id="guyAvatarSlot"></div>
+                <span class="avatar-cam-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                </span>
+              </button>
+              <div class="person-name" id="guyNameDisplay">Парень</div>
+              <div class="person-total guy" id="guyTotalDisplay">0 ₽</div>
+              <div class="person-plan" id="guyPlanDisplay">Доля: 0 ₽</div>
+              <button class="add-pill-btn guy ripple-host" data-open-add="guy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Внести
+              </button>
+              <div class="col-divider"></div>
+              <div class="col-expenses" id="guyExpensesList"></div>
+            </section>
+
+            <!-- Girl Column -->
+            <section class="person-col" id="girlColCard">
+              <button class="avatar-btn" data-avatar-click="girl" aria-label="Сменить фото девушки">
+                <div class="avatar-ring girl" id="girlAvatarSlot"></div>
+                <span class="avatar-cam-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                </span>
+              </button>
+              <div class="person-name" id="girlNameDisplay">Девушка</div>
+              <div class="person-total girl" id="girlTotalDisplay">0 ₽</div>
+              <div class="person-plan" id="girlPlanDisplay">Доля: 0 ₽</div>
+              <button class="add-pill-btn girl ripple-host" data-open-add="girl">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Внести
+              </button>
+              <div class="col-divider"></div>
+              <div class="col-expenses" id="girlExpensesList"></div>
+            </section>
+          </div>
+        </main>
+
+        <!-- Unified Feed Tab -->
+        <section id="tab-feed" class="card-panel tab-pane hidden">
+          <div class="feed-list" id="unifiedFeedList"></div>
         </section>
 
-        <!-- Girl Column -->
-        <section class="person-col">
-          <button class="avatar-btn" data-avatar-click="girl" aria-label="Сменить фото девушки">
-            <div class="avatar-ring girl" id="girlAvatarSlot"></div>
-            <span class="avatar-cam-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            </span>
-          </button>
-          <div class="person-name" id="girlNameDisplay">Девушка</div>
-          <div class="person-total girl" id="girlTotalDisplay">0 ₽</div>
-          <div class="person-plan" id="girlPlanDisplay">Доля: 0 ₽</div>
-          <button class="add-pill-btn girl" data-open-add="girl">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Внести
-          </button>
-          <div class="col-divider"></div>
-          <div class="col-expenses" id="girlExpensesList"></div>
+        <!-- Category Stats & Per-Category Split Tab -->
+        <section id="tab-stats" class="card-panel tab-pane hidden">
+          <div class="panel-hint">Нажмите на соотношение справа от любой статьи расходов, чтобы задать для неё отдельные доли парня и девушки.</div>
+          <div id="statsList"></div>
         </section>
       </div>
-    </main>
-
-    <!-- Unified Feed Tab -->
-    <section id="tab-feed" class="card-panel hidden">
-      <div class="feed-list" id="unifiedFeedList"></div>
-    </section>
-
-    <!-- Category Stats & Per-Category Split Tab -->
-    <section id="tab-stats" class="card-panel hidden">
-      <div class="panel-hint">Нажмите на соотношение справа от любой статьи расходов, чтобы задать для неё отдельные доли парня и девушки.</div>
-      <div id="statsList"></div>
-    </section>
+    </div>
   </div>
 
   <!-- Shared Backdrop -->
@@ -1741,15 +2518,18 @@
 
   <!-- Add / Edit Expense Calculator Sheet -->
   <div class="sheet" id="addSheet" role="dialog" aria-modal="true">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-header">
-      <div class="sheet-title" id="addSheetTitle">Внести трату</div>
-      <button class="close-circle" data-close-sheet aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="addSheetTitle">Внести трату</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
 
     <div class="payer-switch">
+      <div class="payer-slider" id="payerSlider"></div>
       <button class="payer-pill guy active" data-select-payer="guy" id="payerPillGuy">Парень</button>
       <button class="payer-pill girl" data-select-payer="girl" id="payerPillGirl">Девушка</button>
     </div>
@@ -1769,7 +2549,7 @@
         <span class="split-box-preview" id="expenseSplitPreview">50/50</span>
       </div>
       <div class="split-chips" id="expenseSplitChips"></div>
-      <div class="inline-slider-wrap hidden" id="expenseCustomSliderWrap">
+      <div class="inline-slider-wrap" id="expenseCustomSliderWrap">
         <div class="slider-readout">
           <span class="guy" id="expSliderGuyLbl">Парень 50%</span>
           <span class="girl" id="expSliderGirlLbl">Девушка 50%</span>
@@ -1780,50 +2560,52 @@
 
     <!-- Quick Add Round Pills -->
     <div class="quick-row">
-      <button class="quick-pill" data-quick="100">+100</button>
-      <button class="quick-pill" data-quick="300">+300</button>
-      <button class="quick-pill" data-quick="500">+500</button>
-      <button class="quick-pill" data-quick="1000">+1 000</button>
-      <button class="quick-pill" data-quick="2000">+2 000</button>
-      <button class="quick-pill" data-quick="5000">+5 000</button>
+      <button class="quick-pill ripple-host" data-quick="100">+100</button>
+      <button class="quick-pill ripple-host" data-quick="300">+300</button>
+      <button class="quick-pill ripple-host" data-quick="500">+500</button>
+      <button class="quick-pill ripple-host" data-quick="1000">+1 000</button>
+      <button class="quick-pill ripple-host" data-quick="2000">+2 000</button>
+      <button class="quick-pill ripple-host" data-quick="5000">+5 000</button>
     </div>
 
     <input type="text" class="note-input" id="noteInput" placeholder="Комментарий (необязательно)" maxlength="42" autocomplete="off" />
 
     <!-- iOS Circular Keypad -->
     <div class="keypad">
-      <button class="key-btn" data-key="7">7</button>
-      <button class="key-btn" data-key="8">8</button>
-      <button class="key-btn" data-key="9">9</button>
-      <button class="key-btn muted" data-key="back" aria-label="Стереть">⌫</button>
+      <button class="key-btn ripple-host" data-key="7">7</button>
+      <button class="key-btn ripple-host" data-key="8">8</button>
+      <button class="key-btn ripple-host" data-key="9">9</button>
+      <button class="key-btn muted ripple-host" data-key="back" aria-label="Стереть">⌫</button>
 
-      <button class="key-btn" data-key="4">4</button>
-      <button class="key-btn" data-key="5">5</button>
-      <button class="key-btn" data-key="6">6</button>
-      <button class="key-btn op" data-key="+">+</button>
+      <button class="key-btn ripple-host" data-key="4">4</button>
+      <button class="key-btn ripple-host" data-key="5">5</button>
+      <button class="key-btn ripple-host" data-key="6">6</button>
+      <button class="key-btn op ripple-host" data-key="+">+</button>
 
-      <button class="key-btn" data-key="1">1</button>
-      <button class="key-btn" data-key="2">2</button>
-      <button class="key-btn" data-key="3">3</button>
-      <button class="key-btn op" data-key="-">−</button>
+      <button class="key-btn ripple-host" data-key="1">1</button>
+      <button class="key-btn ripple-host" data-key="2">2</button>
+      <button class="key-btn ripple-host" data-key="3">3</button>
+      <button class="key-btn op ripple-host" data-key="-">−</button>
 
-      <button class="key-btn muted" data-key="clear">C</button>
-      <button class="key-btn" data-key="0">0</button>
-      <button class="key-btn" data-key="00">00</button>
-      <button class="key-btn op" data-key="=">=</button>
+      <button class="key-btn muted ripple-host" data-key="clear">C</button>
+      <button class="key-btn ripple-host" data-key="0">0</button>
+      <button class="key-btn ripple-host" data-key="00">00</button>
+      <button class="key-btn op ripple-host" data-key="=">=</button>
     </div>
 
-    <button class="submit-btn guy" id="submitExpenseBtn" disabled>Внести</button>
+    <button class="submit-btn guy ripple-host" id="submitExpenseBtn" disabled>Внести</button>
   </div>
 
   <!-- Global / Category Ratio Sheet -->
   <div class="sheet" id="ratioSheet" role="dialog" aria-modal="true">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-header">
-      <div class="sheet-title" id="ratioSheetTitle">Соотношение долей</div>
-      <button class="close-circle" data-close-sheet aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="ratioSheetTitle">Соотношение долей</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
 
     <div class="ratio-hero">
@@ -1840,31 +2622,31 @@
     </div>
 
     <div class="stepper-row">
-      <button class="step-btn" id="ratioMinusBtn" aria-label="Уменьшить долю парня">−</button>
+      <button class="step-btn ripple-host" id="ratioMinusBtn" aria-label="Уменьшить долю парня">−</button>
       <input type="range" min="0" max="100" step="1" value="50" class="ios-range" id="ratioSheetSlider" />
-      <button class="step-btn" id="ratioPlusBtn" aria-label="Увеличить долю парня">+</button>
+      <button class="step-btn ripple-host" id="ratioPlusBtn" aria-label="Увеличить долю парня">+</button>
     </div>
 
     <div class="preset-grid" id="ratioPresetGrid">
-      <button class="preset-btn" data-preset="50">50 / 50</button>
-      <button class="preset-btn" data-preset="60">60 / 40</button>
-      <button class="preset-btn" data-preset="70">70 / 30</button>
-      <button class="preset-btn" data-preset="40">40 / 60</button>
-      <button class="preset-btn" data-preset="30">30 / 70</button>
-      <button class="preset-btn" data-preset="80">80 / 20</button>
-      <button class="preset-btn" data-preset="100">100 / 0</button>
-      <button class="preset-btn" data-preset="0">0 / 100</button>
+      <button class="preset-btn ripple-host" data-preset="50">50 / 50</button>
+      <button class="preset-btn ripple-host" data-preset="60">60 / 40</button>
+      <button class="preset-btn ripple-host" data-preset="70">70 / 30</button>
+      <button class="preset-btn ripple-host" data-preset="40">40 / 60</button>
+      <button class="preset-btn ripple-host" data-preset="30">30 / 70</button>
+      <button class="preset-btn ripple-host" data-preset="80">80 / 20</button>
+      <button class="preset-btn ripple-host" data-preset="100">100 / 0</button>
+      <button class="preset-btn ripple-host" data-preset="0">0 / 100</button>
     </div>
 
     <div class="ratio-preview-note" id="ratioPreviewNote"></div>
 
     <div class="action-list">
-      <button class="submit-btn guy" id="applyRatioBtn">Применить</button>
-      <button class="action-row-btn hidden" id="resetCatRatioBtn">
+      <button class="submit-btn guy ripple-host" id="applyRatioBtn">Применить</button>
+      <button class="action-row-btn ripple-host hidden" id="resetCatRatioBtn">
         <span>Вернуть общее правило для этой статьи</span>
         <span>↺</span>
       </button>
-      <button class="action-row-btn hidden" id="applyToAllBtn">
+      <button class="action-row-btn ripple-host hidden" id="applyToAllBtn">
         <span>Применить ко всем тратам и статьям</span>
         <span>✓</span>
       </button>
@@ -1873,22 +2655,24 @@
 
   <!-- Quick Avatar Action Sheet -->
   <div class="sheet" id="avatarSheet" role="dialog" aria-modal="true">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-header">
-      <div class="sheet-title" id="avatarSheetTitle">Аватарка</div>
-      <button class="close-circle" data-close-sheet aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="avatarSheetTitle">Аватарка</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
     <div style="display:flex;justify-content:center;margin:6px 0 16px;">
       <div class="avatar-ring guy" id="avatarSheetPreview" style="width:96px;height:96px;"></div>
     </div>
     <div class="action-list">
-      <button class="action-row-btn" id="avatarChooseBtn" style="background:var(--guy-soft);color:var(--guy);border-color:var(--guy-glow);">
+      <button class="action-row-btn ripple-host" id="avatarChooseBtn" style="background:var(--guy-soft);color:var(--guy);border-color:var(--guy-glow);">
         <span>Загрузить фото с телефона</span>
         <span>+</span>
       </button>
-      <button class="action-row-btn danger hidden" id="avatarRemoveBtn">
+      <button class="action-row-btn danger ripple-host hidden" id="avatarRemoveBtn">
         <span>Удалить фото и вернуть иконку</span>
         <span>✕</span>
       </button>
@@ -1897,24 +2681,26 @@
 
   <!-- Expense Detail / Delete Sheet -->
   <div class="sheet" id="detailSheet" role="dialog" aria-modal="true">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-header">
-      <div class="sheet-title" id="detailTitle">Детали траты</div>
-      <button class="close-circle" data-close-sheet aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="detailTitle">Детали траты</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
     <div id="detailSummary" style="margin-bottom: 14px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.6;"></div>
     <div class="action-list">
-      <button class="action-row-btn" id="detailEditBtn">
+      <button class="action-row-btn ripple-host" id="detailEditBtn">
         <span>Редактировать сумму, статью или долю</span>
         <span>›</span>
       </button>
-      <button class="action-row-btn" id="detailSwapBtn">
+      <button class="action-row-btn ripple-host" id="detailSwapBtn">
         <span id="detailSwapText">Перенести на другого</span>
         <span>⇄</span>
       </button>
-      <button class="action-row-btn danger" id="detailDeleteBtn">
+      <button class="action-row-btn danger ripple-host" id="detailDeleteBtn">
         <span>Удалить запись</span>
         <span>✕</span>
       </button>
@@ -1923,12 +2709,14 @@
 
   <!-- Settings & Archive Sheet -->
   <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-header">
-      <div class="sheet-title">Настройки и синхронизация</div>
-      <button class="close-circle" data-close-sheet aria-label="Закрыть">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Настройки и синхронизация</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
 
     <div class="sync-card">
@@ -1936,7 +2724,7 @@
         <span class="sync-dot" id="settingsSyncDot"></span>
         <span id="settingsSyncText">Google Таблица подключена</span>
       </div>
-      <button class="settle-mini-btn" id="settingsSyncNowBtn">Обновить</button>
+      <button class="settle-mini-btn ripple-host" id="settingsSyncNowBtn">Обновить</button>
     </div>
 
     <div class="field-label">Аватарки</div>
@@ -1944,15 +2732,15 @@
       <div class="avatar-setting-card">
         <div class="avatar-ring guy" id="settingsGuyAvatar" style="width:62px;height:62px;"></div>
         <div class="avatar-setting-actions">
-          <button class="mini-pill" data-upload-avatar="guy">Фото</button>
-          <button class="mini-pill danger hidden" id="settingsDelGuyAvatar" data-delete-avatar="guy">✕</button>
+          <button class="mini-pill ripple-host" data-upload-avatar="guy">Фото</button>
+          <button class="mini-pill danger ripple-host hidden" id="settingsDelGuyAvatar" data-delete-avatar="guy">✕</button>
         </div>
       </div>
       <div class="avatar-setting-card">
         <div class="avatar-ring girl" id="settingsGirlAvatar" style="width:62px;height:62px;"></div>
         <div class="avatar-setting-actions">
-          <button class="mini-pill" data-upload-avatar="girl">Фото</button>
-          <button class="mini-pill danger hidden" id="settingsDelGirlAvatar" data-delete-avatar="girl">✕</button>
+          <button class="mini-pill ripple-host" data-upload-avatar="girl">Фото</button>
+          <button class="mini-pill danger ripple-host hidden" id="settingsDelGirlAvatar" data-delete-avatar="girl">✕</button>
         </div>
       </div>
     </div>
@@ -1968,15 +2756,15 @@
     </div>
 
     <div class="action-list">
-      <button class="action-row-btn" id="saveNamesBtn" style="background: var(--guy-soft); color: var(--guy); border-color: var(--guy-glow);">
+      <button class="action-row-btn ripple-host" id="saveNamesBtn" style="background: var(--guy-soft); color: var(--guy); border-color: var(--guy-glow);">
         <span>Сохранить имена для обоих</span>
         <span>✓</span>
       </button>
-      <button class="action-row-btn" id="copyReportBtn">
+      <button class="action-row-btn ripple-host" id="copyReportBtn">
         <span>Скопировать итог текстом</span>
         <span>↗</span>
       </button>
-      <button class="action-row-btn danger" id="clearAllBtn">
+      <button class="action-row-btn danger ripple-host" id="clearAllBtn">
         <span>Очистить текущий счёт</span>
         <span>✕</span>
       </button>
@@ -2012,6 +2800,7 @@
         fullName: 'Продукты',
         color: '#30d158',
         bg: 'rgba(48, 209, 88, 0.16)',
+        glow: 'rgba(48, 209, 88, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>'
       },
       {
@@ -2020,6 +2809,7 @@
         fullName: 'Квартплата',
         color: '#5e5ce6',
         bg: 'rgba(94, 92, 230, 0.18)',
+        glow: 'rgba(94, 92, 230, 0.36)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"></circle><path d="M10.85 12.15L19 4"></path><path d="M18 5l2 2"></path><path d="M15 8l2 2"></path></svg>'
       },
       {
@@ -2028,6 +2818,7 @@
         fullName: 'Коммунальные платежи',
         color: '#40c8e0',
         bg: 'rgba(64, 200, 224, 0.16)',
+        glow: 'rgba(64, 200, 224, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path><path d="M12 17a3 3 0 0 0 3-3"></path></svg>'
       },
       {
@@ -2036,6 +2827,7 @@
         fullName: 'Бензин',
         color: '#ffd60a',
         bg: 'rgba(255, 214, 10, 0.16)',
+        glow: 'rgba(255, 214, 10, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"></path><path d="M15 11h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L19 5"></path><rect x="6" y="6" width="6" height="5" rx="1"></rect><line x1="2" y1="22" x2="16" y2="22"></line></svg>'
       },
       {
@@ -2044,6 +2836,7 @@
         fullName: 'Кафе и рестораны',
         color: '#ff9f0a',
         bg: 'rgba(255, 159, 10, 0.16)',
+        glow: 'rgba(255, 159, 10, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>'
       },
       {
@@ -2052,6 +2845,7 @@
         fullName: 'Ремонт квартиры',
         color: '#ff6b35',
         bg: 'rgba(255, 107, 53, 0.18)',
+        glow: 'rgba(255, 107, 53, 0.36)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="6" rx="2"></rect><path d="M17 6h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7a2 2 0 0 0-2 2v1"></path><rect x="8" y="15" width="4" height="6" rx="1"></rect></svg>'
       },
       {
@@ -2060,6 +2854,7 @@
         fullName: 'Ремонт авто',
         color: '#30b0c7',
         bg: 'rgba(48, 176, 199, 0.18)',
+        glow: 'rgba(48, 176, 199, 0.36)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>'
       },
       {
@@ -2068,6 +2863,7 @@
         fullName: 'Дом и быт',
         color: '#0a84ff',
         bg: 'rgba(10, 132, 255, 0.16)',
+        glow: 'rgba(10, 132, 255, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
       },
       {
@@ -2076,6 +2872,7 @@
         fullName: 'Дорога и такси',
         color: '#64d2ff',
         bg: 'rgba(100, 210, 255, 0.16)',
+        glow: 'rgba(100, 210, 255, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>'
       },
       {
@@ -2084,6 +2881,7 @@
         fullName: 'Здоровье',
         color: '#ff453a',
         bg: 'rgba(255, 69, 58, 0.16)',
+        glow: 'rgba(255, 69, 58, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
       },
       {
@@ -2092,6 +2890,7 @@
         fullName: 'Отдых и досуг',
         color: '#bf5af2',
         bg: 'rgba(191, 90, 242, 0.16)',
+        glow: 'rgba(191, 90, 242, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
       },
       {
@@ -2100,6 +2899,7 @@
         fullName: 'Подарки',
         color: '#ff375f',
         bg: 'rgba(255, 55, 95, 0.16)',
+        glow: 'rgba(255, 55, 95, 0.34)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>'
       },
       {
@@ -2108,6 +2908,7 @@
         fullName: 'Другое',
         color: '#98989d',
         bg: 'rgba(152, 152, 157, 0.18)',
+        glow: 'rgba(152, 152, 157, 0.32)',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>'
       }
     ];
@@ -2126,9 +2927,10 @@
     let state = loadState();
     let currentTheme = localStorage.getItem(THEME_KEY) || 'dark';
     let activeTab = 'columns';
+    let activeTabIndex = 0;
     let modalPayer = 'guy';
     let modalCategory = 'groceries';
-    let modalGuyShare = null; // null = auto (category split or global split), else 0..100
+    let modalGuyShare = null;
     let modalCustomSliderOpen = false;
     let editingId = null;
     let selectedDetailId = null;
@@ -2136,7 +2938,7 @@
     let currentInput = '0';
 
     // Ratio Sheet state
-    let ratioSheetTarget = 'global'; // 'global' or category id
+    let ratioSheetTarget = 'global';
     let ratioSheetVal = 50;
 
     // Avatar upload target
@@ -2148,7 +2950,218 @@
     let pendingWrites = 0;
     let writeQueue = Promise.resolve();
     let isPulling = false;
+    let syncVersion = 0;
+    let isPickingAvatar = false;
 
+    // Motion / Animation Tracking State
+    let splashDismissed = false;
+    let hasPlayedInitialCascade = false;
+    let recentlyAddedId = null;
+    let prevDiffSign = null;
+    const animatedNumbers = new Map(); // elementId -> { current, rafId }
+
+    /* ============================================================
+       FLUID NUMBER ROLLING ENGINE (60–120 FPS)
+       ============================================================ */
+    function animateNumber(elId, target, formatter, duration = 520, bump = false) {
+      const el = typeof elId === 'string' ? document.getElementById(elId) : elId;
+      if (!el) return;
+      const key = typeof elId === 'string' ? elId : (el.id || Math.random());
+      const endVal = Math.round(Number(target) || 0);
+      const prev = animatedNumbers.get(key);
+
+      if (!prev) {
+        animatedNumbers.set(key, { current: endVal, rafId: null });
+        el.textContent = formatter(endVal);
+        return;
+      }
+
+      if (prev.rafId) cancelAnimationFrame(prev.rafId);
+      const startVal = prev.current;
+      if (startVal === endVal) {
+        el.textContent = formatter(endVal);
+        return;
+      }
+
+      if (bump) {
+        el.classList.remove('num-bump');
+        void el.offsetWidth;
+        el.classList.add('num-bump');
+      }
+
+      const startTime = performance.now();
+      const delta = endVal - startVal;
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        // Smooth iOS easeOutQuart
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const val = Math.round(startVal + delta * eased);
+        prev.current = val;
+        el.textContent = formatter(val);
+        if (progress < 1) {
+          prev.rafId = requestAnimationFrame(tick);
+        } else {
+          prev.current = endVal;
+          prev.rafId = null;
+          el.textContent = formatter(endVal);
+        }
+      }
+      prev.rafId = requestAnimationFrame(tick);
+    }
+
+    function fmtMoney(n) {
+      const rounded = Math.round(Number(n) || 0);
+      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function fmtPct(n) {
+      return Math.round(Number(n) || 0) + '%';
+    }
+
+    function fmtPlain(n) {
+      return String(Math.round(Number(n) || 0));
+    }
+
+    function fmtPlan(n) {
+      return `Доля: ${fmtMoney(n)}`;
+    }
+
+    /* ============================================================
+       HAPTIC FEEDBACK + TAP RIPPLE + FLOATING DELTA + CONFETTI
+       ============================================================ */
+    function haptic(ms = 8) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    document.addEventListener('pointerdown', e => {
+      const host = e.target.closest('.ripple-host, .expense-chip, .feed-item, .cat-split-pill, .split-chip');
+      if (!host) return;
+      if (!host.classList.contains('ripple-host')) host.classList.add('ripple-host');
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const rip = document.createElement('span');
+      rip.className = 'tap-ripple';
+      rip.style.width = rip.style.height = size + 'px';
+      rip.style.left = (e.clientX - rect.left) + 'px';
+      rip.style.top = (e.clientY - rect.top) + 'px';
+      host.appendChild(rip);
+      setTimeout(() => rip.remove(), 580);
+    }, { passive: true });
+
+    function spawnFloatingDelta(payer, amount) {
+      const targetEl = document.getElementById(payer === 'guy' ? 'guyTotalDisplay' : 'girlTotalDisplay');
+      if (!targetEl) return;
+      const rect = targetEl.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const el = document.createElement('div');
+      el.className = `float-delta ${payer}`;
+      el.textContent = `+${fmtMoney(amount)}`;
+      el.style.left = (rect.left + rect.width / 2) + 'px';
+      el.style.top = rect.top + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    function flashColumn(payer) {
+      const col = document.getElementById(payer === 'guy' ? 'guyColCard' : 'girlColCard');
+      if (!col) return;
+      const cls = payer === 'guy' ? 'col-flash-guy' : 'col-flash-girl';
+      col.classList.remove('col-flash-guy', 'col-flash-girl');
+      void col.offsetWidth;
+      col.classList.add(cls);
+      setTimeout(() => col.classList.remove(cls), 760);
+    }
+
+    // Smooth 60-120fps Confetti Engine
+    function launchConfetti(intensity = 70) {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+
+      const colors = ['#0a84ff', '#ff375f', '#30d158', '#ffd60a', '#bf5af2', '#64d2ff', '#ff9f0a'];
+      const pieces = [];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.34;
+
+      for (let i = 0; i < intensity; i++) {
+        const angle = (Math.PI * 2 * Math.random());
+        const speed = 3 + Math.random() * 9.5;
+        pieces.push({
+          x: cx + (Math.random() - 0.5) * 60,
+          y: cy + (Math.random() - 0.5) * 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.5,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          color: colors[i % colors.length],
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.008
+        });
+      }
+
+      if (window.__confettiRaf) cancelAnimationFrame(window.__confettiRaf);
+      function frame() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = 0;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22; // gentle gravity
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.alpha -= p.decay;
+          if (p.alpha > 0.02) {
+            alive++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        if (alive > 0) {
+          window.__confettiRaf = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          window.__confettiRaf = null;
+        }
+      }
+      window.__confettiRaf = requestAnimationFrame(frame);
+    }
+
+    /* ============================================================
+       SPLASH SCREEN DISMISSAL
+       ============================================================ */
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      const splash = document.getElementById('splashScreen');
+      if (splash) {
+        splash.classList.add('hide');
+        setTimeout(() => splash.remove(), 760);
+      }
+      requestAnimationFrame(() => {
+        document.body.classList.add('app-ready');
+        setTimeout(() => { hasPlayedInitialCascade = true; }, 900);
+      });
+    }
+
+    /* ============================================================
+       DATA & CLOUD SYNC LOGIC (100% COMPATIBLE WITH APPS SCRIPT V2)
+       ============================================================ */
     function clampPct(v, fallback = 50) {
       const n = Number(v);
       if (isNaN(n)) return fallback;
@@ -2229,7 +3242,7 @@
       return true;
     }
 
-    function setSyncUI(status, customNote = '') {
+    function setSyncUI(status, customNote = '', animateDone = false) {
       syncStatus = status;
       const dot = document.getElementById('syncDot');
       const sDot = document.getElementById('settingsSyncDot');
@@ -2239,6 +3252,12 @@
       dot.className = 'sync-dot' + (status === 'ok' ? '' : ' ' + status);
       sDot.className = 'sync-dot' + (status === 'ok' ? '' : ' ' + status);
       syncBtn.classList.toggle('spinning', status === 'syncing');
+
+      if (animateDone && status === 'ok') {
+        syncBtn.classList.remove('sync-done');
+        void syncBtn.offsetWidth;
+        syncBtn.classList.add('sync-done');
+      }
 
       if (status === 'syncing') {
         sText.textContent = customNote || 'Синхронизация с Google…';
@@ -2273,7 +3292,8 @@
     }
 
     async function pullFromCloud(showErrorToast = false) {
-      if (isPulling || pendingWrites > 0) return;
+      if (isPulling || pendingWrites > 0 || isPickingAvatar) return;
+      const startedVersion = syncVersion;
       isPulling = true;
       setSyncUI('syncing');
       try {
@@ -2285,24 +3305,28 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Server error');
-        if (pendingWrites === 0) {
+        if (pendingWrites === 0 && startedVersion === syncVersion) {
           applyServerPayload(data);
-          render();
+          render({ animateLists: false });
           if (document.getElementById('settingsSheet').classList.contains('open')) {
             renderSettingsAvatars();
             renderArchive();
           }
+          setSyncUI('ok', '', showErrorToast);
+          if (showErrorToast) showToast('Данные обновлены', 'var(--green)');
         }
-        setSyncUI('ok');
       } catch (err) {
-        setSyncUI('error');
-        if (showErrorToast) showToast('Не удалось обновить — проверь сеть');
+        if (pendingWrites === 0 && startedVersion === syncVersion) {
+          setSyncUI('error');
+          if (showErrorToast) showToast('Не удалось обновить — проверь сеть', 'var(--red)');
+        }
       } finally {
         isPulling = false;
       }
     }
 
     function pushActionToCloud(payload, successToast = '') {
+      syncVersion++;
       pendingWrites++;
       setSyncUI('syncing');
 
@@ -2318,28 +3342,34 @@
           const data = await res.json();
           if (!data.ok) throw new Error(data.error || 'Server error');
 
+          let avatarWarn = '';
+          if (payload.action === 'avatar' && payload.dataUrl) {
+            if (!('avatars' in data) || !data.avatars) {
+              avatarWarn = 'Скрипт таблицы не обновлён до Версии 2';
+            } else if (!data.avatars[payload.who]) {
+              data.avatars[payload.who] = payload.dataUrl;
+              avatarWarn = 'Фото не сохранилось в таблице — обновите Apps Script';
+            }
+          }
+
           pendingWrites = Math.max(0, pendingWrites - 1);
           if (pendingWrites === 0) {
             applyServerPayload(data);
-            render();
+            render({ animateLists: false });
             if (document.getElementById('settingsSheet').classList.contains('open')) {
               renderSettingsAvatars();
               renderArchive();
             }
-            setSyncUI('ok');
+            setSyncUI('ok', '', true);
           }
-          if (successToast) showToast(successToast);
+          if (avatarWarn) showToast(avatarWarn, 'var(--orange)');
+          else if (successToast) showToast(successToast, 'var(--green)');
         } catch (err) {
           pendingWrites = Math.max(0, pendingWrites - 1);
           setSyncUI('error');
-          showToast('Ошибка отправки — нажмите обновить');
+          showToast('Ошибка отправки — нажмите обновить', 'var(--red)');
         }
       });
-    }
-
-    function fmtMoney(n) {
-      const rounded = Math.round(Number(n) || 0);
-      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
     }
 
     function fmtDateShort(ts) {
@@ -2355,7 +3385,6 @@
       return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
     }
 
-    // Effective Guy Share % for a category (category override or global default)
     function getCategoryGuyShare(catId) {
       if (state.categorySplits && state.categorySplits[catId] !== undefined && state.categorySplits[catId] !== null) {
         return clampPct(state.categorySplits[catId], state.defaultGuyShare);
@@ -2363,7 +3392,6 @@
       return state.defaultGuyShare;
     }
 
-    // Effective Guy Share % for an expense entry
     function getEffectiveGuyShare(item) {
       if (item.guyShare !== null && item.guyShare !== undefined) {
         return clampPct(item.guyShare, state.defaultGuyShare);
@@ -2407,7 +3435,7 @@
       }
 
       const total = guyPaid + girlPaid;
-      const diff = guyPaid - guyExpected; // >0 => girl owes guy; <0 => guy owes girl
+      const diff = guyPaid - guyExpected;
       const effectiveGuyPct = total > 0 ? Math.round((guyExpected / total) * 100) : (overrideGlobalShare !== null ? overrideGlobalShare : state.defaultGuyShare);
 
       return { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, customCount, effectiveGuyPct };
@@ -2430,53 +3458,74 @@
       return `<span>${name}</span>`;
     }
 
-    function showToast(msg) {
+    function showToast(msg, dotColor = 'var(--green)') {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastDot').style.background = dotColor;
+      el.classList.remove('show');
+      void el.offsetWidth;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    function applyTheme() {
+    function applyTheme(animate = false) {
       const isLight = currentTheme === 'light';
       document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
       document.getElementById('themeColorMeta').setAttribute('content', isLight ? '#f2f2f7' : '#000000');
-      document.getElementById('themeBtn').innerHTML = isLight
+      const btn = document.getElementById('themeBtn');
+      btn.innerHTML = isLight
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+      if (animate) {
+        btn.classList.remove('theme-spin');
+        void btn.offsetWidth;
+        btn.classList.add('theme-spin');
+      }
     }
 
-    function render() {
+    function render(opts = {}) {
+      const animateLists = opts.animateLists !== undefined ? opts.animateLists : !hasPlayedInitialCascade;
       const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, customCount, effectiveGuyPct } = computeTotals();
       const gName = state.names.guy;
       const fName = state.names.girl;
       const defG = state.defaultGuyShare;
       const defF = 100 - defG;
 
-      // Avatars
-      document.getElementById('guyAvatarSlot').innerHTML = renderAvatarContent('guy');
-      document.getElementById('girlAvatarSlot').innerHTML = renderAvatarContent('girl');
+      // Avatars (only replace DOM if source changed, avoiding image flicker!)
+      const guySlot = document.getElementById('guyAvatarSlot');
+      const girlSlot = document.getElementById('girlAvatarSlot');
+      const nextGuyKey = (state.avatars && state.avatars.guy) || 'default-guy';
+      const nextGirlKey = (state.avatars && state.avatars.girl) || 'default-girl';
+      if (guySlot.dataset.avatarKey !== nextGuyKey) {
+        guySlot.dataset.avatarKey = nextGuyKey;
+        guySlot.innerHTML = renderAvatarContent('guy');
+      }
+      if (girlSlot.dataset.avatarKey !== nextGirlKey) {
+        girlSlot.dataset.avatarKey = nextGirlKey;
+        girlSlot.innerHTML = renderAvatarContent('girl');
+      }
 
-      // Names & Totals
+      // Names
       document.getElementById('guyNameDisplay').textContent = gName;
       document.getElementById('girlNameDisplay').textContent = fName;
       document.getElementById('payerPillGuy').innerHTML = renderPayerPillContent('guy');
       document.getElementById('payerPillGirl').innerHTML = renderPayerPillContent('girl');
 
-      document.getElementById('totalAmount').textContent = fmtMoney(total);
-      document.getElementById('expectedSharesLine').innerHTML =
-        `К оплате: <strong class="guy">${fmtMoney(guyExpected)}</strong> · <strong class="girl">${fmtMoney(girlExpected)}</strong>`;
+      // Animated Rolling Numbers Everywhere!
+      animateNumber('totalAmount', total, fmtMoney, 560, true);
+      animateNumber('expectedGuyAmt', guyExpected, fmtMoney, 500, false);
+      animateNumber('expectedGirlAmt', girlExpected, fmtMoney, 500, false);
+      animateNumber('guyTotalDisplay', guyPaid, fmtMoney, 520, true);
+      animateNumber('girlTotalDisplay', girlPaid, fmtMoney, 520, true);
+      animateNumber('guyPlanDisplay', guyExpected, fmtPlan, 480, false);
+      animateNumber('girlPlanDisplay', girlExpected, fmtPlan, 480, false);
 
-      // Top Ratio Pill
+      // Top Ratio Pill animated numbers
       const hasAnyCustom = customCount > 0 || Object.keys(state.categorySplits || {}).length > 0;
-      document.getElementById('ratioPillGuy').textContent = hasAnyCustom && total > 0 ? effectiveGuyPct : defG;
-      document.getElementById('ratioPillGirl').textContent = hasAnyCustom && total > 0 ? (100 - effectiveGuyPct) : defF;
-
-      document.getElementById('guyTotalDisplay').textContent = fmtMoney(guyPaid);
-      document.getElementById('girlTotalDisplay').textContent = fmtMoney(girlPaid);
-      document.getElementById('guyPlanDisplay').textContent = `Доля: ${fmtMoney(guyExpected)}`;
-      document.getElementById('girlPlanDisplay').textContent = `Доля: ${fmtMoney(girlExpected)}`;
+      const pillGuyVal = hasAnyCustom && total > 0 ? effectiveGuyPct : defG;
+      animateNumber('ratioPillGuy', pillGuyVal, fmtPlain, 400, false);
+      animateNumber('ratioPillGirl', 100 - pillGuyVal, fmtPlain, 400, false);
 
       updateSubtitle();
       document.getElementById('settleBtn').disabled = total === 0;
@@ -2494,51 +3543,66 @@
       const banner = document.getElementById('balanceBanner');
       const dot = document.getElementById('balanceDot');
       const text = document.getElementById('balanceText');
-      const amount = document.getElementById('balanceAmount');
 
-      if (Math.abs(diff) < 1) {
+      const curSign = Math.abs(diff) < 1 ? 0 : (diff > 0 ? 1 : -1);
+      if (curSign === 0) {
         banner.className = 'balance-banner even';
         dot.style.background = 'var(--green)';
         text.textContent = total === 0 ? 'Добавьте первую трату' : 'В расчёте — доли совпали';
-        amount.textContent = '0 ₽';
+        animateNumber('balanceAmount', 0, fmtMoney, 460, false);
+        if (prevDiffSign !== null && prevDiffSign !== 0 && total > 0) {
+          banner.classList.add('celebrate-even');
+          launchConfetti(42);
+        }
       } else if (diff > 0) {
         banner.className = 'balance-banner';
         dot.style.background = 'var(--girl)';
         text.textContent = `${fName} → ${gName}`;
-        amount.textContent = fmtMoney(diff);
+        animateNumber('balanceAmount', diff, fmtMoney, 500, true);
       } else {
         banner.className = 'balance-banner';
         dot.style.background = 'var(--guy)';
         text.textContent = `${gName} → ${fName}`;
-        amount.textContent = fmtMoney(Math.abs(diff));
+        animateNumber('balanceAmount', Math.abs(diff), fmtMoney, 500, true);
       }
+      prevDiffSign = curSign;
 
-      renderColumns();
-      renderFeed();
-      renderStats(total);
+      renderColumns(animateLists);
+      renderFeed(animateLists);
+      renderStats(total, animateLists);
+
+      // Clear one-shot pop marker
+      if (recentlyAddedId) {
+        setTimeout(() => { recentlyAddedId = null; }, 750);
+      }
     }
 
-    function renderColumns() {
+    function renderColumns(animateLists) {
       const guyList = state.expenses.filter(e => e.payer === 'guy').sort((a, b) => b.ts - a.ts);
       const girlList = state.expenses.filter(e => e.payer === 'girl').sort((a, b) => b.ts - a.ts);
 
-      renderColumnItems('guyExpensesList', guyList);
-      renderColumnItems('girlExpensesList', girlList);
+      renderColumnItems('guyExpensesList', guyList, 'guy', animateLists);
+      renderColumnItems('girlExpensesList', girlList, 'girl', animateLists);
     }
 
-    function renderColumnItems(containerId, items) {
+    function renderColumnItems(containerId, items, payer, animateLists) {
       const el = document.getElementById(containerId);
       if (items.length === 0) {
         el.innerHTML = '<div class="col-empty">Трат пока нет.<br>Нажмите «Внести»</div>';
         return;
       }
-      el.innerHTML = items.map(item => {
+      el.innerHTML = items.map((item, i) => {
         const cat = getCategory(item.category);
         const gs = getEffectiveGuyShare(item);
         const showBadge = gs !== state.defaultGuyShare || item.guyShare !== null;
         const subtitle = item.note ? escapeHtml(item.note) : `${cat.name} · ${fmtDateShort(item.ts)}`;
+        const isNew = item.id === recentlyAddedId;
+        const animClass = isNew
+          ? `item-new-pop ${payer === 'girl' ? 'girl-pop' : ''}`
+          : (animateLists ? 'item-enter' : '');
+        const delay = Math.min(i * 42, 320);
         return `
-          <button class="expense-chip" data-detail-id="${item.id}">
+          <button class="expense-chip ripple-host ${animClass}" style="--stagger:${delay}ms" data-detail-id="${item.id}">
             <span class="cat-circle-sm" style="background:${cat.bg}; color:${cat.color}">
               ${cat.icon}
             </span>
@@ -2554,21 +3618,23 @@
       }).join('');
     }
 
-    function renderFeed() {
+    function renderFeed(animateLists) {
       const el = document.getElementById('unifiedFeedList');
       const items = [...state.expenses].sort((a, b) => b.ts - a.ts);
       if (items.length === 0) {
         el.innerHTML = '<div class="col-empty" style="padding: 28px 10px;">Лента пуста. Внесите первую трату на вкладке «Двое».</div>';
         return;
       }
-      el.innerHTML = items.map(item => {
+      el.innerHTML = items.map((item, i) => {
         const cat = getCategory(item.category);
         const whoName = item.payer === 'guy' ? state.names.guy : state.names.girl;
         const title = item.note ? `${cat.fullName} · ${escapeHtml(item.note)}` : cat.fullName;
         const gs = getEffectiveGuyShare(item);
         const isCustom = isCustomSplitForItem(item);
+        const animClass = animateLists ? 'item-enter' : '';
+        const delay = Math.min(i * 38, 340);
         return `
-          <div class="feed-item" data-detail-id="${item.id}">
+          <div class="feed-item ripple-host ${animClass}" style="--stagger:${delay}ms" data-detail-id="${item.id}">
             <div class="feed-left">
               <span class="cat-circle-sm" style="width:38px;height:38px;background:${cat.bg};color:${cat.color}">
                 ${cat.icon}
@@ -2590,7 +3656,7 @@
       }).join('');
     }
 
-    function renderStats(total) {
+    function renderStats(total, animateLists) {
       const el = document.getElementById('statsList');
       const byCat = {};
       for (const cat of CATEGORIES) {
@@ -2610,15 +3676,18 @@
         .sort((a, b) => byCat[b.id].amount - byCat[a.id].amount);
       const emptyCats = CATEGORIES.filter(c => byCat[c.id].amount === 0);
 
+      let rowIdx = 0;
       const renderRow = (cat, withBar) => {
         const st = byCat[cat.id];
         const hasCatRule = state.categorySplits && state.categorySplits[cat.id] !== undefined;
         const ruleShare = hasCatRule ? clampPct(state.categorySplits[cat.id], state.defaultGuyShare) : state.defaultGuyShare;
         const pillText = hasCatRule ? `${ruleShare}/${100 - ruleShare}` : `Общ. ${ruleShare}/${100 - ruleShare}`;
         const pct = total > 0 ? Math.round((st.amount / total) * 100) : 0;
+        const delay = Math.min((rowIdx++) * 34, 340);
+        const animClass = animateLists ? 'item-enter' : '';
 
         return `
-          <div class="stat-row">
+          <div class="stat-row ${animClass}" style="--stagger:${delay}ms">
             <div class="stat-top">
               <div class="stat-left">
                 <span class="cat-circle-sm" style="background:${cat.bg};color:${cat.color}">${cat.icon}</span>
@@ -2632,10 +3701,10 @@
               </div>
               <div class="stat-right">
                 ${st.amount > 0 ? `<div class="stat-sum">${fmtMoney(st.amount)}<span class="stat-pct">${pct}%</span></div>` : ''}
-                <button class="cat-split-pill ${hasCatRule ? 'custom' : ''}" data-open-cat-ratio="${cat.id}">${pillText}</button>
+                <button class="cat-split-pill ripple-host ${hasCatRule ? 'custom' : ''}" data-open-cat-ratio="${cat.id}">${pillText}</button>
               </div>
             </div>
-            ${withBar ? `<div class="stat-track"><div class="stat-fill" style="width:${pct}%; background:${cat.color}"></div></div>` : ''}
+            ${withBar ? `<div class="stat-track"><div class="stat-fill" style="width:${pct}%; background:${cat.color}; --stagger:${delay + 60}ms"></div></div>` : ''}
           </div>
         `;
       };
@@ -2657,13 +3726,14 @@
       const grid = document.getElementById('catGrid');
       grid.innerHTML = CATEGORIES.map(cat => {
         const hasRule = state.categorySplits && state.categorySplits[cat.id] !== undefined;
+        const isSel = cat.id === modalCategory;
         return `
-          <button type="button" class="cat-btn ${cat.id === modalCategory ? 'selected' : ''}" data-cat="${cat.id}" style="color:${cat.id === modalCategory ? cat.color : ''}">
-            <span class="cat-circle" style="background:${cat.id === modalCategory ? cat.bg : 'var(--bg-elevated-2)'}; color:${cat.color}">
+          <button type="button" class="cat-btn ${isSel ? 'selected' : ''}" data-cat="${cat.id}" style="color:${isSel ? cat.color : ''}; --cat-glow:${cat.glow}">
+            <span class="cat-circle" style="background:${isSel ? cat.bg : 'var(--bg-elevated-2)'}; color:${cat.color}">
               ${cat.icon}
               ${hasRule ? '<span class="cat-custom-dot"></span>' : ''}
             </span>
-            <span class="cat-name" style="color:${cat.id === modalCategory ? 'var(--text)' : 'var(--text-secondary)'}">${cat.name}</span>
+            <span class="cat-name" style="color:${isSel ? 'var(--text)' : 'var(--text-secondary)'}">${cat.name}</span>
           </button>
         `;
       }).join('');
@@ -2703,7 +3773,7 @@
       chipsEl.innerHTML = chipsHtml;
 
       const wrap = document.getElementById('expenseCustomSliderWrap');
-      wrap.classList.toggle('hidden', !modalCustomSliderOpen);
+      wrap.classList.toggle('expanded', modalCustomSliderOpen);
       if (modalCustomSliderOpen) {
         const slider = document.getElementById('expCustomSlider');
         slider.value = effectiveShare;
@@ -2713,7 +3783,9 @@
       }
     }
 
-    /* Calculator Logic */
+    /* ============================================================
+       CALCULATOR LOGIC WITH SILKY NUMBER TICKS
+       ============================================================ */
     function evaluateCalc() {
       const expr = [...calcTokens];
       if (currentInput !== '') expr.push(currentInput);
@@ -2730,16 +3802,28 @@
       return Math.max(0, Math.round(result));
     }
 
-    function updateCalcDisplay() {
+    function updateCalcDisplay(rollSmooth = false) {
       const exprText = calcTokens.length > 0
         ? calcTokens.map(t => t === '-' ? '−' : t).join(' ') + (currentInput ? ' ' + currentInput : '')
         : '';
       const total = evaluateCalc();
       document.getElementById('calcExpr').textContent = exprText;
-      document.getElementById('calcValue').textContent = fmtMoney(total);
+
+      const valEl = document.getElementById('calcValue');
+      if (rollSmooth) {
+        animateNumber('calcValue', total, fmtMoney, 280, false);
+      } else {
+        const rec = animatedNumbers.get('calcValue');
+        if (rec && rec.rafId) cancelAnimationFrame(rec.rafId);
+        animatedNumbers.set('calcValue', { current: total, rafId: null });
+        valEl.textContent = fmtMoney(total);
+      }
+      valEl.classList.remove('calc-tick');
+      void valEl.offsetWidth;
+      valEl.classList.add('calc-tick');
 
       const submitBtn = document.getElementById('submitExpenseBtn');
-      submitBtn.className = `submit-btn ${modalPayer}`;
+      submitBtn.className = `submit-btn ${modalPayer} ripple-host`;
       submitBtn.disabled = total <= 0;
       submitBtn.textContent = editingId
         ? (total > 0 ? `Сохранить · ${fmtMoney(total)}` : 'Сохранить')
@@ -2749,9 +3833,12 @@
     }
 
     function handleKey(key) {
+      haptic(6);
+      let roll = false;
       if (key === 'clear') {
         calcTokens = [];
         currentInput = '0';
+        roll = true;
       } else if (key === 'back') {
         if (currentInput.length > 1) {
           currentInput = currentInput.slice(0, -1);
@@ -2778,6 +3865,7 @@
         const res = evaluateCalc();
         calcTokens = [];
         currentInput = String(res);
+        roll = true;
       } else {
         if (currentInput === '0' || currentInput === '') {
           currentInput = (key === '00' || key === '0') ? '0' : key;
@@ -2785,17 +3873,20 @@
           currentInput += key;
         }
       }
-      updateCalcDisplay();
+      updateCalcDisplay(roll);
     }
 
     function handleQuickAmount(addVal) {
+      haptic(10);
       const res = evaluateCalc() + addVal;
       calcTokens = [];
       currentInput = String(res);
-      updateCalcDisplay();
+      updateCalcDisplay(true);
     }
 
-    /* Ratio Sheet Logic (Global OR Per-Category) */
+    /* ============================================================
+       RATIO SHEET LOGIC (ROLLING PERCENTAGES & RUBLES)
+       ============================================================ */
     function openRatioSheet(target = 'global') {
       ratioSheetTarget = target;
       if (target === 'global') {
@@ -2806,11 +3897,11 @@
         ratioSheetVal = getCategoryGuyShare(target);
         document.getElementById('ratioSheetTitle').textContent = `Доли · ${cat.fullName}`;
       }
-      updateRatioSheetUI();
+      updateRatioSheetUI(false);
       openSheet('ratioSheet');
     }
 
-    function updateRatioSheetUI() {
+    function updateRatioSheetUI(smooth = true) {
       const gVal = clampPct(ratioSheetVal, 50);
       const fVal = 100 - gVal;
       const gName = state.names.guy;
@@ -2818,8 +3909,17 @@
 
       document.getElementById('ratioBoxGuyName').textContent = gName;
       document.getElementById('ratioBoxGirlName').textContent = fName;
-      document.getElementById('ratioBoxGuyPct').textContent = `${gVal}%`;
-      document.getElementById('ratioBoxGirlPct').textContent = `${fVal}%`;
+
+      const dur = smooth ? 220 : 0;
+      if (dur > 0) {
+        animateNumber('ratioBoxGuyPct', gVal, fmtPct, dur, false);
+        animateNumber('ratioBoxGirlPct', fVal, fmtPct, dur, false);
+      } else {
+        animatedNumbers.set('ratioBoxGuyPct', { current: gVal, rafId: null });
+        animatedNumbers.set('ratioBoxGirlPct', { current: fVal, rafId: null });
+        document.getElementById('ratioBoxGuyPct').textContent = fmtPct(gVal);
+        document.getElementById('ratioBoxGirlPct').textContent = fmtPct(fVal);
+      }
 
       const slider = document.getElementById('ratioSheetSlider');
       slider.value = gVal;
@@ -2836,8 +3936,15 @@
       if (ratioSheetTarget === 'global') {
         resetCatBtn.classList.add('hidden');
         const sim = computeTotals(gVal, false);
-        document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(sim.guyExpected);
-        document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(sim.girlExpected);
+        if (dur > 0) {
+          animateNumber('ratioBoxGuyRub', sim.guyExpected, fmtMoney, dur, false);
+          animateNumber('ratioBoxGirlRub', sim.girlExpected, fmtMoney, dur, false);
+        } else {
+          animatedNumbers.set('ratioBoxGuyRub', { current: Math.round(sim.guyExpected), rafId: null });
+          animatedNumbers.set('ratioBoxGirlRub', { current: Math.round(sim.girlExpected), rafId: null });
+          document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(sim.guyExpected);
+          document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(sim.girlExpected);
+        }
 
         let transferLine = 'Баланс ровный (0 ₽)';
         if (sim.diff >= 1) transferLine = `${fName} → ${gName}: ${fmtMoney(sim.diff)}`;
@@ -2858,8 +3965,15 @@
         const catTotal = catExpenses.reduce((s, e) => s + e.amount, 0);
         const catGuyRub = catTotal * (gVal / 100);
         const catGirlRub = catTotal - catGuyRub;
-        document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(catGuyRub);
-        document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(catGirlRub);
+        if (dur > 0) {
+          animateNumber('ratioBoxGuyRub', catGuyRub, fmtMoney, dur, false);
+          animateNumber('ratioBoxGirlRub', catGirlRub, fmtMoney, dur, false);
+        } else {
+          animatedNumbers.set('ratioBoxGuyRub', { current: Math.round(catGuyRub), rafId: null });
+          animatedNumbers.set('ratioBoxGirlRub', { current: Math.round(catGirlRub), rafId: null });
+          document.getElementById('ratioBoxGuyRub').textContent = fmtMoney(catGuyRub);
+          document.getElementById('ratioBoxGirlRub').textContent = fmtMoney(catGirlRub);
+        }
 
         const cat = getCategory(ratioSheetTarget);
         noteEl.innerHTML = catTotal > 0
@@ -2868,7 +3982,9 @@
       }
     }
 
-    /* Avatar Compression & Upload */
+    /* ============================================================
+       AVATAR COMPRESSION & UPLOAD (RACE-CONDITION SAFE)
+       ============================================================ */
     function openAvatarSheet(who) {
       avatarTarget = who;
       const name = state.names[who];
@@ -2883,6 +3999,9 @@
 
     function triggerAvatarPick(who) {
       avatarTarget = who;
+      isPickingAvatar = true;
+      clearTimeout(window.__pickResetTimer);
+      window.__pickResetTimer = setTimeout(() => { isPickingAvatar = false; }, 12000);
       const input = document.getElementById('avatarFileInput');
       input.value = '';
       input.click();
@@ -2896,7 +4015,7 @@
           const img = new Image();
           img.onerror = () => reject(new Error('Image decode error'));
           img.onload = () => {
-            const targetSize = 160;
+            const targetSize = 128;
             const canvas = document.createElement('canvas');
             canvas.width = targetSize;
             canvas.height = targetSize;
@@ -2910,9 +4029,17 @@
             ctx.fillRect(0, 0, targetSize, targetSize);
             ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
 
-            let dataUrl = canvas.toDataURL('image/jpeg', 0.74);
-            if (dataUrl.length > 42000) {
-              dataUrl = canvas.toDataURL('image/jpeg', 0.56);
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            if (dataUrl.length > 30000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.52);
+            }
+            if (dataUrl.length > 44000) {
+              canvas.width = 96;
+              canvas.height = 96;
+              ctx.fillStyle = '#1c1c1e';
+              ctx.fillRect(0, 0, 96, 96);
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, 96, 96);
+              dataUrl = canvas.toDataURL('image/jpeg', 0.6);
             }
             resolve(dataUrl);
           };
@@ -2926,10 +4053,18 @@
       if (!state.avatars) state.avatars = { guy: '', girl: '' };
       state.avatars[who] = dataUrl || '';
       saveLocalCache();
-      render();
+      render({ animateLists: false });
       renderSettingsAvatars();
       closeAllSheets();
-      showToast(dataUrl ? 'Аватарка обновлена' : 'Фото удалено');
+
+      const slot = document.getElementById(who === 'guy' ? 'guyAvatarSlot' : 'girlAvatarSlot');
+      if (slot) {
+        slot.classList.remove('avatar-updated');
+        void slot.offsetWidth;
+        slot.classList.add('avatar-updated');
+      }
+
+      showToast(dataUrl ? 'Аватарка обновлена' : 'Фото удалено', dataUrl ? 'var(--guy)' : 'var(--text-secondary)');
       pushActionToCloud({ action: 'avatar', who, dataUrl: dataUrl || '' });
     }
 
@@ -2940,18 +4075,68 @@
       document.getElementById('settingsDelGirlAvatar').classList.toggle('hidden', !(state.avatars && state.avatars.girl));
     }
 
-    /* Sheets Management */
+    /* ============================================================
+       SHEETS MANAGEMENT + INTERACTIVE SWIPE-TO-DISMISS
+       ============================================================ */
     function openSheet(id) {
-      closeAllSheets();
+      haptic(8);
+      document.querySelectorAll('.sheet').forEach(s => {
+        s.classList.remove('open', 'dragging');
+        s.style.transform = '';
+      });
+      document.body.classList.add('sheet-open');
       document.getElementById('backdrop').classList.add('open');
-      document.getElementById(id).classList.add('open');
+      const target = document.getElementById(id);
+      requestAnimationFrame(() => target.classList.add('open'));
     }
 
     function closeAllSheets() {
+      document.body.classList.remove('sheet-open');
       document.getElementById('backdrop').classList.remove('open');
-      document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+      document.querySelectorAll('.sheet').forEach(s => {
+        s.classList.remove('open', 'dragging');
+        s.style.transform = '';
+      });
       document.getElementById('noteInput').blur();
     }
+
+    // Attach iOS swipe-down drag-to-dismiss to every sheet drag zone
+    document.querySelectorAll('.sheet').forEach(sheet => {
+      const zone = sheet.querySelector('.sheet-drag-zone');
+      if (!zone) return;
+      let startY = 0;
+      let deltaY = 0;
+      let active = false;
+
+      zone.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        active = true;
+        startY = e.clientY;
+        deltaY = 0;
+        sheet.classList.add('dragging');
+        zone.setPointerCapture(e.pointerId);
+      });
+
+      zone.addEventListener('pointermove', e => {
+        if (!active) return;
+        deltaY = Math.max(0, e.clientY - startY);
+        sheet.style.transform = `translateY(${deltaY}px)`;
+      });
+
+      const endDrag = () => {
+        if (!active) return;
+        active = false;
+        sheet.classList.remove('dragging');
+        if (deltaY > 95) {
+          closeAllSheets();
+        } else {
+          sheet.style.transform = '';
+        }
+      };
+
+      zone.addEventListener('pointerup', endDrag);
+      zone.addEventListener('pointercancel', endDrag);
+    });
 
     function openAddModal(payer, existingItem = null) {
       modalPayer = existingItem ? existingItem.payer : payer;
@@ -2967,13 +4152,14 @@
 
       updatePayerPills();
       renderCategoryGrid();
-      updateCalcDisplay();
+      updateCalcDisplay(false);
       openSheet('addSheet');
     }
 
     function updatePayerPills() {
       document.getElementById('payerPillGuy').classList.toggle('active', modalPayer === 'guy');
       document.getElementById('payerPillGirl').classList.toggle('active', modalPayer === 'girl');
+      document.getElementById('payerSlider').classList.toggle('is-girl', modalPayer === 'girl');
     }
 
     function openDetailModal(id) {
@@ -3015,8 +4201,8 @@
         el.innerHTML = '<div style="font-size:13px;color:var(--text-tertiary);padding:8px 2px;">Закрытых счетов пока нет</div>';
         return;
       }
-      el.innerHTML = state.archive.slice(0, 15).map(a => `
-        <div class="archive-item">
+      el.innerHTML = state.archive.slice(0, 15).map((a, i) => `
+        <div class="archive-item" style="--stagger:${Math.min(i * 40, 280)}ms">
           <div class="archive-top">
             <span>${new Date(a.closedAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
             <span>${fmtMoney(a.total)}</span>
@@ -3041,28 +4227,55 @@
       })[m]);
     }
 
-    /* Event Listeners */
-    document.getElementById('syncBtn').addEventListener('click', () => pullFromCloud(true));
-    document.getElementById('settingsSyncNowBtn').addEventListener('click', () => pullFromCloud(true));
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    document.getElementById('syncBtn').addEventListener('click', () => { haptic(8); pullFromCloud(true); });
+    document.getElementById('settingsSyncNowBtn').addEventListener('click', () => { haptic(8); pullFromCloud(true); });
     document.getElementById('openGlobalRatioBtn').addEventListener('click', () => openRatioSheet('global'));
 
     document.getElementById('themeBtn').addEventListener('click', () => {
+      haptic(8);
       currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
       localStorage.setItem(THEME_KEY, currentTheme);
-      applyTheme();
+      applyTheme(true);
     });
 
     document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
     document.getElementById('backdrop').addEventListener('click', closeAllSheets);
     document.querySelectorAll('[data-close-sheet]').forEach(btn => btn.addEventListener('click', closeAllSheets));
 
+    // Animated Segmented Tabs
     document.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeTab = btn.dataset.tab;
+        const nextTab = btn.dataset.tab;
+        const nextIdx = Number(btn.dataset.tabIndex);
+        if (nextTab === activeTab) return;
+        haptic(6);
+
+        const dirClass = nextIdx > activeTabIndex ? 'enter-right' : 'enter-left';
+        activeTab = nextTab;
+        activeTabIndex = nextIdx;
+
+        document.getElementById('segIndicator').style.transform = `translateX(${nextIdx * 100}%)`;
         document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+
         ['columns', 'feed', 'stats'].forEach(t => {
-          document.getElementById('tab-' + t).classList.toggle('hidden', t !== activeTab);
+          const pane = document.getElementById('tab-' + t);
+          pane.classList.remove('enter-right', 'enter-left');
+          if (t === activeTab) {
+            pane.classList.remove('hidden');
+            void pane.offsetWidth;
+            pane.classList.add(dirClass);
+          } else {
+            pane.classList.add('hidden');
+          }
         });
+
+        // Trigger fresh cascade & progress bar growth on switching to feed/stats
+        const { total } = computeTotals();
+        if (activeTab === 'feed') renderFeed(true);
+        if (activeTab === 'stats') renderStats(total, true);
       });
     });
 
@@ -3086,13 +4299,20 @@
 
     document.getElementById('avatarFileInput').addEventListener('change', async e => {
       const file = e.target.files && e.target.files[0];
-      if (!file) return;
+      if (!file) {
+        isPickingAvatar = false;
+        return;
+      }
       try {
-        showToast('Обработка фото…');
+        syncVersion++;
+        showToast('Обработка фото…', 'var(--guy)');
         const dataUrl = await compressAvatarFile(file);
         setAvatar(avatarTarget, dataUrl);
       } catch (err) {
-        showToast('Не удалось загрузить фото');
+        showToast('Не удалось загрузить фото', 'var(--red)');
+      } finally {
+        clearTimeout(window.__pickResetTimer);
+        setTimeout(() => { isPickingAvatar = false; }, 1500);
       }
     });
 
@@ -3110,6 +4330,7 @@
       }
       const catTarget = e.target.closest('[data-cat]');
       if (catTarget) {
+        haptic(6);
         modalCategory = catTarget.dataset.cat;
         renderCategoryGrid();
         renderExpenseSplitUI();
@@ -3117,6 +4338,7 @@
       }
       const expSplitBtn = e.target.closest('[data-exp-split]');
       if (expSplitBtn) {
+        haptic(6);
         const val = expSplitBtn.dataset.expSplit;
         if (val === 'auto') {
           modalGuyShare = null;
@@ -3142,49 +4364,54 @@
     // Ratio Sheet controls
     document.getElementById('ratioSheetSlider').addEventListener('input', e => {
       ratioSheetVal = clampPct(e.target.value, 50);
-      updateRatioSheetUI();
+      updateRatioSheetUI(false);
     });
     document.getElementById('ratioMinusBtn').addEventListener('click', () => {
+      haptic(5);
       ratioSheetVal = Math.max(0, ratioSheetVal - 1);
-      updateRatioSheetUI();
+      updateRatioSheetUI(true);
     });
     document.getElementById('ratioPlusBtn').addEventListener('click', () => {
+      haptic(5);
       ratioSheetVal = Math.min(100, ratioSheetVal + 1);
-      updateRatioSheetUI();
+      updateRatioSheetUI(true);
     });
     document.querySelectorAll('#ratioPresetGrid .preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        haptic(8);
         ratioSheetVal = clampPct(btn.dataset.preset, 50);
-        updateRatioSheetUI();
+        updateRatioSheetUI(true);
       });
     });
 
     document.getElementById('applyRatioBtn').addEventListener('click', () => {
+      haptic(10);
       const val = clampPct(ratioSheetVal, 50);
       if (ratioSheetTarget === 'global') {
         state.defaultGuyShare = val;
         saveLocalCache();
-        render();
+        render({ animateLists: false });
         closeAllSheets();
-        showToast(`Соотношение ${val}/${100 - val}`);
+        showToast(`Соотношение ${val}/${100 - val}`, 'var(--guy)');
         pushActionToCloud({ action: 'split', defaultGuyShare: val, resetAll: false });
       } else {
         if (!state.categorySplits) state.categorySplits = {};
         state.categorySplits[ratioSheetTarget] = val;
         saveLocalCache();
-        render();
+        render({ animateLists: false });
         closeAllSheets();
         const cat = getCategory(ratioSheetTarget);
-        showToast(`${cat.name}: ${val}/${100 - val}`);
+        showToast(`${cat.name}: ${val}/${100 - val}`, cat.color);
         pushActionToCloud({ action: 'categorySplit', category: ratioSheetTarget, guyShare: val });
       }
     });
 
     document.getElementById('resetCatRatioBtn').addEventListener('click', () => {
       if (ratioSheetTarget === 'global') return;
+      haptic(8);
       if (state.categorySplits) delete state.categorySplits[ratioSheetTarget];
       saveLocalCache();
-      render();
+      render({ animateLists: false });
       closeAllSheets();
       showToast('Возвращено общее правило');
       pushActionToCloud({ action: 'categorySplit', category: ratioSheetTarget, guyShare: null });
@@ -3193,22 +4420,24 @@
     document.getElementById('applyToAllBtn').addEventListener('click', () => {
       const val = clampPct(ratioSheetVal, 50);
       if (!confirm(`Применить ${val}/${100 - val} ко всем текущим тратам и сбросить индивидуальные доли по статьям?`)) return;
+      haptic(12);
       state.defaultGuyShare = val;
       state.categorySplits = {};
       state.expenses = state.expenses.map(e => ({ ...e, guyShare: null }));
       saveLocalCache();
-      render();
+      render({ animateLists: false });
       closeAllSheets();
-      showToast(`Все траты пересчитаны ${val}/${100 - val}`);
+      showToast(`Все траты пересчитаны ${val}/${100 - val}`, 'var(--guy)');
       pushActionToCloud({ action: 'split', defaultGuyShare: val, resetAll: true });
     });
 
     // Payer switch inside modal
     document.querySelectorAll('[data-select-payer]').forEach(btn => {
       btn.addEventListener('click', () => {
+        haptic(6);
         modalPayer = btn.dataset.selectPayer;
         updatePayerPills();
-        updateCalcDisplay();
+        updateCalcDisplay(false);
       });
     });
 
@@ -3220,10 +4449,11 @@
       btn.addEventListener('click', () => handleQuickAmount(Number(btn.dataset.quick)));
     });
 
-    // Submit Expense
+    // Submit Expense with Pop, Column Flash & Floating Delta!
     document.getElementById('submitExpenseBtn').addEventListener('click', () => {
       const amount = evaluateCalc();
       if (amount <= 0) return;
+      haptic(14);
       const note = document.getElementById('noteInput').value.trim();
 
       if (editingId) {
@@ -3238,10 +4468,14 @@
             guyShare: modalGuyShare
           };
           state.expenses[idx] = updatedItem;
+          recentlyAddedId = updatedItem.id;
           saveLocalCache();
-          render();
           closeAllSheets();
-          showToast('Сохраняю изменения…');
+          setTimeout(() => {
+            render({ animateLists: false });
+            flashColumn(updatedItem.payer);
+          }, 120);
+          showToast('Сохраняю изменения…', 'var(--guy)');
           pushActionToCloud({ action: 'edit', item: updatedItem }, 'Запись обновлена');
         }
       } else {
@@ -3255,10 +4489,15 @@
           guyShare: modalGuyShare
         };
         state.expenses.push(newItem);
+        recentlyAddedId = newItem.id;
         saveLocalCache();
-        render();
         closeAllSheets();
-        showToast(`Внесено ${fmtMoney(amount)}`);
+        setTimeout(() => {
+          render({ animateLists: false });
+          flashColumn(newItem.payer);
+          spawnFloatingDelta(newItem.payer, newItem.amount);
+        }, 120);
+        showToast(`Внесено ${fmtMoney(amount)}`, newItem.payer === 'guy' ? 'var(--guy)' : 'var(--girl)');
         pushActionToCloud({ action: 'add', item: newItem });
       }
     });
@@ -3272,25 +4511,42 @@
     document.getElementById('detailSwapBtn').addEventListener('click', () => {
       const item = state.expenses.find(e => e.id === selectedDetailId);
       if (!item) return;
+      haptic(10);
       item.payer = item.payer === 'guy' ? 'girl' : 'guy';
+      recentlyAddedId = item.id;
       saveLocalCache();
-      render();
       closeAllSheets();
-      showToast('Трата перенесена');
+      setTimeout(() => {
+        render({ animateLists: false });
+        flashColumn(item.payer);
+      }, 140);
+      showToast('Трата перенесена', item.payer === 'guy' ? 'var(--guy)' : 'var(--girl)');
       pushActionToCloud({ action: 'swap', id: item.id });
     });
 
+    // Smooth Collapse Animation on Delete
     document.getElementById('detailDeleteBtn').addEventListener('click', () => {
       const delId = selectedDetailId;
-      state.expenses = state.expenses.filter(e => e.id !== delId);
-      saveLocalCache();
-      render();
+      haptic(12);
       closeAllSheets();
-      showToast('Запись удалена');
-      pushActionToCloud({ action: 'delete', id: delId });
+
+      const domNodes = document.querySelectorAll(`[data-detail-id="${delId}"]`);
+      domNodes.forEach(node => {
+        node.style.maxHeight = node.offsetHeight + 'px';
+        void node.offsetWidth;
+        node.classList.add('item-removing');
+      });
+
+      setTimeout(() => {
+        state.expenses = state.expenses.filter(e => e.id !== delId);
+        saveLocalCache();
+        render({ animateLists: false });
+        showToast('Запись удалена', 'var(--red)');
+        pushActionToCloud({ action: 'delete', id: delId });
+      }, 280);
     });
 
-    // Settle / Close Period
+    // Settle / Close Period with Celebration Confetti!
     document.getElementById('settleBtn').addEventListener('click', () => {
       const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, effectiveGuyPct } = computeTotals();
       if (total === 0) return;
@@ -3303,6 +4559,7 @@
       const ok = confirm(`Закрыть текущий счёт на ${fmtMoney(total)} (${effectiveGuyPct}/${100 - effectiveGuyPct})?\n${balanceLine}\n\nИтог сохранится в архиве у обоих, а список обнулится.`);
       if (!ok) return;
 
+      haptic(20);
       const record = {
         closedAt: Date.now(),
         total,
@@ -3311,24 +4568,27 @@
       state.archive.unshift(record);
       state.expenses = [];
       saveLocalCache();
-      render();
-      showToast('Счёт закрыт и сохранён в архив');
+      render({ animateLists: false });
+      launchConfetti(95);
+      showToast('Счёт закрыт и сохранён в архив', 'var(--green)');
       pushActionToCloud({ action: 'settle', record });
     });
 
     // Settings actions
     document.getElementById('saveNamesBtn').addEventListener('click', () => {
+      haptic(10);
       const g = document.getElementById('inputGuyName').value.trim() || 'Парень';
       const f = document.getElementById('inputGirlName').value.trim() || 'Девушка';
       state.names = { guy: g, girl: f };
       saveLocalCache();
-      render();
+      render({ animateLists: false });
       closeAllSheets();
-      showToast('Имена сохранены');
+      showToast('Имена сохранены', 'var(--green)');
       pushActionToCloud({ action: 'names', names: state.names });
     });
 
     document.getElementById('copyReportBtn').addEventListener('click', async () => {
+      haptic(8);
       const { guyPaid, girlPaid, guyExpected, girlExpected, total, diff, effectiveGuyPct } = computeTotals();
       const gName = state.names.guy;
       const fName = state.names.girl;
@@ -3346,7 +4606,7 @@
 
       try {
         await navigator.clipboard.writeText(report);
-        showToast('Отчёт скопирован');
+        showToast('Отчёт скопирован', 'var(--green)');
       } catch (e) {
         prompt('Скопируйте отчёт:', report);
       }
@@ -3354,15 +4614,16 @@
 
     document.getElementById('clearAllBtn').addEventListener('click', () => {
       if (state.expenses.length === 0) {
-        showToast('Счёт уже пуст');
+        showToast('Счёт уже пуст', 'var(--text-secondary)');
         return;
       }
       if (!confirm('Очистить все траты у обоих без сохранения в архив?')) return;
+      haptic(14);
       state.expenses = [];
       saveLocalCache();
-      render();
+      render({ animateLists: false });
       closeAllSheets();
-      showToast('Текущий счёт очищен');
+      showToast('Текущий счёт очищен', 'var(--red)');
       pushActionToCloud({ action: 'clear' });
     });
 
@@ -3376,10 +4637,11 @@
       if (document.visibilityState === 'visible') pullFromCloud(false);
     }, 25000);
 
-    // Init
-    applyTheme();
-    render();
+    // Boot Sequence with Stylish Splash Screen
+    applyTheme(false);
+    render({ animateLists: true });
     pullFromCloud(false);
+    setTimeout(dismissSplash, 1380);
   </script>
 </body>
 </html>

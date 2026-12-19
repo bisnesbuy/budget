@@ -830,7 +830,7 @@
     .segmented {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 15px;
@@ -844,7 +844,7 @@
       top: 3px;
       bottom: 3px;
       left: 3px;
-      width: calc((100% - 6px) / 3);
+      width: calc((100% - 6px) / 4);
       border-radius: 12px;
       background: var(--bg-elevated-2);
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--specular);
@@ -2501,6 +2501,116 @@
       }
     }
 
+
+
+    /* ============================================================
+       SETTLEMENT REPORT + MONTHLY PROFILE ANALYTICS
+       ============================================================ */
+    .report-card, .monthly-card {
+      background: var(--bg-elevated-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 14px;
+      margin: 12px 0;
+      animation: reportCardIn 620ms var(--spring-soft) both;
+    }
+    @keyframes reportCardIn {
+      from { opacity: 0; transform: translateY(16px) scale(.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .report-heading { font-size: 14px; font-weight: 750; margin-bottom: 11px; }
+    .report-total-line { display:flex; justify-content:space-between; gap:10px; color:var(--text-secondary); font-size:12px; margin-bottom:8px; }
+    .report-stacked, .month-stacked { display:flex; width:100%; height:12px; overflow:hidden; border-radius:999px; background:var(--bg-elevated-3); }
+    .report-stacked span, .month-stacked span { display:block; height:100%; transition:width 900ms var(--spring-soft); }
+    .report-stacked .guy-part, .month-stacked .guy-part { background:linear-gradient(90deg,#0066e6,var(--guy)); }
+    .report-stacked .girl-part, .month-stacked .girl-part { background:linear-gradient(90deg,var(--girl),#ff7892); }
+    .report-legend { display:flex; justify-content:space-between; gap:8px; margin-top:9px; font-size:12px; color:var(--text-secondary); }
+    .report-legend strong { color:var(--text); font-variant-numeric:tabular-nums; }
+    .report-transfer { display:flex; align-items:center; gap:11px; padding:13px; margin-top:12px; border-radius:16px; background:var(--green-soft); color:var(--green); }
+    .report-transfer.owes-guy { background:var(--girl-soft); color:var(--girl); }
+    .report-transfer.owes-girl { background:var(--guy-soft); color:var(--guy); }
+    .report-transfer-arrow { font-size:25px; line-height:1; font-weight:800; }
+    .report-transfer-copy { min-width:0; flex:1; font-size:12px; line-height:1.35; }
+    .report-transfer-copy strong { display:block; font-size:15px; margin-top:2px; }
+    .report-cat-row { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; }
+    .report-cat-row-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .report-cat-row-track { width:38%; height:6px; border-radius:99px; overflow:hidden; background:var(--bg-elevated-3); }
+    .report-cat-row-track span { display:block; height:100%; border-radius:99px; transform-origin:left; animation:growBarX 850ms var(--ios-ease) both; }
+    .monthly-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .monthly-head-title { font-size:15px; font-weight:750; }
+    .monthly-caption { color:var(--text-secondary); font-size:11px; margin-top:3px; }
+    .monthly-month { padding:10px 0; border-top:1px solid var(--border-subtle); }
+    .monthly-month:first-of-type { border-top:0; }
+    .monthly-month-top { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:7px; font-size:12px; }
+    .monthly-month-top strong { font-size:13px; font-variant-numeric:tabular-nums; }
+    .monthly-person-lines { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:7px; }
+    .monthly-person { min-width:0; font-size:11px; color:var(--text-secondary); }
+    .monthly-person strong { display:block; margin-top:2px; font-size:12px; color:var(--text); font-variant-numeric:tabular-nums; }
+    .monthly-empty { padding:12px 2px; color:var(--text-tertiary); font-size:12px; }
+    .archive-item .report-card { margin-bottom:0; padding:11px; }
+    .longpress-hint { font-size:10px; color:var(--text-tertiary); text-align:center; margin:-7px 0 8px; }
+    .expense-chip.longpress-armed { border-color:var(--red); background:var(--red); color:#fff; transform:scale(.97); }
+    .expense-chip.longpress-armed .expense-chip-amount,
+    .expense-chip.longpress-armed .expense-chip-meta { color:#fff; }
+    @media (prefers-reduced-motion: reduce) {
+      .report-card, .monthly-card { animation:none; }
+      .report-stacked span, .month-stacked span { transition:none; }
+    }
+
+
+    /* ============================================================
+       YEAR / MONTH / WEEK / DAY REPORT
+       ============================================================ */
+    #tab-report { padding: 12px; }
+    .report-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .report-eyebrow { color:var(--text-secondary); font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+    .report-title { font-size:23px; font-weight:750; letter-spacing:-.04em; margin-top:3px; }
+    .report-year-select { border:1px solid var(--border); background:var(--bg-elevated-2); color:var(--text); border-radius:13px; padding:10px 12px; font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; outline:none; }
+    .report-overview { background:linear-gradient(135deg,var(--bg-elevated),var(--bg-elevated-2)); border:1px solid var(--border); border-radius:22px; padding:16px; margin-bottom:14px; box-shadow:inset 0 1px 0 var(--specular); animation:fadeSoft .45s var(--ios-ease) both; }
+    .report-overview-total { font-size:29px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums; margin:4px 0 12px; }
+    .report-split-track { height:10px; display:flex; overflow:hidden; gap:2px; border-radius:99px; background:var(--bg-elevated-3); }
+    .report-split-guy { background:linear-gradient(90deg,#0066e6,var(--guy)); transition:width .7s var(--spring-soft); }
+    .report-split-girl { background:linear-gradient(90deg,var(--girl),#ff6482); transition:width .7s var(--spring-soft); }
+    .report-legend { display:flex; justify-content:space-between; gap:8px; margin-top:9px; font-size:11.5px; color:var(--text-secondary); }
+    .report-legend strong { display:block; color:var(--text); font-size:13px; margin-top:3px; }
+    .report-month { border:1px solid var(--border); border-radius:19px; background:var(--bg-elevated); margin:10px 0; overflow:hidden; animation:itemCascadeIn .45s var(--spring-soft) both; }
+    .report-month-head { width:100%; border:0; color:var(--text); background:transparent; padding:14px; display:flex; justify-content:space-between; align-items:center; text-align:left; cursor:pointer; gap:10px; }
+    .report-month-name { font-size:15px; font-weight:750; text-transform:capitalize; }
+    .report-month-meta { color:var(--text-secondary); font-size:11px; margin-top:3px; }
+    .report-month-sum { text-align:right; font-size:14px; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .report-month-chevron { display:inline-block; color:var(--text-tertiary); margin-left:5px; transition:transform .35s var(--spring); }
+    .report-month.open .report-month-chevron { transform:rotate(180deg); }
+    .report-month-body { padding:0 10px 12px; animation:fadeSoft .3s var(--ios-ease) both; }
+    .report-week { border-top:1px solid var(--border-subtle); padding:10px 2px 3px; }
+    .report-week-label { color:var(--text-tertiary); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:0 3px 7px; }
+    .report-day { display:grid; grid-template-columns:43px minmax(0,1fr) auto; align-items:center; gap:8px; width:100%; padding:9px 8px; border:1px solid transparent; border-radius:13px; background:transparent; color:var(--text); text-align:left; cursor:pointer; transition:background .22s ease, transform .25s var(--spring), border-color .22s ease; }
+    .report-day:active { transform:scale(.975); background:var(--bg-elevated-2); }
+    .report-day.selected { background:var(--guy-soft); border-color:var(--guy-glow); }
+    .report-day-num { font-size:17px; font-weight:750; font-variant-numeric:tabular-nums; }
+    .report-day-weekday { display:block; color:var(--text-tertiary); font-size:9px; font-weight:600; text-transform:uppercase; margin-top:1px; }
+    .report-day-info { min-width:0; }
+    .report-day-caption { color:var(--text-secondary); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .report-day-bar { height:4px; display:flex; overflow:hidden; border-radius:9px; background:var(--bg-elevated-3); margin-top:6px; max-width:170px; }
+    .report-day-bar span:first-child { background:var(--guy); }
+    .report-day-bar span:last-child { background:var(--girl); }
+    .report-day-amount { font-size:12px; font-weight:750; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .report-day.empty { opacity:.62; }
+    .report-day-detail { margin-top:14px; border:1px solid var(--border); border-radius:20px; padding:14px; background:var(--bg-elevated-2); animation:tabEnterRight .35s var(--ios-ease) both; }
+    .report-detail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .report-detail-date { font-size:17px; font-weight:750; text-transform:capitalize; }
+    .report-detail-total { font-size:18px; font-weight:800; white-space:nowrap; }
+    .report-expense-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--border-subtle); }
+    .report-expense-left { min-width:0; }
+    .report-expense-name { font-size:12px; font-weight:650; overflow-wrap:anywhere; }
+    .report-expense-meta { color:var(--text-secondary); font-size:10px; margin-top:3px; }
+    .report-expense-value { font-size:12px; font-weight:750; white-space:nowrap; }
+    .report-day-note-label { display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin:14px 0 7px; }
+    .report-day-note { width:100%; min-height:76px; resize:vertical; border:1px solid var(--border); border-radius:13px; padding:11px 12px; color:var(--text); background:var(--bg-elevated); font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; outline:none; transition:border-color .2s,box-shadow .2s; }
+    .report-day-note:focus { border-color:var(--guy); box-shadow:0 0 0 3px var(--guy-soft); }
+    .report-note-status { color:var(--text-tertiary); font-size:10px; text-align:right; margin-top:5px; }
+    .report-empty { text-align:center; color:var(--text-secondary); padding:18px 8px; font-size:12px; line-height:1.5; }
+    @media (max-width:380px) { .seg-btn {font-size:11px;padding-left:2px;padding-right:2px;} .report-day {grid-template-columns:38px minmax(0,1fr) auto;gap:6px;padding:8px 5px;} .report-day-amount{font-size:11px;} }
+
   </style>
 </head>
 <body>
@@ -2617,6 +2727,7 @@
         <button class="seg-btn active" data-tab="columns" data-tab-index="0">Двое</button>
         <button class="seg-btn" data-tab="feed" data-tab-index="1">Лента</button>
         <button class="seg-btn" data-tab="stats" data-tab-index="2">Статьи</button>
+        <button class="seg-btn" data-tab="report" data-tab-index="3">Отчёт</button>
       </nav>
 
       <!-- Animated Tab Stage -->
@@ -2639,6 +2750,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 Внести
               </button>
+              <div class="longpress-hint">Удерживайте трату ниже, чтобы удалить</div>
               <div class="col-divider"></div>
               <div class="col-expenses" id="guyExpensesList"></div>
             </section>
@@ -2658,6 +2770,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 Внести
               </button>
+              <div class="longpress-hint">Удерживайте трату ниже, чтобы удалить</div>
               <div class="col-divider"></div>
               <div class="col-expenses" id="girlExpensesList"></div>
             </section>
@@ -2673,6 +2786,11 @@
         <section id="tab-stats" class="card-panel tab-pane hidden">
           <div class="panel-hint">Нажмите на соотношение справа от любой статьи расходов, чтобы задать для неё отдельные доли парня и девушки.</div>
           <div id="statsList"></div>
+        </section>
+
+        <!-- Yearly calendar report -->
+        <section id="tab-report" class="card-panel tab-pane hidden">
+          <div id="reportCalendar"></div>
         </section>
       </div>
     </div>
@@ -2870,6 +2988,21 @@
         <span>✕</span>
       </button>
     </div>
+  </div>
+
+  <!-- Closed Account Result Sheet -->
+  <div class="sheet" id="settledReportSheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Итоги закрытого счёта</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div id="settledReportContent"></div>
+    <button class="submit-btn guy ripple-host" id="settledReportDoneBtn" style="margin-top:12px;">Готово</button>
   </div>
 
   <!-- Settings & Archive Sheet -->
@@ -3151,7 +3284,8 @@
       defaultGuyShare: 50,
       categorySplits: {},
       expenses: [],
-      archive: []
+      archive: [],
+      reportDayNotes: {}
     };
 
     let state = loadState();
@@ -3433,7 +3567,8 @@
           defaultGuyShare: parsed.defaultGuyShare !== undefined ? clampPct(parsed.defaultGuyShare, 50) : 50,
           categorySplits: (parsed.categorySplits && typeof parsed.categorySplits === 'object') ? parsed.categorySplits : {},
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses.map(normalizeExpense) : [],
-          archive: Array.isArray(parsed.archive) ? parsed.archive : []
+          archive: Array.isArray(parsed.archive) ? parsed.archive : [],
+          reportDayNotes: (parsed.reportDayNotes && typeof parsed.reportDayNotes === 'object') ? parsed.reportDayNotes : {}
         };
       } catch (e) {
         return structuredClone(defaultState);
@@ -3474,6 +3609,7 @@
         ? data.categorySplits
         : state.categorySplits;
 
+      const preservedDayNotes = state.reportDayNotes || {};
       state = {
         names: {
           guy: (data.names && data.names.guy) || 'Парень',
@@ -3483,7 +3619,8 @@
         defaultGuyShare: nextDefaultShare,
         categorySplits: nextCatSplits,
         expenses: Array.isArray(data.expenses) ? data.expenses.map(normalizeExpense) : [],
-        archive: Array.isArray(data.archive) ? data.archive : []
+        archive: Array.isArray(data.archive) ? data.archive : [],
+        reportDayNotes: (data.reportDayNotes && typeof data.reportDayNotes === 'object') ? data.reportDayNotes : preservedDayNotes
       };
       saveLocalCache();
       lastSyncTs = Date.now();
@@ -3620,13 +3757,25 @@
       });
     }
 
-    function fmtDateShort(ts) {
-      const d = new Date(ts);
-      const now = new Date();
-      const sameDay = d.toDateString() === now.toDateString();
+    function getDayPeriod(date) {
+      const hour = date.getHours();
+      if (hour >= 5 && hour < 12) return 'Утро';
+      if (hour >= 12 && hour < 17) return 'День';
+      if (hour >= 17 && hour < 23) return 'Вечер';
+      return 'Ночь';
+    }
+
+    function fmtDateFull(ts, includeTime = true) {
+      const d = new Date(Number(ts) || Date.now());
+      const weekday = d.toLocaleDateString('ru-RU', { weekday: 'long' });
+      const date = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      const label = `${getDayPeriod(d)} ${weekday} ${date}`;
       const time = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-      if (sameDay) return time;
-      return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+      return includeTime ? `${label} · ${time}` : label;
+    }
+
+    function fmtDateShort(ts) {
+      return fmtDateFull(ts, true);
     }
 
     function getCategory(id) {
@@ -3818,6 +3967,7 @@
       renderColumns(animateLists);
       renderFeed(animateLists);
       renderStats(total, animateLists);
+      if (activeTab === 'report') renderReportCalendar(animateLists);
 
       // Clear one-shot pop marker
       if (recentlyAddedId) {
@@ -3843,7 +3993,7 @@
         const cat = getCategory(item.category);
         const gs = getEffectiveGuyShare(item);
         const showBadge = gs !== state.defaultGuyShare || item.guyShare !== null;
-        const subtitle = item.note ? escapeHtml(item.note) : `${cat.name} · ${fmtDateShort(item.ts)}`;
+        const subtitle = item.note ? `${escapeHtml(item.note)} · ${fmtDateShort(item.ts)}` : `${cat.name} · ${fmtDateShort(item.ts)}`;
         const isNew = item.id === recentlyAddedId;
         const animClass = isNew
           ? `item-new-pop ${payer === 'girl' ? 'girl-pop' : ''}`
@@ -3904,6 +4054,233 @@
       }).join('');
     }
 
+    function getHistoricalExpenses() {
+      const history = [];
+      for (const record of (state.archive || [])) {
+        if (Array.isArray(record.expenses)) history.push(...record.expenses.map(normalizeExpense));
+      }
+      history.push(...(state.expenses || []).map(normalizeExpense));
+      return history;
+    }
+
+
+    // Report calendar state. Daily comments are kept in the local cache so that
+    // cloud refreshes cannot erase notes from this device.
+    let reportYear = new Date().getFullYear();
+    let reportSelectedDate = reportDateKey(new Date());
+    let reportOpenMonths = new Set([`${reportYear}-${String(new Date().getMonth()+1).padStart(2,'0')}`]);
+
+    function reportPlural(n, forms) {
+      const v=Math.abs(Number(n))%100, n10=v%10;
+      if(v>10 && v<20) return forms[2];
+      if(n10>1 && n10<5) return forms[1];
+      if(n10===1) return forms[0];
+      return forms[2];
+    }
+
+    function reportDateKey(date) {
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    }
+
+    function reportExpensesByDate() {
+      const map = new Map();
+      for (const item of getHistoricalExpenses()) {
+        const d = new Date(item.ts);
+        if (!Number.isFinite(d.getTime())) continue;
+        const key = reportDateKey(d);
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(item);
+      }
+      for (const list of map.values()) list.sort((a,b)=>a.ts-b.ts);
+      return map;
+    }
+
+    function renderReportCalendar(animate = false) {
+      const root = document.getElementById('reportCalendar');
+      if (!root) return;
+      const all = getHistoricalExpenses();
+      const dateMap = reportExpensesByDate();
+      const years = new Set([new Date().getFullYear()]);
+      all.forEach(e => years.add(new Date(e.ts).getFullYear()));
+      const yearOptions = [...years].sort((a,b)=>b-a);
+      const yearItems = yearOptions.map(y=>`<option value="${y}" ${y===reportYear?'selected':''}>${y}</option>`).join('');
+      const yearItemsWithCurrent = yearOptions.includes(reportYear) ? yearItems : `<option value="${reportYear}" selected>${reportYear}</option>${yearItems}`;
+      const yearExpenses = all.filter(e=>new Date(e.ts).getFullYear()===reportYear);
+      const guy = yearExpenses.filter(e=>e.payer==='guy').reduce((n,e)=>n+(Number(e.amount)||0),0);
+      const girl = yearExpenses.filter(e=>e.payer==='girl').reduce((n,e)=>n+(Number(e.amount)||0),0);
+      const total = guy+girl;
+      const months = [];
+      const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+      for (let month=0; month<12; month++) {
+        const monthKey = `${reportYear}-${String(month+1).padStart(2,'0')}`;
+        const monthItems = yearExpenses.filter(e=>new Date(e.ts).getMonth()===month);
+        const mg = monthItems.filter(e=>e.payer==='guy').reduce((n,e)=>n+(Number(e.amount)||0),0);
+        const mf = monthItems.filter(e=>e.payer==='girl').reduce((n,e)=>n+(Number(e.amount)||0),0);
+        const mt = mg+mf;
+        const first = new Date(reportYear,month,1);
+        const last = new Date(reportYear,month+1,0);
+        const offset = (first.getDay()+6)%7;
+        const weeks = [];
+        let day = 1;
+        while (day <= last.getDate()) {
+          const startDay = day;
+          const cells = [];
+          for (let col=0; col<7; col++) {
+            const calendarIndex = (weeks.length===0 ? col-offset : col);
+            if ((weeks.length===0 && calendarIndex<0) || day>last.getDate()) continue;
+            const d = new Date(reportYear,month,day);
+            const key = reportDateKey(d);
+            const items = dateMap.get(key)||[];
+            const dg = items.filter(e=>e.payer==='guy').reduce((n,e)=>n+(Number(e.amount)||0),0);
+            const df = items.filter(e=>e.payer==='girl').reduce((n,e)=>n+(Number(e.amount)||0),0);
+            const dt = dg+df;
+            const selected = reportSelectedDate===key;
+            const weekday = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][d.getDay()];
+            const summary = items.length ? `${items.length} ${reportPlural(items.length,['трата','траты','трат'])} · ${escapeHtml(items.slice(0,2).map(e=>getCategory(e.category).fullName).join(', '))}` : 'Нет расходов';
+            cells.push(`<button class="report-day ${selected?'selected':''} ${items.length?'':'empty'}" data-report-date="${key}">
+              <span class="report-day-num">${day}<span class="report-day-weekday">${weekday}</span></span>
+              <span class="report-day-info"><span class="report-day-caption">${summary}</span>${dt?`<span class="report-day-bar"><span style="width:${dg/dt*100}%"></span><span style="width:${df/dt*100}%"></span></span>`:''}</span>
+              <span class="report-day-amount">${dt?fmtMoney(dt):'·'}</span>
+            </button>`);
+            day++;
+          }
+          weeks.push(`<div class="report-week"><div class="report-week-label">Неделя ${weeks.length+1} · ${startDay}–${day-1}</div>${cells.join('')}</div>`);
+        }
+        const isOpen = reportOpenMonths.has(monthKey);
+        months.push(`<article class="report-month ${isOpen?'open':''}" style="animation-delay:${animate?Math.min(month*28,300):0}ms">
+          <button class="report-month-head" data-report-month="${monthKey}" aria-expanded="${isOpen}">
+            <span><span class="report-month-name">${monthNames[month]}</span><span class="report-month-meta">${monthItems.length} ${reportPlural(monthItems.length,['трата','траты','трат'])}</span></span>
+            <span class="report-month-sum">${fmtMoney(mt)} <span class="report-month-chevron">⌄</span></span>
+          </button>
+          ${isOpen?`<div class="report-month-body">${weeks.join('')}</div>`:''}
+        </article>`);
+      }
+      const gPct = total ? guy/total*100 : 50;
+      const fPct = 100-gPct;
+      const selectedItems = dateMap.get(reportSelectedDate)||[];
+      const selectedDate = new Date(`${reportSelectedDate}T12:00:00`);
+      const dayGuy = selectedItems.filter(e=>e.payer==='guy').reduce((n,e)=>n+(Number(e.amount)||0),0);
+      const dayGirl = selectedItems.filter(e=>e.payer==='girl').reduce((n,e)=>n+(Number(e.amount)||0),0);
+      const dayTotal = dayGuy+dayGirl;
+      const detailRows = selectedItems.length ? selectedItems.map(item=>{
+        const cat=getCategory(item.category);
+        const payer=item.payer==='girl'?state.names.girl:state.names.guy;
+        return `<div class="report-expense-row"><div class="report-expense-left"><div class="report-expense-name">${cat.icon} ${escapeHtml(cat.fullName)}${item.note?` · ${escapeHtml(item.note)}`:''}</div><div class="report-expense-meta">${escapeHtml(payer)} · ${new Date(item.ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div><div class="report-expense-value">${fmtMoney(item.amount)}</div></div>`;
+      }).join('') : '<div class="report-empty">В этот день расходов нет. Комментарий всё равно можно сохранить.</div>';
+      const note = (state.reportDayNotes||{})[reportSelectedDate]||'';
+      root.innerHTML = `
+        <div class="report-toolbar"><div><div class="report-eyebrow">Финансовая история</div><div class="report-title">Отчёт</div></div><select class="report-year-select" id="reportYearSelect" aria-label="Выбрать год">${yearItemsWithCurrent}</select></div>
+        <div class="report-overview"><div class="report-eyebrow">Всего за ${reportYear} год</div><div class="report-overview-total">${fmtMoney(total)}</div><div class="report-split-track"><span class="report-split-guy" style="width:${gPct}%"></span><span class="report-split-girl" style="width:${fPct}%"></span></div><div class="report-legend"><span>🔵 ${escapeHtml(state.names.guy)} · ${Math.round(gPct)}%<strong>${fmtMoney(guy)}</strong></span><span style="text-align:right">🔴 ${escapeHtml(state.names.girl)} · ${Math.round(fPct)}%<strong>${fmtMoney(girl)}</strong></span></div></div>
+        <div class="report-eyebrow" style="margin:18px 2px 8px">Месяцы и недели · нажмите на день</div>
+        <div id="reportMonths">${months.join('')}</div>
+        <div class="report-day-detail" id="reportDayDetail">
+          <div class="report-detail-head"><div><div class="report-eyebrow">Выбранный день</div><div class="report-detail-date">${selectedDate.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="report-detail-total">${fmtMoney(dayTotal)}</div></div>
+          ${detailRows}
+          <div class="report-legend"><span>${escapeHtml(state.names.guy)}<strong style="color:var(--guy)">${fmtMoney(dayGuy)}</strong></span><span style="text-align:right">${escapeHtml(state.names.girl)}<strong style="color:var(--girl)">${fmtMoney(dayGirl)}</strong></span></div>
+          <label class="report-day-note-label" for="reportDayNote">Комментарий к этому дню</label><textarea class="report-day-note" id="reportDayNote" maxlength="1500" placeholder="Например: продукты на неделю, совместная поездка...">${escapeHtml(note)}</textarea><div class="report-note-status" id="reportNoteStatus">${note?'Комментарий сохранён':'Сохраняется автоматически'}</div>
+        </div>`;
+      const yearSelect=document.getElementById('reportYearSelect');
+      yearSelect.addEventListener('change',()=>{
+        reportYear=Number(yearSelect.value);
+        reportSelectedDate=`${reportYear}-01-01`;
+        reportOpenMonths=new Set([`${reportYear}-01`]);
+        renderReportCalendar(true);
+      });
+      root.querySelectorAll('[data-report-month]').forEach(btn=>btn.addEventListener('click',()=>{
+        const key=btn.dataset.reportMonth;
+        if(reportOpenMonths.has(key)) reportOpenMonths.delete(key); else reportOpenMonths.add(key);
+        renderReportCalendar(false);
+      }));
+      root.querySelectorAll('[data-report-date]').forEach(btn=>btn.addEventListener('click',()=>{
+        reportSelectedDate=btn.dataset.reportDate;
+        const monthKey=reportSelectedDate.slice(0,7);
+        reportOpenMonths.add(monthKey);
+        renderReportCalendar(false);
+        document.getElementById('reportDayDetail')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }));
+      const noteInput=document.getElementById('reportDayNote');
+      noteInput.addEventListener('input',()=>{
+        state.reportDayNotes=state.reportDayNotes||{};
+        const value=noteInput.value;
+        if(value.trim()) state.reportDayNotes[reportSelectedDate]=value;
+        else delete state.reportDayNotes[reportSelectedDate];
+        saveLocalCache();
+        const status=document.getElementById('reportNoteStatus');
+        if(status) status.textContent='Сохранено';
+      });
+    }
+
+    function renderMonthlyReports(animateLists = false) {
+      const all = getHistoricalExpenses();
+      const byMonth = new Map();
+      for (const item of all) {
+        const d = new Date(item.ts);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        if (!byMonth.has(key)) byMonth.set(key, { guy: 0, girl: 0, count: 0 });
+        const row = byMonth.get(key);
+        row[item.payer === 'girl' ? 'girl' : 'guy'] += Number(item.amount) || 0;
+        row.count++;
+      }
+      const months = [...byMonth.entries()].sort((a,b) => b[0].localeCompare(a[0])).slice(0, 12);
+      const monthHtml = months.map(([key, v], i) => {
+        const [year, month] = key.split('-').map(Number);
+        const title = new Date(year, month - 1, 1).toLocaleDateString('ru-RU', { month:'long', year:'numeric' });
+        const total = v.guy + v.girl;
+        const gPct = total ? (v.guy / total) * 100 : 0;
+        const fPct = total ? (v.girl / total) * 100 : 0;
+        return `<div class="monthly-month" style="animation-delay:${Math.min(i*45,300)}ms">
+          <div class="monthly-month-top"><span>${title}</span><strong>${fmtMoney(total)}</strong></div>
+          <div class="month-stacked"><span class="guy-part" style="width:${gPct}%;${animateLists?'animation:growBarX 900ms var(--ios-ease) both;':''}"></span><span class="girl-part" style="width:${fPct}%"></span></div>
+          <div class="monthly-person-lines">
+            <div class="monthly-person">${escapeHtml(state.names.guy)}<strong style="color:var(--guy)">${fmtMoney(v.guy)}</strong></div>
+            <div class="monthly-person">${escapeHtml(state.names.girl)}<strong style="color:var(--girl)">${fmtMoney(v.girl)}</strong></div>
+          </div>
+        </div>`;
+      }).join('');
+      return `<div class="monthly-card ${animateLists?'item-enter':''}">
+        <div class="monthly-head"><div><div class="monthly-head-title">Расходы по месяцам</div><div class="monthly-caption">Сколько каждый профиль фактически оплатил</div></div><span class="split-badge">12 мес.</span></div>
+        ${months.length ? monthHtml : '<div class="monthly-empty">История появится после добавления и закрытия трат. Старые архивы без детализации не учитываются.</div>'}
+      </div>`;
+    }
+
+    function buildSettlementReport(record) {
+      const expenses = Array.isArray(record.expenses) ? record.expenses : [];
+      const byCat = {};
+      let guyPaid = Number(record.guyPaid) || 0;
+      let girlPaid = Number(record.girlPaid) || 0;
+      if (!record.guyPaid && !record.girlPaid) {
+        guyPaid = expenses.filter(e => e.payer === 'guy').reduce((n,e)=>n+(Number(e.amount)||0),0);
+        girlPaid = expenses.filter(e => e.payer === 'girl').reduce((n,e)=>n+(Number(e.amount)||0),0);
+      }
+      for (const item of expenses) {
+        const cat = getCategory(item.category);
+        byCat[cat.id] = byCat[cat.id] || { name:cat.fullName, color:cat.color, amount:0 };
+        byCat[cat.id].amount += Number(item.amount) || 0;
+      }
+      const total = Number(record.total) || guyPaid + girlPaid;
+      const guyPct = total ? guyPaid / total * 100 : 50;
+      const girlPct = 100 - guyPct;
+      const categories = Object.values(byCat).sort((a,b)=>b.amount-a.amount).slice(0,7);
+      const maxCat = Math.max(1,...categories.map(c=>c.amount));
+      const diff = Number(record.diff) || 0;
+      let transfer = '<div class="report-transfer"><span class="report-transfer-arrow">✓</span><div class="report-transfer-copy">Никто никому не должен<strong>Баланс ровный</strong></div></div>';
+      if (diff > 0.5) transfer = `<div class="report-transfer owes-girl"><span class="report-transfer-arrow">←</span><div class="report-transfer-copy">${escapeHtml(record.girlName || state.names.girl)} переводит ${escapeHtml(record.guyName || state.names.guy)}<strong>${fmtMoney(diff)}</strong></div></div>`;
+      if (diff < -0.5) transfer = `<div class="report-transfer owes-guy"><span class="report-transfer-arrow">→</span><div class="report-transfer-copy">${escapeHtml(record.guyName || state.names.guy)} переводит ${escapeHtml(record.girlName || state.names.girl)}<strong>${fmtMoney(Math.abs(diff))}</strong></div></div>`;
+      return `<div class="report-card">
+        <div class="report-heading">Куда ушли деньги</div>
+        <div class="report-total-line"><span>Общие расходы</span><strong>${fmtMoney(total)}</strong></div>
+        <div class="report-stacked"><span class="guy-part" style="width:${guyPct}%"></span><span class="girl-part" style="width:${girlPct}%"></span></div>
+        <div class="report-legend"><span>● <span style="color:var(--guy)">${escapeHtml(record.guyName || state.names.guy)}</span> <strong>${fmtMoney(guyPaid)}</strong></span><span>● <span style="color:var(--girl)">${escapeHtml(record.girlName || state.names.girl)}</span> <strong>${fmtMoney(girlPaid)}</strong></span></div>
+        ${transfer}
+        ${categories.length ? `<div class="report-heading" style="margin-top:16px">Основные категории</div>${categories.map(c=>`<div class="report-cat-row"><span class="report-cat-row-label">${escapeHtml(c.name)}</span><span class="report-cat-row-track"><span style="width:${c.amount/maxCat*100}%;background:${c.color}"></span></span><strong>${fmtMoney(c.amount)}</strong></div>`).join('')}` : ''}
+      </div>`;
+    }
+
+    function renderSettledReport(record) {
+      document.getElementById('settledReportContent').innerHTML = buildSettlementReport(record);
+      openSheet('settledReportSheet');
+    }
+
     function renderStats(total, animateLists) {
       const el = document.getElementById('statsList');
       const byCat = {};
@@ -3957,7 +4334,8 @@
         `;
       };
 
-      let html = '';
+      let html = renderMonthlyReports(animateLists);
+      html += `<div class="cat-section-label">Расходы по категориям</div>`;
       if (activeCats.length > 0) {
         html += activeCats.map(c => renderRow(c, true)).join('');
       }
@@ -4420,9 +4798,7 @@
       const gs = getEffectiveGuyShare(item);
       const gRub = item.amount * (gs / 100);
       const fRub = item.amount - gRub;
-      const fullDate = new Date(item.ts).toLocaleString('ru-RU', {
-        day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
-      });
+      const fullDate = fmtDateFull(item.ts, true);
 
       document.getElementById('detailTitle').textContent = fmtMoney(item.amount);
       document.getElementById('detailSummary').innerHTML = `
@@ -4456,6 +4832,7 @@
             <span>${fmtMoney(a.total)}</span>
           </div>
           <div class="archive-sub">${escapeHtml(a.summary)}</div>
+          ${Array.isArray(a.expenses) ? buildSettlementReport(a) : '<div class="archive-sub" style="margin-top:6px;">Для этого старого счёта подробная диаграмма недоступна.</div>'}
         </div>
       `).join('');
     }
@@ -4490,6 +4867,7 @@
     });
 
     document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
+    document.getElementById('settledReportDoneBtn').addEventListener('click', closeAllSheets);
     document.getElementById('backdrop').addEventListener('click', closeAllSheets);
     document.querySelectorAll('[data-close-sheet]').forEach(btn => btn.addEventListener('click', closeAllSheets));
 
@@ -4508,7 +4886,7 @@
         document.getElementById('segIndicator').style.transform = `translateX(${nextIdx * 100}%)`;
         document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
 
-        ['columns', 'feed', 'stats'].forEach(t => {
+        ['columns', 'feed', 'stats', 'report'].forEach(t => {
           const pane = document.getElementById('tab-' + t);
           pane.classList.remove('enter-right', 'enter-left');
           if (t === activeTab) {
@@ -4524,6 +4902,7 @@
         const { total } = computeTotals();
         if (activeTab === 'feed') renderFeed(true);
         if (activeTab === 'stats') renderStats(total, true);
+        if (activeTab === 'report') renderReportCalendar(true);
       });
     });
 
@@ -4564,8 +4943,45 @@
       }
     });
 
+    // Long-press an expense chip beneath the "Внести" button to delete it quickly.
+    let expenseLongPressTimer = null;
+    let expenseLongPressTarget = null;
+    let expenseLongPressTriggered = false;
+    document.addEventListener('pointerdown', e => {
+      const target = e.target.closest('[data-detail-id]');
+      if (!target || !target.classList.contains('expense-chip')) return;
+      expenseLongPressTarget = target;
+      expenseLongPressTriggered = false;
+      clearTimeout(expenseLongPressTimer);
+      expenseLongPressTimer = setTimeout(() => {
+        const id = target.dataset.detailId;
+        const item = state.expenses.find(x => x.id === id);
+        if (!item) return;
+        expenseLongPressTriggered = true;
+        target.classList.add('longpress-armed');
+        haptic(18);
+        if (confirm(`Удалить трату ${fmtMoney(item.amount)}? Это действие нельзя отменить.`)) {
+          state.expenses = state.expenses.filter(x => x.id !== id);
+          saveLocalCache();
+          render({ animateLists:false });
+          showToast('Трата удалена', 'var(--red)');
+          pushActionToCloud({ action:'delete', id });
+        }
+        target.classList.remove('longpress-armed');
+      }, 680);
+    }, { passive:true });
+    const cancelExpenseLongPress = () => {
+      clearTimeout(expenseLongPressTimer);
+      if (expenseLongPressTarget) expenseLongPressTarget.classList.remove('longpress-armed');
+      expenseLongPressTarget = null;
+    };
+    document.addEventListener('pointerup', cancelExpenseLongPress, { passive:true });
+    document.addEventListener('pointercancel', cancelExpenseLongPress, { passive:true });
+    document.addEventListener('pointermove', e => { if (expenseLongPressTarget && (Math.abs(e.movementX)>12 || Math.abs(e.movementY)>12)) cancelExpenseLongPress(); }, { passive:true });
+
     // Delegated clicks
     document.addEventListener('click', e => {
+      if (expenseLongPressTriggered) { expenseLongPressTriggered = false; e.preventDefault(); e.stopPropagation(); return; }
       const catRatioBtn = e.target.closest('[data-open-cat-ratio]');
       if (catRatioBtn) {
         openRatioSheet(catRatioBtn.dataset.openCatRatio);
@@ -4811,6 +5227,14 @@
       const record = {
         closedAt: Date.now(),
         total,
+        guyPaid,
+        girlPaid,
+        guyExpected,
+        girlExpected,
+        diff,
+        guyName: gName,
+        girlName: fName,
+        expenses: state.expenses.map(e => ({ ...e })),
         summary: `${gName}: ${fmtMoney(guyPaid)} (доля ${fmtMoney(guyExpected)}) · ${fName}: ${fmtMoney(girlPaid)} (доля ${fmtMoney(girlExpected)}) · ${balanceLine}`
       };
       state.archive.unshift(record);
@@ -4820,6 +5244,8 @@
       launchConfetti(95);
       showToast('Счёт закрыт и сохранён в архив', 'var(--green)');
       pushActionToCloud({ action: 'settle', record });
+      renderSettledReport(record);
+      renderArchive();
     });
 
     // Settings actions

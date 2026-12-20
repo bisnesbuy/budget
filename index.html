@@ -4759,6 +4759,191 @@
       box-shadow: 0 10px 26px var(--green-glow), inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
     }
 
+
+    /* ============================================================
+       V4 UPGRADE:
+       1. COUPONS HOLD-TO-REORDER (FLIP) + LONGER-HOLD-TO-DELETE
+       2. SWAPPED COUPON LOCATIONS & COLORS (GUY -> PINK, GIRL -> BLUE)
+       3. UNIVERSAL ULTRA-MICRO HAPTICS + RISING LAUNCH VIBRATION
+       ============================================================ */
+    .v4-coupon-hint {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin: -4px 2px 10px;
+      line-height: 1.35;
+    }
+
+    .coupon-ticket {
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
+    }
+
+    body.v4-dragging-coupon,
+    body.v4-dragging-coupon * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    body.v4-dragging-coupon .coupon-grid,
+    body.v4-dragging-coupon .coupon-ticket {
+      touch-action: none !important;
+    }
+
+    .coupon-ticket.v4-drag-slot-placeholder {
+      opacity: 0.24 !important;
+      transform: scale(0.95) !important;
+      border-style: dashed !important;
+      box-shadow: none !important;
+      pointer-events: none;
+    }
+
+    .coupon-grid.v4-reordering .coupon-ticket:not(.v4-drag-slot-placeholder) {
+      animation: v4ReorderJiggle 0.42s ease-in-out infinite alternate !important;
+    }
+
+    .coupon-grid.v4-reordering .coupon-ticket:nth-child(2n):not(.v4-drag-slot-placeholder) {
+      animation-delay: -0.21s !important;
+    }
+
+    @keyframes v4ReorderJiggle {
+      0% { transform: rotate(-1.15deg) scale(0.985); }
+      100% { transform: rotate(1.15deg) scale(0.985); }
+    }
+
+    .v4-drag-ghost {
+      position: fixed;
+      z-index: 260;
+      pointer-events: none;
+      margin: 0 !important;
+      will-change: transform;
+      transform-origin: center center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 0 1.5px rgba(255, 255, 255, 0.28) !important;
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .v4-drag-ghost.v4-ghost-settling {
+      transition: transform 0.2s var(--spring-soft), opacity 0.2s ease !important;
+    }
+
+    .v4-drag-status-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--specular);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+      z-index: 4;
+      letter-spacing: 0.01em;
+    }
+
+    .v4-drag-status-pill.v4-warn-del {
+      background: var(--red);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+
+    .v4-hold-del-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 69, 58, 0.18);
+      overflow: hidden;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    .v4-hold-del-bar.v4-hidden-bar {
+      opacity: 0;
+    }
+
+    .v4-hold-del-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9f0a, var(--red));
+      border-radius: 999px;
+      animation: v4HoldDeleteFill 900ms linear forwards;
+    }
+
+    @keyframes v4HoldDeleteFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .coupon-ticket.v4-delete-armed {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 0 2px var(--red), 0 12px 28px rgba(255, 69, 58, 0.38) !important;
+      animation: v4DeleteShake 0.36s ease !important;
+    }
+
+    @keyframes v4DeleteShake {
+      0%, 100% { transform: translateX(0) scale(1); }
+      22% { transform: translateX(-5px) rotate(-1.8deg) scale(0.97); }
+      48% { transform: translateX(5px) rotate(1.8deg) scale(0.97); }
+      74% { transform: translateX(-3px) rotate(-1deg) scale(0.985); }
+    }
+
+    .coupon-ticket.v4-ticket-deleting {
+      pointer-events: none;
+      opacity: 0 !important;
+      transform: scale(0.76) !important;
+      transition: opacity 0.28s var(--ios-ease), transform 0.28s var(--ios-ease) !important;
+    }
+
+    .v4-del-preview-card {
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: linear-gradient(145deg, rgba(255, 69, 58, 0.18), rgba(255, 69, 58, 0.06));
+      border: 1px solid rgba(255, 69, 58, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .v4-del-confirm-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ff5b52, var(--red));
+      box-shadow: 0 8px 24px rgba(255, 69, 58, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+
+    .v4-empty-shelf-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 16px 10px 8px;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+    }
+
+    /* Hide V4 internal iOS Taptic switch offscreen without affecting layout or scroll */
+    #v4IosHapticHost {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
   </style>
 </head>
 <body>
@@ -5660,6 +5845,33 @@
     </div>
 
     <button type="button" class="submit-btn v3-green-submit ripple-host" id="v3ConfirmScheduleBtn">✓ Согласовать и назначить событие</button>
+  </div>
+
+
+  <!-- V4 Hidden iOS Safari Taptic Engine Switch Bridge -->
+  <div id="v4IosHapticHost" aria-hidden="true" data-v4-haptic-internal="1">
+    <input type="checkbox" switch id="v4IosHapticSwitch" data-v4-haptic-internal="1" tabindex="-1" />
+    <label for="v4IosHapticSwitch" id="v4IosHapticLabel" data-v4-haptic-internal="1"></label>
+  </div>
+
+  <!-- V4 Sheet: Long-Press Coupon Delete Confirmation -->
+  <div class="sheet" id="v4DeleteCouponSheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Удалить купон?</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div id="v4DeleteCouponPreview"></div>
+    <div class="action-list" style="margin-top:4px;">
+      <button type="button" class="v4-del-confirm-btn ripple-host" id="v4ConfirmDeleteCouponBtn">Удалить купон</button>
+      <button type="button" class="action-row-btn ripple-host" id="v4CancelDeleteCouponBtn" style="justify-content:center;">
+        <span>Отмена</span>
+      </button>
+    </div>
   </div>
 
   <script>
@@ -10414,6 +10626,812 @@
       // Re-apply theme & full re-render so all 3D icons & V3 coupons appear immediately!
       applyTheme(false);
       render({ animateLists: true });
+    })();
+
+
+    /* ============================================================
+       V4 ADDITIVE MODULE:
+       1. ULTRA-MICRO HAPTICS ON EVERY BUTTON + SMOOTH RISING LAUNCH VIBRATION
+       2. SWAPPED COUPONS SHELVES & COLORS (GUY -> PINK, GIRL -> BLUE)
+       3. HOLD-TO-REORDER (FLIP) + LONGER-HOLD-TO-DELETE IN COUPONS
+       ============================================================ */
+    (function initV4Upgrades() {
+      /* ----------------------------------------------------------
+         PART 1: ULTRA-MICRO HAPTIC ENGINE (ANDROID + iOS TAPTIC)
+         ---------------------------------------------------------- */
+      const hasNativeVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+      const iosHapticLabel = document.getElementById('v4IosHapticLabel');
+      const iosHapticSwitch = document.getElementById('v4IosHapticSwitch');
+      const isAppleTouch = /iP(hone|od|ad)/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      let v4LastMicroAt = 0;
+      let v4LaunchPlayed = false;
+
+      function triggerIosTaptic() {
+        if (!iosHapticLabel) return false;
+        try {
+          iosHapticLabel.click();
+          return true;
+        } catch (e) {
+          if (iosHapticSwitch) {
+            try { iosHapticSwitch.checked = !iosHapticSwitch.checked; } catch (e2) {}
+          }
+          return false;
+        }
+      }
+
+      function safeVibrate(pattern) {
+        if (hasNativeVibrate) {
+          try {
+            return Boolean(navigator.vibrate(pattern));
+          } catch (e) {
+            return false;
+          }
+        }
+        return false;
+      }
+
+      function v4FireHaptic(kind = 'micro', force = false) {
+        const now = performance.now();
+        // Prevent double-buzz when pointerdown micro-tick & legacy click haptic fire together
+        if (!force && kind === 'micro' && (now - v4LastMicroAt) < 42) return;
+        v4LastMicroAt = now;
+
+        if (hasNativeVibrate && !isAppleTouch) {
+          if (kind === 'micro') safeVibrate(3);
+          else if (kind === 'slider') safeVibrate(2);
+          else if (kind === 'pickup') safeVibrate([3, 18, 4]);
+          else if (kind === 'swap') safeVibrate(3);
+          else if (kind === 'drop') safeVibrate([2, 16, 4]);
+          else if (kind === 'confirm') safeVibrate([3, 24, 5]);
+          else if (kind === 'deleteArm') safeVibrate([5, 30, 7]);
+          else safeVibrate(3);
+          return;
+        }
+
+        // iOS Safari / iPhone PWA native Taptic Engine micro-tick via switch control
+        triggerIosTaptic();
+      }
+
+      // Smooth rising micro-vibration wave on app launch (~1.05s crescendo)
+      const LAUNCH_CRESCENDO = [
+        2, 110,
+        2, 100,
+        3, 90,
+        3, 80,
+        4, 72,
+        4, 64,
+        5, 56,
+        6, 48,
+        7, 42,
+        8, 36,
+        10, 30,
+        12
+      ];
+
+      function playLaunchCrescendo() {
+        if (v4LaunchPlayed) return true;
+        if (hasNativeVibrate && !isAppleTouch) {
+          const ok = safeVibrate(LAUNCH_CRESCENDO);
+          if (ok) v4LaunchPlayed = true;
+          return ok;
+        }
+        return false;
+      }
+
+      // Attempt smooth rising launch vibration right at startup (aligned with splash emblem merge)
+      setTimeout(() => {
+        playLaunchCrescendo();
+      }, 120);
+
+      // If browser requires a user gesture before vibration, tapping the splash triggers the smooth crescendo immediately
+      const splashEl = document.getElementById('splashScreen');
+      if (splashEl) {
+        splashEl.addEventListener('pointerdown', () => {
+          if (!v4LaunchPlayed) {
+            if (hasNativeVibrate && !isAppleTouch) {
+              playLaunchCrescendo();
+            } else {
+              // iOS Taptic subtle gesture pulse on splash touch
+              v4LaunchPlayed = true;
+              triggerIosTaptic();
+            }
+          }
+        }, { passive: true });
+      }
+
+      // Refine global haptic(ms) so ALL existing handlers across the app produce ultra-micro refined vibrations
+      // and never double-buzz with our universal button response listener.
+      haptic = function(ms = 4) {
+        const now = performance.now();
+        if (Array.isArray(ms)) {
+          v4LastMicroAt = now;
+          if (hasNativeVibrate && !isAppleTouch) safeVibrate(ms);
+          else triggerIosTaptic();
+          return;
+        }
+        const n = Number(ms) || 4;
+        // If pointerdown universal micro-tick just fired on this exact button tap, skip duplicate light call
+        if (n <= 12 && (now - v4LastMicroAt) < 95) return;
+        if (n >= 16) v4FireHaptic('confirm', true);
+        else v4FireHaptic('micro', true);
+      };
+
+      // Universal coverage for EVERY button, chip, tab, icon, close button, card, and control in the app
+      const HAPTIC_CONTROL_SELECTOR = [
+        'button',
+        '[role="button"]',
+        'select',
+        'a[href]',
+        '.icon-btn',
+        '.add-pill-btn',
+        '.ratio-pill-btn',
+        '.settle-mini-btn',
+        '.seg-btn',
+        '.avatar-btn',
+        '.expense-chip',
+        '.feed-item',
+        '.cat-btn',
+        '.cat-split-pill',
+        '.split-chip',
+        '.quick-pill',
+        '.key-btn',
+        '.submit-btn',
+        '.preset-btn',
+        '.step-btn',
+        '.mini-pill',
+        '.action-row-btn',
+        '.close-circle',
+        '.payer-pill',
+        '.coupon-role-btn',
+        '.coupon-ticket',
+        '.coupon-act-btn',
+        '.coupon-add-card',
+        '.coupon-history-toggle',
+        '.coupons-edit-toggle',
+        '.coupon-hero-price-btn',
+        '.reward-mode-btn',
+        '.v3-add-coupon-top-btn',
+        '.v3-ticket-edit-pencil',
+        '.v3-icon-pick-btn',
+        '.v3-choice-chip',
+        '.v4-del-confirm-btn',
+        '.report-month-head',
+        '.report-day'
+      ].join(',');
+
+      function handleUniversalControlHaptic(e) {
+        const raw = e.target;
+        if (!raw || typeof raw.closest !== 'function') return;
+        if (raw.closest('[data-v4-haptic-internal="1"]')) return;
+        // Do not fire synthetic switch click on text/number inputs or textareas to protect keyboard focus
+        if (raw.closest('input[type="text"], input[type="number"], textarea')) return;
+
+        const ctrl = raw.closest(HAPTIC_CONTROL_SELECTOR);
+        if (!ctrl || ctrl.disabled || ctrl.getAttribute('aria-disabled') === 'true') return;
+
+        // If mobile browser blocked pre-gesture launch crescendo and user taps within first 2.2s on splash, unlock haptics
+        if (!v4LaunchPlayed && performance.now() < 2200 && document.getElementById('splashScreen')) {
+          playLaunchCrescendo();
+          return;
+        }
+        v4FireHaptic('micro', false);
+      }
+
+      // Android/Vibration API: instant zero-latency micro-micro vibration on pointerdown
+      document.addEventListener('pointerdown', e => {
+        if (!e.isPrimary) return;
+        if (hasNativeVibrate && !isAppleTouch) {
+          handleUniversalControlHaptic(e);
+        }
+      }, { capture: true, passive: true });
+
+      // iOS Safari / iPhone PWA: capture-phase click guarantees trusted WebKit Taptic switch feedback on every button
+      document.addEventListener('click', e => {
+        if (!hasNativeVibrate || isAppleTouch) {
+          handleUniversalControlHaptic(e);
+        }
+      }, { capture: true, passive: true });
+
+      // Subtle micro-detent ticks while sliding percentage range controls & changing pickers
+      let v4LastSliderTick = 0;
+      document.addEventListener('input', e => {
+        if (!e.target || e.target.type !== 'range') return;
+        const now = performance.now();
+        if (now - v4LastSliderTick < 36) return;
+        v4LastSliderTick = now;
+        v4FireHaptic('slider', true);
+      }, { passive: true });
+
+      document.addEventListener('change', e => {
+        if (!e.target) return;
+        if (e.target.tagName === 'SELECT' || e.target.type === 'date' || e.target.type === 'time') {
+          v4FireHaptic('micro', true);
+        }
+      }, { passive: true });
+
+      // Subtle micro-tick when dismissing sheets by tapping backdrop
+      const backdropEl = document.getElementById('backdrop');
+      if (backdropEl) {
+        backdropEl.addEventListener('pointerdown', () => v4FireHaptic('micro', false), { passive: true });
+      }
+      const allCatsBackdropEl = document.getElementById('allCatsBackdrop');
+      if (allCatsBackdropEl) {
+        allCatsBackdropEl.addEventListener('pointerdown', () => v4FireHaptic('micro', false), { passive: true });
+      }
+
+      /* ----------------------------------------------------------
+         PART 2: ALLOW EMPTY CATALOG AFTER DELETING ALL COUPONS
+         ---------------------------------------------------------- */
+      const DEFAULT_COUPON_META_V4 = {
+        guy_massage: { description: 'Расслабляющий массаж спины и плеч', duration: '30 мин', badge: 'Забота' },
+        guy_dinner: { description: 'Домашний ужин или заказ любимых блюд', duration: '1 вечер', badge: 'Хит' },
+        guy_cleaning: { description: 'Полная уборка дома без лишних вопросов', duration: '1–2 часа', badge: 'Забота' },
+        girl_date: { description: 'Романтический вечер вдвоём в красивом месте', duration: '1 вечер', badge: 'Романтика' },
+        girl_massage: { description: 'Нежный расслабляющий массаж', duration: '30 мин', badge: 'Забота' },
+        girl_dinner: { description: 'Вкусный ужин по выбору', duration: '1 вечер', badge: 'Хит' },
+        girl_dishes: { description: 'Вся посуда идеально чистая', duration: '1 раз', badge: '' },
+        girl_wish: { description: 'Исполнение любого доброго желания', duration: 'Без срока', badge: 'VIP' },
+        girl_sweets: { description: 'Любимые сладости, шоколад или десерт', duration: 'Сегодня', badge: 'Сюрприз' }
+      };
+
+      ensureCouponsState = function() {
+        const def = createDefaultCouponsState();
+        if (!state.coupons || typeof state.coupons !== 'object') {
+          state.coupons = { ...def, _v4CustomCatalog: true };
+          return state.coupons;
+        }
+        if (!state.coupons.catalog || typeof state.coupons.catalog !== 'object') {
+          state.coupons.catalog = def.catalog;
+        }
+        if (!Array.isArray(state.coupons.catalog.guy)) {
+          state.coupons.catalog.guy = def.catalog.guy;
+        } else if (state.coupons.catalog.guy.length === 0 && !state.coupons._v4CustomCatalog) {
+          state.coupons.catalog.guy = def.catalog.guy;
+        }
+        if (!Array.isArray(state.coupons.catalog.girl)) {
+          state.coupons.catalog.girl = def.catalog.girl;
+        } else if (state.coupons.catalog.girl.length === 0 && !state.coupons._v4CustomCatalog) {
+          state.coupons.catalog.girl = def.catalog.girl;
+        }
+        state.coupons._v4CustomCatalog = true;
+        if (!Array.isArray(state.coupons.orders)) {
+          state.coupons.orders = [];
+        }
+        return state.coupons;
+      };
+
+      function getCouponsV4() {
+        const c = ensureCouponsState();
+        ['guy', 'girl'].forEach(owner => {
+          c.catalog[owner] = (c.catalog[owner] || []).map(item => {
+            const meta = DEFAULT_COUPON_META_V4[item.id] || {};
+            return {
+              ...item,
+              description: item.description !== undefined ? item.description : (meta.description || ''),
+              duration: item.duration !== undefined ? item.duration : (meta.duration || '1 раз'),
+              badge: item.badge !== undefined ? item.badge : (meta.badge || ''),
+              icon: item.icon || 'ticket'
+            };
+          });
+        });
+        c.orders = (c.orders || []).map(o => {
+          let st = o.status;
+          if (st === 'pending_reward' || st === 'pending_task') st = 'pending_partner';
+          if (st === 'responded') st = 'pending_buyer_confirm';
+          return {
+            ...o,
+            status: st,
+            description: o.description || '',
+            duration: o.duration || '',
+            badge: o.badge || '',
+            buyerApproved: o.buyerApproved !== undefined ? o.buyerApproved : (st === 'agreed' || st === 'completed'),
+            partnerApproved: o.partnerApproved !== undefined ? o.partnerApproved : (st === 'pending_buyer_confirm' || st === 'agreed' || st === 'completed'),
+            eventDate: o.eventDate || '',
+            eventTime: o.eventTime || '',
+            eventPlace: o.eventPlace || ''
+          };
+        });
+        return c;
+      }
+
+      /* ----------------------------------------------------------
+         PART 3: SWAP COUPON LOCATIONS & COLORS
+         Парень (role === 'guy')  -> Розовые купоны (catalog.girl, .girl)
+         Девушка (role === 'girl') -> Синие купоны парня (catalog.guy, .guy)
+         ---------------------------------------------------------- */
+      const _v3RenderCouponsTab = renderCouponsTab;
+
+      function applyV4SwappedShelf(animate = false) {
+        const root = document.getElementById('couponsView');
+        if (!root) return;
+
+        const coupons = getCouponsV4();
+        const role = couponActiveRole; // 'guy' or 'girl'
+        const shelfOwner = role === 'guy' ? 'girl' : 'guy'; // SWAPPED!
+        const gName = state.names.guy;
+        const fName = state.names.girl;
+        const shelfList = coupons.catalog[shelfOwner] || [];
+
+        // 1. Update top "+ Купон" button color & target owner to match swapped shelf
+        const topAddBtn = root.querySelector('.v3-add-coupon-top-btn');
+        if (topAddBtn) {
+          topAddBtn.classList.remove('guy', 'girl');
+          topAddBtn.classList.add(shelfOwner);
+          topAddBtn.dataset.v3CouponAdd = shelfOwner;
+        }
+
+        // 2. Replace the coupon shelf section with swapped owner's coupons & colors
+        const shelfEl = root.querySelector('section.coupon-shelf');
+        if (!shelfEl) return;
+
+        const shelfTitle = shelfOwner === 'girl'
+          ? `Розовые купоны · ${escapeHtml(fName)}`
+          : `Синие купоны · ${escapeHtml(gName)}`;
+
+        const shelfCards = shelfList.map((item, idx) => `
+          <div class="coupon-ticket ${shelfOwner} ripple-host" role="button" tabindex="0"
+               style="--stagger:${animate ? Math.min(idx * 45, 280) : 0}ms"
+               data-v3-coupon-click="${shelfOwner}:${item.id}"
+               data-v4-ticket-owner="${shelfOwner}"
+               data-v4-ticket-id="${item.id}">
+            <span class="coupon-ticket-sheen"></span>
+            <div class="coupon-ticket-top">
+              <span class="coupon-ticket-icon">${getCouponIconSvg(item.icon)}</span>
+              <span class="coupon-ticket-price">${item.price > 0 ? fmtMoney(item.price) : 'Бесплатно'}</span>
+            </div>
+            <div class="v3-ticket-meta-row">
+              ${item.badge ? `<span class="v3-ticket-tag">${escapeHtml(item.badge)}</span>` : ''}
+              ${item.duration ? `<span class="v3-ticket-dur">⏱ ${escapeHtml(item.duration)}</span>` : ''}
+            </div>
+            ${item.description ? `<div class="v3-ticket-desc">${escapeHtml(item.description)}</div>` : ''}
+            <div class="coupon-ticket-bottom">
+              <span class="coupon-ticket-name">${escapeHtml(item.title)}</span>
+              <button type="button" class="v3-ticket-edit-pencil" data-v3-coupon-edit="${shelfOwner}:${item.id}" aria-label="Редактировать купон" title="Редактировать">✎</button>
+            </div>
+          </div>
+        `).join('');
+
+        const emptyNote = shelfList.length === 0
+          ? `<div class="v4-empty-shelf-note">Купонов пока нет — нажмите «Создать купон» ниже</div>`
+          : '';
+
+        const addCardHtml = `
+          <button type="button" class="coupon-add-card ${shelfOwner} ripple-host" data-v3-coupon-add="${shelfOwner}">
+            <span style="font-size:26px;line-height:1;">+</span>
+            <span>Создать купон</span>
+          </button>
+        `;
+
+        shelfEl.innerHTML = `
+          <div class="coupon-section-head">
+            <span class="coupon-section-title ${shelfOwner}">● ${shelfTitle}</span>
+            <span style="font-size:11px;color:var(--text-tertiary);">${shelfList.length} шт.</span>
+          </div>
+          <div class="v4-coupon-hint">Удерживайте купон: перетащите для смены мест · зажмите дольше для удаления</div>
+          <div class="coupon-grid" data-v4-shelf-owner="${shelfOwner}">${shelfCards}${emptyNote}${addCardHtml}</div>
+        `;
+      }
+
+      renderCouponsTab = function(animate = false) {
+        _v3RenderCouponsTab(animate);
+        applyV4SwappedShelf(animate);
+      };
+
+      // Clarify owner label in Edit Coupon sheet so swapped placement is crystal clear
+      function updateV4EditOwnerLabel() {
+        const sw = document.getElementById('v3EditOwnerSwitch');
+        if (!sw || !sw.parentElement) return;
+        const lbl = sw.parentElement.querySelector('.field-label');
+        if (lbl) {
+          lbl.textContent = `Цвет купона (синие → у ${state.names.girl} · розовые → у ${state.names.guy})`;
+        }
+      }
+
+      const editSheetEl = document.getElementById('v3CouponEditSheet');
+      if (editSheetEl && typeof MutationObserver !== 'undefined') {
+        new MutationObserver(() => {
+          if (editSheetEl.classList.contains('open')) updateV4EditOwnerLabel();
+        }).observe(editSheetEl, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      /* ----------------------------------------------------------
+         PART 4: HOLD-TO-REORDER (FLIP) + LONGER-HOLD-TO-DELETE
+         ---------------------------------------------------------- */
+      const REORDER_HOLD_MS = 260;      // Short hold -> lifts card for smooth drag reordering
+      const DELETE_HOLD_EXTRA_MS = 900; // Continuing to hold still (~1.16s total) -> arms deletion!
+
+      let v4Drag = null;
+      let v4SuppressCouponClick = false;
+      let v4PendingDelete = null;
+
+      // Capture-phase click blocker runs BEFORE V3's bubble click listener so drag/long-press never opens Buy sheet
+      document.addEventListener('click', e => {
+        if (v4SuppressCouponClick && e.target.closest('.coupon-ticket')) {
+          v4SuppressCouponClick = false;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          e.stopPropagation();
+        }
+      }, true);
+
+      // Suppress native browser context menu on coupon tickets during long press
+      document.addEventListener('contextmenu', e => {
+        if (e.target && e.target.closest && e.target.closest('.coupon-ticket')) {
+          e.preventDefault();
+        }
+      });
+
+      // Prevent page scrolling on iOS Safari while actively dragging a coupon ticket
+      window.addEventListener('touchmove', e => {
+        if (v4Drag && v4Drag.stage === 'reorder') {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      function openV4DeleteCouponSheet(owner, id) {
+        const coupon = findCatalogCoupon(owner, id);
+        if (!coupon) return;
+        v4PendingDelete = { owner, id, title: coupon.title };
+
+        const preview = document.getElementById('v4DeleteCouponPreview');
+        if (preview) {
+          preview.innerHTML = `
+            <div class="v4-del-preview-card">
+              <div class="coupon-notif-icon ${owner}" style="width:48px;height:48px;border-radius:15px;">${getCouponIconSvg(coupon.icon)}</div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:16px;font-weight:800;color:var(--text);">${escapeHtml(coupon.title)}</div>
+                <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">
+                  ${coupon.price > 0 ? fmtMoney(coupon.price) : 'Бесплатно'}${coupon.duration ? ' · ⏱ ' + escapeHtml(coupon.duration) : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        openSheet('v4DeleteCouponSheet');
+      }
+
+      // Swipe-down support for #v4DeleteCouponSheet
+      (function bindV4DeleteSheetSwipe() {
+        const sheet = document.getElementById('v4DeleteCouponSheet');
+        if (!sheet) return;
+        const zone = sheet.querySelector('.sheet-drag-zone');
+        if (!zone) return;
+        let startY = 0, deltaY = 0, active = false;
+        zone.addEventListener('pointerdown', e => {
+          if (e.target.closest('button')) return;
+          active = true; startY = e.clientY; deltaY = 0;
+          sheet.classList.add('dragging');
+          zone.setPointerCapture(e.pointerId);
+        });
+        zone.addEventListener('pointermove', e => {
+          if (!active) return;
+          deltaY = Math.max(0, e.clientY - startY);
+          sheet.style.transform = `translateY(${deltaY}px)`;
+        });
+        const end = () => {
+          if (!active) return;
+          active = false;
+          sheet.classList.remove('dragging');
+          if (deltaY > 85) closeAllSheets();
+          else sheet.style.transform = '';
+        };
+        zone.addEventListener('pointerup', end);
+        zone.addEventListener('pointercancel', end);
+      })();
+
+      const v4ConfirmDelBtn = document.getElementById('v4ConfirmDeleteCouponBtn');
+      if (v4ConfirmDelBtn) {
+        v4ConfirmDelBtn.addEventListener('click', () => {
+          if (!v4PendingDelete) return;
+          const { owner, id, title } = v4PendingDelete;
+          v4PendingDelete = null;
+          v4FireHaptic('confirm', true);
+          closeAllSheets();
+
+          const cardNode = document.querySelector(`.coupon-ticket[data-v4-ticket-owner="${owner}"][data-v4-ticket-id="${id}"]`);
+          const finalizeDelete = () => {
+            const coupons = getCouponsV4();
+            coupons.catalog[owner] = (coupons.catalog[owner] || []).filter(c => c.id !== id);
+            coupons._v4CustomCatalog = true;
+            saveLocalCache();
+            renderCouponsTab(false);
+            showToast(`Купон «${title}» удалён`, 'var(--red)');
+          };
+
+          if (cardNode) {
+            cardNode.classList.add('v4-ticket-deleting');
+            setTimeout(finalizeDelete, 240);
+          } else {
+            finalizeDelete();
+          }
+        });
+      }
+
+      const v4CancelDelBtn = document.getElementById('v4CancelDeleteCouponBtn');
+      if (v4CancelDelBtn) {
+        v4CancelDelBtn.addEventListener('click', () => {
+          v4PendingDelete = null;
+          closeAllSheets();
+        });
+      }
+
+      function clearDragTimers(d) {
+        if (!d) return;
+        clearTimeout(d.reorderTimer);
+        clearTimeout(d.deleteTimer);
+      }
+
+      function cleanupDragGhost(d, animateBack = false) {
+        if (!d) return;
+        document.body.classList.remove('v4-dragging-coupon');
+        if (d.gridEl) d.gridEl.classList.remove('v4-reordering');
+
+        if (d.ghostEl) {
+          const ghost = d.ghostEl;
+          const ticket = d.ticketEl;
+          d.ghostEl = null;
+
+          if (animateBack && ticket && ticket.isConnected) {
+            const finalRect = ticket.getBoundingClientRect();
+            const dx = finalRect.left - d.originRect.left;
+            const dy = finalRect.top - d.originRect.top;
+            ghost.classList.add('v4-ghost-settling');
+            ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1)`;
+            setTimeout(() => {
+              ghost.remove();
+              if (ticket) ticket.classList.remove('v4-drag-slot-placeholder');
+            }, 195);
+          } else {
+            ghost.remove();
+            if (ticket) ticket.classList.remove('v4-drag-slot-placeholder');
+          }
+        } else if (d.ticketEl) {
+          d.ticketEl.classList.remove('v4-drag-slot-placeholder');
+        }
+      }
+
+      function performFlipSwap(gridEl, draggedEl, targetEl, owner, draggedId, targetId) {
+        const coupons = getCouponsV4();
+        const list = coupons.catalog[owner];
+        if (!Array.isArray(list)) return false;
+
+        const fromIdx = list.findIndex(c => c.id === draggedId);
+        const toIdx = list.findIndex(c => c.id === targetId);
+        if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return false;
+
+        // FLIP: First — capture all ticket positions before DOM change
+        const siblings = Array.from(gridEl.querySelectorAll('.coupon-ticket'));
+        const firstRects = new Map();
+        siblings.forEach(el => firstRects.set(el, el.getBoundingClientRect()));
+
+        // Update catalog data order
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(toIdx, 0, moved);
+
+        // Update DOM order cleanly
+        if (fromIdx < toIdx) {
+          targetEl.after(draggedEl);
+        } else {
+          targetEl.before(draggedEl);
+        }
+
+        // FLIP: Last, Invert & Play smooth glide on shifted cards
+        siblings.forEach(el => {
+          if (el === draggedEl) return;
+          const prev = firstRects.get(el);
+          const next = el.getBoundingClientRect();
+          const dx = prev.left - next.left;
+          const dy = prev.top - next.top;
+          if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+          el.style.transition = 'none';
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          void el.offsetWidth;
+          el.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+          el.style.transform = '';
+          setTimeout(() => {
+            if (el) el.style.transition = '';
+          }, 260);
+        });
+
+        v4FireHaptic('swap', true);
+        return true;
+      }
+
+      function activateReorderStage(d) {
+        if (!v4Drag || v4Drag !== d || !d.ticketEl.isConnected) return;
+        d.stage = 'reorder';
+        v4SuppressCouponClick = true;
+        v4FireHaptic('pickup', true);
+
+        const rect = d.ticketEl.getBoundingClientRect();
+        d.originRect = rect;
+
+        // Build lifted visual clone for 60–120fps smooth dragging
+        const ghost = d.ticketEl.cloneNode(true);
+        ghost.querySelectorAll('.tap-ripple').forEach(el => el.remove());
+        ghost.classList.remove('item-enter', 'motion-pressed', 'v4-drag-slot-placeholder');
+        ghost.classList.add('v4-drag-ghost');
+        ghost.style.left = rect.left + 'px';
+        ghost.style.top = rect.top + 'px';
+        ghost.style.width = rect.width + 'px';
+        ghost.style.height = rect.height + 'px';
+        ghost.style.animation = 'none';
+        ghost.style.transform = 'translate3d(0px, 0px, 0) scale(1.05)';
+
+        const pill = document.createElement('div');
+        pill.className = 'v4-drag-status-pill';
+        pill.textContent = '✥ Перетащите · держите для удаления';
+        ghost.appendChild(pill);
+
+        const delBar = document.createElement('div');
+        delBar.className = 'v4-hold-del-bar';
+        delBar.innerHTML = '<div class="v4-hold-del-fill"></div>';
+        ghost.appendChild(delBar);
+
+        document.body.appendChild(ghost);
+        d.ghostEl = ghost;
+        d.pillEl = pill;
+        d.delBarEl = delBar;
+
+        d.ticketEl.classList.add('v4-drag-slot-placeholder');
+        d.gridEl.classList.add('v4-reordering');
+        document.body.classList.add('v4-dragging-coupon');
+
+        // Start Stage 2 timer: if user keeps holding STILL for 900ms more -> arm delete!
+        d.deleteTimer = setTimeout(() => {
+          if (!v4Drag || v4Drag !== d || d.stage !== 'reorder' || d.hasMovedForReorder) return;
+          d.stage = 'delete';
+          v4FireHaptic('deleteArm', true);
+
+          const ticket = d.ticketEl;
+          const owner = d.owner;
+          const id = d.id;
+
+          cleanupDragGhost(d, false);
+          v4Drag = null;
+
+          if (ticket && ticket.isConnected) {
+            ticket.classList.add('v4-delete-armed');
+            setTimeout(() => ticket.classList.remove('v4-delete-armed'), 420);
+          }
+
+          openV4DeleteCouponSheet(owner, id);
+          setTimeout(() => { v4SuppressCouponClick = false; }, 120);
+        }, DELETE_HOLD_EXTRA_MS);
+      }
+
+      document.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button > 0) return;
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('[data-v3-coupon-edit]')) return; // let pencil icon open editor immediately
+
+        const ticket = target.closest('.coupon-ticket[data-v4-ticket-id]');
+        if (!ticket) return;
+        const grid = ticket.closest('.coupon-grid');
+        if (!grid) return;
+
+        // Clean up any stale drag
+        if (v4Drag) {
+          clearDragTimers(v4Drag);
+          cleanupDragGhost(v4Drag, false);
+          v4Drag = null;
+        }
+
+        const d = {
+          pointerId: e.pointerId,
+          ticketEl: ticket,
+          gridEl: grid,
+          owner: ticket.dataset.v4TicketOwner,
+          id: ticket.dataset.v4TicketId,
+          startX: e.clientX,
+          startY: e.clientY,
+          stage: 'pending',
+          hasMovedForReorder: false,
+          didReorder: false,
+          lastSwapAt: 0,
+          originRect: null,
+          ghostEl: null,
+          pillEl: null,
+          delBarEl: null,
+          reorderTimer: null,
+          deleteTimer: null
+        };
+
+        v4Drag = d;
+        d.reorderTimer = setTimeout(() => activateReorderStage(d), REORDER_HOLD_MS);
+      }, { passive: true });
+
+      document.addEventListener('pointermove', e => {
+        const d = v4Drag;
+        if (!d || e.pointerId !== d.pointerId) return;
+
+        const dx = e.clientX - d.startX;
+        const dy = e.clientY - d.startY;
+        const dist = Math.hypot(dx, dy);
+
+        // Before hold threshold: moving finger means normal vertical scroll -> cancel hold!
+        if (d.stage === 'pending') {
+          if (dist > 10) {
+            clearDragTimers(d);
+            v4Drag = null;
+          }
+          return;
+        }
+
+        if (d.stage !== 'reorder' || !d.ghostEl) return;
+
+        // Smoothly follow pointer
+        d.ghostEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.05)`;
+
+        // Once user starts moving > 12px, lock into pure Reorder mode & cancel Delete timer!
+        if (!d.hasMovedForReorder && dist > 12) {
+          d.hasMovedForReorder = true;
+          clearTimeout(d.deleteTimer);
+          if (d.delBarEl) d.delBarEl.classList.add('v4-hidden-bar');
+          if (d.pillEl) d.pillEl.textContent = '✥ Отпустите на нужном месте';
+        }
+
+        // Throttle hit-testing slightly so adjacent slots never oscillate
+        const now = performance.now();
+        if (!d.hasMovedForReorder || now - d.lastSwapAt < 130) return;
+
+        const siblings = Array.from(d.gridEl.querySelectorAll('.coupon-ticket[data-v4-ticket-id]'));
+        let hitEl = null;
+        for (const el of siblings) {
+          if (el === d.ticketEl) continue;
+          const r = el.getBoundingClientRect();
+          if (e.clientX >= r.left - 4 && e.clientX <= r.right + 4 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4) {
+            hitEl = el;
+            break;
+          }
+        }
+
+        if (hitEl) {
+          const swapped = performFlipSwap(
+            d.gridEl,
+            d.ticketEl,
+            hitEl,
+            d.owner,
+            d.id,
+            hitEl.dataset.v4TicketId
+          );
+          if (swapped) {
+            d.didReorder = true;
+            d.lastSwapAt = now;
+          }
+        }
+      }, { passive: true });
+
+      function finishCouponPointer(e) {
+        const d = v4Drag;
+        if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.pointerId)) return;
+
+        clearDragTimers(d);
+        v4Drag = null;
+
+        if (d.stage === 'reorder') {
+          cleanupDragGhost(d, true);
+          if (d.didReorder) {
+            saveLocalCache();
+            v4FireHaptic('drop', true);
+            showToast('Порядок купонов обновлён', d.owner === 'girl' ? 'var(--girl)' : 'var(--guy)');
+          }
+          setTimeout(() => { v4SuppressCouponClick = false; }, 120);
+        }
+      }
+
+      document.addEventListener('pointerup', finishCouponPointer, { passive: true });
+      document.addEventListener('pointercancel', finishCouponPointer, { passive: true });
+
+      // Apply immediately if user is currently on coupons tab or on initial boot
+      if (activeTab === 'coupons') {
+        renderCouponsTab(false);
+      }
+      updateV4EditOwnerLabel();
     })();
 
   </script>

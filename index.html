@@ -2611,6 +2611,1123 @@
     .report-empty { text-align:center; color:var(--text-secondary); padding:18px 8px; font-size:12px; line-height:1.5; }
     @media (max-width:380px) { .seg-btn {font-size:11px;padding-left:2px;padding-right:2px;} .report-day {grid-template-columns:38px minmax(0,1fr) auto;gap:6px;padding:8px 5px;} .report-day-amount{font-size:11px;} }
 
+
+    /* ============================================================
+       COMPACT "ВНЕСТИ" SHEET (NO SCROLL) + SINGLE-LINE CATEGORIES
+       ============================================================ */
+    #addSheet {
+      padding: 6px 14px calc(var(--safe-bottom) + 10px);
+      max-height: 98dvh;
+      overflow-y: auto;
+    }
+
+    #addSheet .sheet-drag-zone {
+      padding: 2px 14px 4px;
+      margin: -2px -14px 4px;
+    }
+
+    #addSheet .sheet-grabber {
+      width: 36px;
+      height: 4px;
+      margin: 0 auto 6px;
+    }
+
+    #addSheet .sheet-header {
+      margin-bottom: 2px;
+    }
+
+    #addSheet .sheet-title {
+      font-size: 16px;
+    }
+
+    #addSheet .close-circle {
+      width: 28px;
+      height: 28px;
+    }
+
+    #addSheet .payer-switch {
+      margin-bottom: 6px;
+      padding: 2px;
+    }
+
+    #addSheet .payer-slider {
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+    }
+
+    #addSheet .payer-pill {
+      padding: 5px 10px;
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    #addSheet .payer-mini-avatar {
+      width: 19px;
+      height: 19px;
+    }
+
+    #addSheet .calc-display {
+      padding: 6px 13px;
+      border-radius: 16px;
+      margin-bottom: 6px;
+    }
+
+    #addSheet .calc-expr {
+      font-size: 11px;
+      min-height: 13px;
+    }
+
+    #addSheet .calc-value {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    /* Single-line category strip (4 visible + "Ещё") */
+    #addSheet .cat-grid {
+      display: grid;
+      grid-template-rows: 1fr;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      gap: 4px;
+      overflow: visible;
+      padding: 2px 0;
+      margin: 0 0 6px;
+    }
+
+    #addSheet .cat-btn {
+      gap: 3px;
+      padding: 0 1px;
+    }
+
+    #addSheet .cat-circle {
+      width: 40px;
+      height: 40px;
+    }
+
+    #addSheet .cat-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    #addSheet .cat-name {
+      font-size: 10px;
+      max-width: 100%;
+    }
+
+    .cat-more-btn .cat-circle {
+      background: var(--bg-elevated-2);
+      border: 1.5px dashed var(--border);
+      color: var(--text-secondary);
+      animation: none !important;
+    }
+
+    .cat-more-btn .cat-circle svg {
+      animation: none !important;
+    }
+
+    .cat-more-btn:active .cat-circle {
+      transform: scale(0.86);
+      border-color: var(--guy);
+      color: var(--guy);
+    }
+
+    #addSheet .split-box {
+      padding: 6px 10px;
+      border-radius: 15px;
+      margin-bottom: 6px;
+    }
+
+    #addSheet .split-box-head {
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    #addSheet .split-chip {
+      padding: 4px 9px;
+      font-size: 11px;
+    }
+
+    #addSheet .quick-row {
+      gap: 5px;
+      padding-bottom: 0;
+      margin-bottom: 6px;
+    }
+
+    #addSheet .quick-pill {
+      padding: 4px 10px;
+      font-size: 11.5px;
+    }
+
+    #addSheet .note-input {
+      padding: 7px 11px;
+      font-size: 13.5px;
+      border-radius: 13px;
+      margin-bottom: 6px;
+    }
+
+    #addSheet .keypad {
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    #addSheet .key-btn {
+      height: 40px;
+      border-radius: 20px;
+      font-size: 19px;
+    }
+
+    #addSheet .key-btn.muted {
+      font-size: 15px;
+    }
+
+    #addSheet .submit-btn {
+      padding: 11px;
+      font-size: 15px;
+    }
+
+    @media (max-height: 700px) {
+      #addSheet { padding: 4px 12px calc(var(--safe-bottom) + 8px); }
+      #addSheet .calc-display { padding: 4px 11px; margin-bottom: 5px; }
+      #addSheet .calc-value { font-size: 24px; }
+      #addSheet .cat-circle { width: 36px; height: 36px; }
+      #addSheet .cat-circle svg { width: 16px; height: 16px; }
+      #addSheet .cat-grid { margin-bottom: 5px; }
+      #addSheet .split-box { padding: 5px 9px; margin-bottom: 5px; }
+      #addSheet .quick-row { margin-bottom: 5px; }
+      #addSheet .note-input { padding: 6px 10px; margin-bottom: 5px; font-size: 13px; }
+      #addSheet .keypad { gap: 5px; margin-bottom: 6px; }
+      #addSheet .key-btn { height: 35px; font-size: 17px; }
+      #addSheet .submit-btn { padding: 10px; font-size: 14px; }
+    }
+
+    /* All Categories Sub-Sheet Overlay (opens over #addSheet without closing it) */
+    .sub-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ios-ease);
+      z-index: 120;
+    }
+
+    .sub-sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sub-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      max-width: 500px;
+      background: var(--bg-elevated);
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      border-top: 1px solid var(--specular);
+      box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.55);
+      padding: 10px 16px calc(var(--safe-bottom) + 16px);
+      transform: translateY(108%);
+      transition: transform 0.42s var(--spring-soft);
+      z-index: 121;
+      max-height: 82dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      will-change: transform;
+    }
+
+    .sub-sheet.open {
+      transform: translateY(0);
+    }
+
+    .sub-sheet.dragging {
+      transition: none !important;
+    }
+
+    .all-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 6px;
+      padding: 6px 2px 8px;
+    }
+
+    .all-cats-grid .cat-btn {
+      animation: itemCascadeIn 0.36s var(--spring-soft) both;
+      animation-delay: calc(var(--cat-index, 0) * 16ms);
+    }
+
+    .all-cats-grid .cat-circle {
+      width: 48px;
+      height: 48px;
+    }
+
+    .all-cats-grid .cat-name {
+      font-size: 11px;
+      max-width: 78px;
+    }
+
+    /* ============================================================
+       COUPONS SHOP, NOTIFICATIONS & REWARD SYSTEM
+       ============================================================ */
+    .coupon-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background: var(--girl);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      vertical-align: middle;
+      box-shadow: 0 2px 10px var(--girl-glow);
+      animation: couponBadgePop 0.5s var(--spring) both, couponBadgePulse 2.4s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes couponBadgePop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes couponBadgePulse {
+      0%, 100% { box-shadow: 0 2px 8px var(--girl-glow); }
+      50% { box-shadow: 0 0 0 5px rgba(255, 55, 95, 0.22), 0 2px 12px var(--girl-glow); }
+    }
+
+    #tab-coupons {
+      padding: 14px;
+    }
+
+    .coupons-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .coupons-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .coupons-main-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 2px;
+    }
+
+    .coupons-edit-toggle {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.28s var(--spring), background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+    }
+
+    .coupons-edit-toggle.active {
+      background: var(--guy-soft);
+      border-color: var(--guy);
+      color: var(--guy);
+      box-shadow: 0 4px 16px var(--guy-glow);
+    }
+
+    /* Role perspective switcher ("Я сейчас: Парень | Девушка") */
+    .coupon-role-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3px;
+      margin-bottom: 14px;
+      isolation: isolate;
+    }
+
+    .coupon-role-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 13px;
+      background: var(--guy-soft);
+      border: 1px solid var(--guy);
+      box-shadow: 0 4px 16px var(--guy-glow);
+      z-index: 0;
+      transition: transform 0.44s var(--spring-soft), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .coupon-role-slider.is-girl {
+      transform: translateX(100%);
+      background: var(--girl-soft);
+      border-color: var(--girl);
+      box-shadow: 0 4px 16px var(--girl-glow);
+    }
+
+    .coupon-role-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s var(--spring);
+    }
+
+    .coupon-role-btn.active.guy { color: var(--guy); }
+    .coupon-role-btn.active.girl { color: var(--girl); }
+
+    .role-notif-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--guy);
+    }
+
+    .role-notif-pill.girl {
+      background: var(--girl);
+    }
+
+    /* Active Notifications Section */
+    .coupon-notifs-box {
+      margin-bottom: 16px;
+    }
+
+    .coupon-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 9px;
+    }
+
+    .coupon-section-title {
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .coupon-section-title.guy { color: var(--guy); }
+    .coupon-section-title.girl { color: var(--girl); }
+
+    .coupon-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px rgba(255, 159, 10, 0.7);
+      animation: dotPulse 1.3s ease-in-out infinite;
+    }
+
+    .coupon-notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .coupon-notif-card {
+      position: relative;
+      background: var(--bg-elevated-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 13px 12px;
+      overflow: hidden;
+      animation: couponNotifIn 0.52s var(--spring-soft) both;
+      animation-delay: var(--stagger, 0ms);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--specular);
+    }
+
+    @keyframes couponNotifIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .coupon-notif-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--guy);
+    }
+
+    .coupon-notif-card.is-girl-coupon::before {
+      background: var(--girl);
+    }
+
+    .coupon-notif-card.needs-action {
+      border-color: rgba(255, 159, 10, 0.45);
+      background: linear-gradient(135deg, var(--bg-elevated-2), rgba(255, 159, 10, 0.08));
+    }
+
+    .coupon-notif-card.needs-action.for-girl {
+      border-color: var(--girl-glow);
+      background: linear-gradient(135deg, var(--bg-elevated-2), rgba(255, 55, 95, 0.1));
+    }
+
+    .coupon-notif-card.needs-action.for-guy {
+      border-color: var(--guy-glow);
+      background: linear-gradient(135deg, var(--bg-elevated-2), rgba(10, 132, 255, 0.1));
+    }
+
+    .coupon-notif-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coupon-notif-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .coupon-notif-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .coupon-notif-icon.guy {
+      background: var(--guy-soft);
+      color: var(--guy);
+      border: 1px solid var(--guy-glow);
+    }
+
+    .coupon-notif-icon.girl {
+      background: var(--girl-soft);
+      color: var(--girl);
+      border: 1px solid var(--girl-glow);
+    }
+
+    .coupon-notif-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .coupon-notif-title {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .coupon-notif-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .coupon-price-chip {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .coupon-price-chip.guy {
+      background: var(--guy-soft);
+      color: var(--guy);
+    }
+
+    .coupon-price-chip.girl {
+      background: var(--girl-soft);
+      color: var(--girl);
+    }
+
+    .coupon-status-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+    }
+
+    .coupon-status-banner strong {
+      font-weight: 700;
+    }
+
+    .coupon-status-banner.waiting {
+      background: rgba(255, 159, 10, 0.12);
+      border-color: rgba(255, 159, 10, 0.28);
+      color: var(--text);
+    }
+
+    .coupon-status-banner.task {
+      background: var(--girl-soft);
+      border-color: var(--girl-glow);
+    }
+
+    .coupon-status-banner.task.for-guy {
+      background: var(--guy-soft);
+      border-color: var(--guy-glow);
+    }
+
+    .coupon-status-banner.agreed {
+      background: var(--green-soft);
+      border-color: rgba(48, 209, 88, 0.28);
+    }
+
+    .coupon-reward-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .coupon-reward-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .coupon-reward-tag.money {
+      color: var(--green);
+      border-color: rgba(48, 209, 88, 0.35);
+      background: var(--green-soft);
+    }
+
+    .coupon-notif-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .coupon-act-btn {
+      flex: 1 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.26s var(--spring), filter 0.2s ease;
+    }
+
+    .coupon-act-btn.primary-guy {
+      background: linear-gradient(180deg, #1b90ff, var(--guy));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 5px 16px var(--guy-glow);
+    }
+
+    .coupon-act-btn.primary-girl {
+      background: linear-gradient(180deg, #ff4d72, var(--girl));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 5px 16px var(--girl-glow);
+    }
+
+    .coupon-act-btn.primary-green {
+      background: linear-gradient(180deg, #34d95d, var(--green));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 5px 16px var(--green-glow);
+    }
+
+    .coupon-act-btn.icon-only {
+      flex: 0 0 auto;
+      padding: 8px 10px;
+    }
+
+    .coupon-act-btn.danger-soft {
+      flex: 0 0 auto;
+      color: var(--red);
+      background: rgba(255, 69, 58, 0.12);
+      border-color: rgba(255, 69, 58, 0.22);
+    }
+
+    /* Coupon Shop Shelves */
+    .coupon-shelf {
+      margin-bottom: 16px;
+    }
+
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .coupon-ticket {
+      position: relative;
+      border-radius: 20px;
+      padding: 13px 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 108px;
+      transition: transform 0.34s var(--spring), box-shadow 0.32s ease, border-color 0.25s ease, filter 0.22s ease;
+      animation: itemCascadeIn 0.48s var(--spring-soft) both;
+      animation-delay: var(--stagger, 0ms);
+    }
+
+    /* Subtle iOS ticket side notches */
+    .coupon-ticket::before,
+    .coupon-ticket::after {
+      content: "";
+      position: absolute;
+      top: 52%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .coupon-ticket::before { left: -7px; }
+    .coupon-ticket::after { right: -7px; }
+
+    .coupon-ticket.guy {
+      background: linear-gradient(145deg, rgba(10, 132, 255, 0.22), rgba(10, 132, 255, 0.08));
+      border: 1px solid rgba(10, 132, 255, 0.36);
+      box-shadow: 0 8px 22px rgba(10, 132, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .coupon-ticket.girl {
+      background: linear-gradient(145deg, rgba(255, 55, 95, 0.22), rgba(255, 55, 95, 0.08));
+      border: 1px solid rgba(255, 55, 95, 0.36);
+      box-shadow: 0 8px 22px rgba(255, 55, 95, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    [data-theme="light"] .coupon-ticket.guy {
+      background: linear-gradient(145deg, rgba(0, 122, 255, 0.15), rgba(0, 122, 255, 0.05));
+    }
+
+    [data-theme="light"] .coupon-ticket.girl {
+      background: linear-gradient(145deg, rgba(255, 45, 85, 0.15), rgba(255, 45, 85, 0.05));
+    }
+
+    .coupon-ticket:active {
+      transform: scale(0.93) translateY(1px);
+    }
+
+    .coupon-ticket-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s var(--ios-ease);
+      pointer-events: none;
+    }
+
+    .coupon-ticket:hover .coupon-ticket-sheen {
+      transform: translateX(120%);
+    }
+
+    .coupon-ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .coupon-ticket-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .coupon-ticket.guy .coupon-ticket-icon {
+      background: rgba(10, 132, 255, 0.22);
+      color: var(--guy);
+    }
+
+    .coupon-ticket.girl .coupon-ticket-icon {
+      background: rgba(255, 55, 95, 0.22);
+      color: var(--girl);
+    }
+
+    .coupon-ticket-icon svg {
+      width: 19px;
+      height: 19px;
+      animation: motionIconBreath 5.4s var(--motion-curve) infinite;
+    }
+
+    .coupon-ticket-price {
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .coupon-ticket.guy .coupon-ticket-price { color: var(--guy); }
+    .coupon-ticket.girl .coupon-ticket-price { color: var(--girl); }
+
+    .coupon-ticket-bottom {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .coupon-ticket-name {
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .coupon-edit-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .coupon-add-card {
+      border-radius: 20px;
+      min-height: 108px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.28s var(--spring), border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .coupon-add-card.guy:active { border-color: var(--guy); color: var(--guy); }
+    .coupon-add-card.girl:active { border-color: var(--girl); color: var(--girl); }
+
+    /* Coupon History */
+    .coupon-history-wrap {
+      margin-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .coupon-history-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .coupon-history-item {
+      background: var(--bg-elevated-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      animation: fadeSoft 0.35s var(--ios-ease) both;
+    }
+
+    .coupon-history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .coupon-history-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Coupon Modal Specifics */
+    .coupon-hero-preview {
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coupon-hero-preview.guy {
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.24), rgba(10, 132, 255, 0.08));
+      border: 1px solid var(--guy-glow);
+    }
+
+    .coupon-hero-preview.girl {
+      background: linear-gradient(135deg, rgba(255, 55, 95, 0.24), rgba(255, 55, 95, 0.08));
+      border: 1px solid var(--girl-glow);
+    }
+
+    .coupon-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .coupon-hero-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .coupon-hero-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .coupon-hero-price-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px 11px;
+      text-align: right;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .coupon-hero-price-val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .coupon-hero-price-hint {
+      font-size: 10px;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .coupon-logic-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .coupon-logic-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .coupon-logic-badge.guy {
+      background: var(--guy-soft);
+      color: var(--guy);
+    }
+
+    .coupon-logic-badge.girl {
+      background: var(--girl-soft);
+      color: var(--girl);
+    }
+
+    /* 3-way Reward Mode Switcher */
+    .reward-mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .reward-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.24s var(--spring);
+    }
+
+    .reward-mode-btn.active {
+      background: var(--bg-elevated-2);
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .coupon-money-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 14px;
+      margin-bottom: 8px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .coupon-money-input-wrap:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+    }
+
+    .coupon-money-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 800;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .coupon-money-currency {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-left: 6px;
+    }
+
+    .coupon-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .coupon-textarea:focus {
+      border-color: var(--girl);
+      box-shadow: 0 0 0 3px var(--girl-soft);
+    }
+
+    .coupon-empty-notif {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 13px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      line-height: 1.4;
+    }
+
   </style>
 </head>
 <body>
@@ -2727,7 +3844,7 @@
         <button class="seg-btn active" data-tab="columns" data-tab-index="0">Двое</button>
         <button class="seg-btn" data-tab="feed" data-tab-index="1">Лента</button>
         <button class="seg-btn" data-tab="stats" data-tab-index="2">Статьи</button>
-        <button class="seg-btn" data-tab="report" data-tab-index="3">Отчёт</button>
+        <button class="seg-btn" data-tab="coupons" data-tab-index="3" id="couponsTabBtn">Купоны<span class="coupon-tab-badge hidden" id="couponsTabBadge">0</span></button>
       </nav>
 
       <!-- Animated Tab Stage -->
@@ -2788,9 +3905,9 @@
           <div id="statsList"></div>
         </section>
 
-        <!-- Yearly calendar report -->
-        <section id="tab-report" class="card-panel tab-pane hidden">
-          <div id="reportCalendar"></div>
+        <!-- Coupons Shop & Notifications Tab -->
+        <section id="tab-coupons" class="card-panel tab-pane hidden">
+          <div id="couponsView"></div>
         </section>
       </div>
     </div>
@@ -3074,6 +4191,130 @@
     </div>
   </div>
 
+
+  <!-- All Categories Sub-Sheet Overlay (for "Ещё" inside "Внести") -->
+  <div class="sub-sheet-backdrop" id="allCatsBackdrop"></div>
+  <div class="sub-sheet" id="allCatsSheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone" id="allCatsDragZone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Все категории</div>
+        <button class="close-circle" id="closeAllCatsBtn" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div class="all-cats-grid" id="allCatsGrid"></div>
+  </div>
+
+  <!-- Buy Coupon Sheet -->
+  <div class="sheet" id="couponBuySheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="couponBuySheetTitle">Покупка купона</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="couponBuyHero"></div>
+
+    <div class="field-label">Кто покупает купон</div>
+    <div class="payer-switch" id="couponBuyerSwitch">
+      <div class="payer-slider" id="couponBuyerSlider"></div>
+      <button type="button" class="payer-pill guy active" data-coupon-buyer="guy" id="couponBuyerGuy">Парень</button>
+      <button type="button" class="payer-pill girl" data-coupon-buyer="girl" id="couponBuyerGirl">Девушка</button>
+    </div>
+
+    <div class="coupon-logic-box" id="couponBuyLogicBox"></div>
+
+    <input type="text" class="note-input" id="couponBuyerNote" placeholder="Комментарий к покупке (необязательно)" maxlength="120" autocomplete="off" />
+
+    <button class="submit-btn guy ripple-host" id="confirmCouponBuyBtn">Купить купон</button>
+  </div>
+
+  <!-- Coupon Respond / Reward Sheet (Comment & Money Choice) -->
+  <div class="sheet" id="couponRespondSheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="couponRespondTitle">Что хочу взамен</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="couponRespondSummary"></div>
+
+    <div class="field-label">Формат награды на выбор</div>
+    <div class="reward-mode-switch" id="rewardModeSwitch">
+      <button type="button" class="reward-mode-btn active" data-reward-mode="comment">Комментарий</button>
+      <button type="button" class="reward-mode-btn" data-reward-mode="money">Сумма ₽</button>
+      <button type="button" class="reward-mode-btn" data-reward-mode="both">Оба сразу</button>
+    </div>
+
+    <div id="rewardCommentBlock">
+      <label class="field-label" for="couponRewardComment">Комментарий (что хочется взамен)</label>
+      <textarea class="coupon-textarea" id="couponRewardComment" maxlength="220" placeholder="Например: роллы вечером, букет цветов, поход в кино…"></textarea>
+    </div>
+
+    <div id="rewardMoneyBlock" class="hidden">
+      <label class="field-label" for="couponRewardMoney">Сумма денег (₽)</label>
+      <div class="coupon-money-input-wrap">
+        <input type="number" inputmode="numeric" min="0" step="50" class="coupon-money-input" id="couponRewardMoney" placeholder="0" />
+        <span class="coupon-money-currency">₽</span>
+      </div>
+      <div class="quick-row" id="couponRewardMoneyPresets"></div>
+    </div>
+
+    <button class="submit-btn girl ripple-host" id="confirmCouponRespondBtn">Отправить ответ</button>
+  </div>
+
+  <!-- Edit / Add Coupon Price Sheet -->
+  <div class="sheet" id="couponEditSheet" role="dialog" aria-modal="true">
+    <div class="sheet-drag-zone">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="couponEditTitle">Настройка купона</div>
+        <button class="close-circle" data-close-sheet aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="couponEditNameInput">Название купона</label>
+      <input type="text" class="note-input" id="couponEditNameInput" maxlength="28" placeholder="Например: Массаж" style="margin-bottom:0;" />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="couponEditPriceInput">Стоимость купона (₽)</label>
+      <div class="coupon-money-input-wrap">
+        <input type="number" inputmode="numeric" min="0" step="50" class="coupon-money-input" id="couponEditPriceInput" placeholder="500" />
+        <span class="coupon-money-currency">₽</span>
+      </div>
+      <div class="quick-row">
+        <button type="button" class="quick-pill ripple-host" data-edit-price="300">300 ₽</button>
+        <button type="button" class="quick-pill ripple-host" data-edit-price="500">500 ₽</button>
+        <button type="button" class="quick-pill ripple-host" data-edit-price="800">800 ₽</button>
+        <button type="button" class="quick-pill ripple-host" data-edit-price="1000">1 000 ₽</button>
+        <button type="button" class="quick-pill ripple-host" data-edit-price="1500">1 500 ₽</button>
+        <button type="button" class="quick-pill ripple-host" data-edit-price="2000">2 000 ₽</button>
+      </div>
+    </div>
+
+    <div class="action-list">
+      <button class="submit-btn guy ripple-host" id="saveCouponEditBtn">Сохранить стоимость</button>
+      <button class="action-row-btn danger ripple-host hidden" id="deleteCouponEditBtn">
+        <span>Удалить этот купон</span>
+        <span>✕</span>
+      </button>
+    </div>
+  </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxisXXZEKwDpzFzltQ3oQeu2nV7-u5YbGaXiZwUHpVlmZJbL-ewrDPshxkFj-KiX1cjcg/exec';
     const STORAGE_KEY = 'joint_expenses_ios_cloud_v3';
@@ -3285,7 +4526,8 @@
       categorySplits: {},
       expenses: [],
       archive: [],
-      reportDayNotes: {}
+      reportDayNotes: {},
+      coupons: null
     };
 
     let state = loadState();
@@ -3568,7 +4810,8 @@
           categorySplits: (parsed.categorySplits && typeof parsed.categorySplits === 'object') ? parsed.categorySplits : {},
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses.map(normalizeExpense) : [],
           archive: Array.isArray(parsed.archive) ? parsed.archive : [],
-          reportDayNotes: (parsed.reportDayNotes && typeof parsed.reportDayNotes === 'object') ? parsed.reportDayNotes : {}
+          reportDayNotes: (parsed.reportDayNotes && typeof parsed.reportDayNotes === 'object') ? parsed.reportDayNotes : {},
+          coupons: (parsed.coupons && typeof parsed.coupons === 'object') ? parsed.coupons : null
         };
       } catch (e) {
         return structuredClone(defaultState);
@@ -3610,6 +4853,7 @@
         : state.categorySplits;
 
       const preservedDayNotes = state.reportDayNotes || {};
+      const preservedCoupons = state.coupons || null;
       state = {
         names: {
           guy: (data.names && data.names.guy) || 'Парень',
@@ -3620,7 +4864,8 @@
         categorySplits: nextCatSplits,
         expenses: Array.isArray(data.expenses) ? data.expenses.map(normalizeExpense) : [],
         archive: Array.isArray(data.archive) ? data.archive : [],
-        reportDayNotes: (data.reportDayNotes && typeof data.reportDayNotes === 'object') ? data.reportDayNotes : preservedDayNotes
+        reportDayNotes: (data.reportDayNotes && typeof data.reportDayNotes === 'object') ? data.reportDayNotes : preservedDayNotes,
+        coupons: (data.coupons && typeof data.coupons === 'object') ? data.coupons : preservedCoupons
       };
       saveLocalCache();
       lastSyncTs = Date.now();
@@ -3967,7 +5212,8 @@
       renderColumns(animateLists);
       renderFeed(animateLists);
       renderStats(total, animateLists);
-      if (activeTab === 'report') renderReportCalendar(animateLists);
+      if (typeof updateCouponsTabBadge === 'function') updateCouponsTabBadge();
+      if (activeTab === 'coupons' && typeof renderCouponsTab === 'function') renderCouponsTab(animateLists);
 
       // Clear one-shot pop marker
       if (recentlyAddedId) {
@@ -4886,7 +6132,7 @@
         document.getElementById('segIndicator').style.transform = `translateX(${nextIdx * 100}%)`;
         document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
 
-        ['columns', 'feed', 'stats', 'report'].forEach(t => {
+        ['columns', 'feed', 'stats', 'coupons'].forEach(t => {
           const pane = document.getElementById('tab-' + t);
           pane.classList.remove('enter-right', 'enter-left');
           if (t === activeTab) {
@@ -4902,7 +6148,7 @@
         const { total } = computeTotals();
         if (activeTab === 'feed') renderFeed(true);
         if (activeTab === 'stats') renderStats(total, true);
-        if (activeTab === 'report') renderReportCalendar(true);
+        if (activeTab === 'coupons' && typeof renderCouponsTab === 'function') renderCouponsTab(true);
       });
     });
 
@@ -5310,6 +6556,855 @@
     setInterval(() => {
       if (document.visibilityState === 'visible') pullFromCloud(false);
     }, 25000);
+
+
+    /* ============================================================
+       SINGLE-LINE CATEGORIES + "ЕЩЁ" SUB-SHEET OVERLAY
+       ============================================================ */
+    const COMPACT_CAT_VISIBLE_COUNT = 4;
+
+    function buildCategoryBtnHtml(cat, index) {
+      const hasRule = state.categorySplits && state.categorySplits[cat.id] !== undefined;
+      const isSel = cat.id === modalCategory;
+      return `
+        <button type="button" class="cat-btn ${isSel ? 'selected' : ''}" data-cat="${cat.id}" style="color:${isSel ? cat.color : ''}; --cat-glow:${cat.glow}; --cat-index:${index}">
+          <span class="cat-circle" style="background:${isSel ? cat.bg : 'var(--bg-elevated-2)'}; color:${cat.color}">
+            ${cat.icon}
+            ${hasRule ? '<span class="cat-custom-dot"></span>' : ''}
+          </span>
+          <span class="cat-name" style="color:${isSel ? 'var(--text)' : 'var(--text-secondary)'}">${cat.name}</span>
+        </button>
+      `;
+    }
+
+    // Override renderCategoryGrid to show 1 compact horizontal row + "Ещё" button
+    renderCategoryGrid = function() {
+      const grid = document.getElementById('catGrid');
+      if (!grid) return;
+
+      const visible = CATEGORIES.slice(0, COMPACT_CAT_VISIBLE_COUNT);
+      const selectedCat = CATEGORIES.find(c => c.id === modalCategory);
+      if (selectedCat && !visible.some(c => c.id === selectedCat.id)) {
+        visible[COMPACT_CAT_VISIBLE_COUNT - 1] = selectedCat;
+      }
+
+      const moreBtnHtml = `
+        <button type="button" class="cat-btn cat-more-btn" data-open-all-cats="1">
+          <span class="cat-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="6" height="6" rx="1.5"></rect>
+              <rect x="14" y="4" width="6" height="6" rx="1.5"></rect>
+              <rect x="4" y="14" width="6" height="6" rx="1.5"></rect>
+              <rect x="14" y="14" width="6" height="6" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="cat-name">Ещё</span>
+        </button>
+      `;
+
+      grid.innerHTML = visible.map((cat, idx) => buildCategoryBtnHtml(cat, idx)).join('') + moreBtnHtml;
+    };
+
+    function openAllCatsSheet() {
+      haptic(8);
+      const allGrid = document.getElementById('allCatsGrid');
+      if (allGrid) {
+        allGrid.innerHTML = CATEGORIES.map((cat, idx) => buildCategoryBtnHtml(cat, idx)).join('');
+      }
+      document.getElementById('allCatsBackdrop').classList.add('open');
+      const sheet = document.getElementById('allCatsSheet');
+      sheet.classList.remove('dragging');
+      sheet.style.transform = '';
+      requestAnimationFrame(() => sheet.classList.add('open'));
+    }
+
+    function closeAllCatsSheet() {
+      document.getElementById('allCatsBackdrop').classList.remove('open');
+      const sheet = document.getElementById('allCatsSheet');
+      if (sheet) {
+        sheet.classList.remove('open', 'dragging');
+        sheet.style.transform = '';
+      }
+    }
+
+    document.getElementById('closeAllCatsBtn').addEventListener('click', closeAllCatsSheet);
+    document.getElementById('allCatsBackdrop').addEventListener('click', closeAllCatsSheet);
+
+    // Swipe-down support for #allCatsSheet
+    (function bindAllCatsSwipe() {
+      const sheet = document.getElementById('allCatsSheet');
+      const zone = document.getElementById('allCatsDragZone');
+      if (!sheet || !zone) return;
+      let startY = 0, deltaY = 0, active = false;
+      zone.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        active = true; startY = e.clientY; deltaY = 0;
+        sheet.classList.add('dragging');
+        zone.setPointerCapture(e.pointerId);
+      });
+      zone.addEventListener('pointermove', e => {
+        if (!active) return;
+        deltaY = Math.max(0, e.clientY - startY);
+        sheet.style.transform = `translateY(${deltaY}px)`;
+      });
+      const end = () => {
+        if (!active) return;
+        active = false;
+        sheet.classList.remove('dragging');
+        if (deltaY > 85) closeAllCatsSheet();
+        else sheet.style.transform = '';
+      };
+      zone.addEventListener('pointerup', end);
+      zone.addEventListener('pointercancel', end);
+    })();
+
+    // Ensure closing main sheets also closes #allCatsSheet if open
+    const _origCloseAllSheets = closeAllSheets;
+    closeAllSheets = function() {
+      closeAllCatsSheet();
+      _origCloseAllSheets();
+    };
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-open-all-cats]')) {
+        openAllCatsSheet();
+        return;
+      }
+      if (e.target.closest('#allCatsGrid [data-cat]')) {
+        setTimeout(closeAllCatsSheet, 110);
+      }
+    });
+
+    /* ============================================================
+       COUPONS SHOP, NOTIFICATIONS & REWARDS MODULE
+       ============================================================ */
+    const COUPON_ROLE_KEY = 'joint_expenses_coupon_role_v1';
+
+    const COUPON_ICONS = {
+      massage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5 0-8-3-8-7.5C4 9 8.5 5 12 3c3.5 2 8 6 8 10.5 0 4.5-3.5 7.5-8 7.5z"></path><path d="M12 17a3 3 0 0 0 3-3"></path></svg>',
+      dinner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"></path><path d="M5 16a7 7 0 0 1 14 0"></path><path d="M12 9V6"></path><path d="M10 6h4"></path><path d="M2 19h20"></path></svg>',
+      cleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path><path d="M5 16l.7 1.3L7 18l-1.3.7L5 20l-.7-1.3L3 18l1.3-.7L5 16z"></path></svg>',
+      date: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+      dishes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"></circle><circle cx="12" cy="13" r="3"></circle><circle cx="6" cy="5" r="1.5"></circle><circle cx="18" cy="5" r="1"></circle><circle cx="19.5" cy="8.5" r="1.5"></circle></svg>',
+      wish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+      sweets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path><path d="M12 4v1"></path></svg>',
+      ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>'
+    };
+
+    function createDefaultCouponsState() {
+      return {
+        catalog: {
+          guy: [
+            { id: 'guy_massage', title: 'Массаж', price: 500, icon: 'massage', builtin: true },
+            { id: 'guy_dinner', title: 'Ужин', price: 1000, icon: 'dinner', builtin: true },
+            { id: 'guy_cleaning', title: 'Уборка', price: 800, icon: 'cleaning', builtin: true }
+          ],
+          girl: [
+            { id: 'girl_date', title: 'Свидание', price: 1500, icon: 'date', builtin: true },
+            { id: 'girl_massage', title: 'Массаж', price: 500, icon: 'massage', builtin: true },
+            { id: 'girl_dinner', title: 'Ужин', price: 1000, icon: 'dinner', builtin: true },
+            { id: 'girl_dishes', title: 'Мытье посуды', price: 400, icon: 'dishes', builtin: true },
+            { id: 'girl_wish', title: 'Исполнение желания', price: 2000, icon: 'wish', builtin: true },
+            { id: 'girl_sweets', title: 'Сладости', price: 300, icon: 'sweets', builtin: true }
+          ]
+        },
+        orders: []
+      };
+    }
+
+    function ensureCouponsState() {
+      const def = createDefaultCouponsState();
+      if (!state.coupons || typeof state.coupons !== 'object') {
+        state.coupons = def;
+        return state.coupons;
+      }
+      if (!state.coupons.catalog || typeof state.coupons.catalog !== 'object') {
+        state.coupons.catalog = def.catalog;
+      }
+      if (!Array.isArray(state.coupons.catalog.guy) || state.coupons.catalog.guy.length === 0) {
+        state.coupons.catalog.guy = def.catalog.guy;
+      }
+      if (!Array.isArray(state.coupons.catalog.girl) || state.coupons.catalog.girl.length === 0) {
+        state.coupons.catalog.girl = def.catalog.girl;
+      }
+      if (!Array.isArray(state.coupons.orders)) {
+        state.coupons.orders = [];
+      }
+      return state.coupons;
+    }
+
+    let couponActiveRole = localStorage.getItem(COUPON_ROLE_KEY) === 'girl' ? 'girl' : 'guy';
+    let couponEditMode = false;
+    let couponHistoryOpen = false;
+
+    // Active sheet working variables
+    let buyingCouponOwner = 'guy';
+    let buyingCouponId = null;
+    let buyingAsRole = 'guy';
+    let respondingOrderId = null;
+    let rewardMode = 'comment'; // 'comment' | 'money' | 'both'
+    let editingCouponOwner = 'guy';
+    let editingCouponId = null;
+    let returnToBuyAfterEdit = false;
+
+    function getCouponIconSvg(key) {
+      return COUPON_ICONS[key] || COUPON_ICONS.ticket;
+    }
+
+    function findCatalogCoupon(owner, id) {
+      const c = ensureCouponsState();
+      const list = c.catalog[owner] || [];
+      return list.find(item => item.id === id) || null;
+    }
+
+    function getPendingCouponsCountFor(role) {
+      const orders = ensureCouponsState().orders;
+      return orders.filter(o => {
+        if (o.status === 'completed') return false;
+        if (o.status === 'pending_reward' || o.status === 'pending_task') return o.recipient === role;
+        if (o.status === 'responded') return o.buyer === role;
+        return false;
+      }).length;
+    }
+
+    function updateCouponsTabBadge() {
+      const badge = document.getElementById('couponsTabBadge');
+      if (!badge) return;
+      const orders = ensureCouponsState().orders;
+      const activeTotal = orders.filter(o => o.status !== 'completed').length;
+      if (activeTotal > 0) {
+        badge.textContent = String(activeTotal);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCouponsTab(animate = false) {
+      const coupons = ensureCouponsState();
+      updateCouponsTabBadge();
+      const root = document.getElementById('couponsView');
+      if (!root) return;
+
+      const gName = state.names.guy;
+      const fName = state.names.girl;
+      const guyNotifs = getPendingCouponsCountFor('guy');
+      const girlNotifs = getPendingCouponsCountFor('girl');
+
+      const activeOrders = coupons.orders.filter(o => o.status !== 'completed').sort((a, b) => b.updatedAt - a.updatedAt);
+      const completedOrders = coupons.orders.filter(o => o.status === 'completed').sort((a, b) => (b.completedAt || b.updatedAt) - (a.completedAt || a.updatedAt));
+
+      const renderNotifCard = (order, idx) => {
+        const buyerName = order.buyer === 'guy' ? gName : fName;
+        const recipientName = order.recipient === 'guy' ? gName : fName;
+        const isForMe = (
+          ((order.status === 'pending_reward' || order.status === 'pending_task') && order.recipient === couponActiveRole) ||
+          (order.status === 'responded' && order.buyer === couponActiveRole)
+        );
+        const targetRoleClass = order.status === 'responded'
+          ? (order.buyer === 'girl' ? 'for-girl' : 'for-guy')
+          : (order.recipient === 'girl' ? 'for-girl' : 'for-guy');
+
+        let statusHtml = '';
+        let actionsHtml = '';
+
+        if (order.status === 'pending_reward') {
+          statusHtml = `
+            <div class="coupon-status-banner waiting">
+              <strong>🔔 Уведомление для ${escapeHtml(recipientName)}:</strong> нужно заполнить, что вы хотите взамен за купон «${escapeHtml(order.title)}» (комментарий или сумму денег).
+              ${order.buyerNote ? `<div style="margin-top:5px;color:var(--text-secondary);">💬 ${escapeHtml(buyerName)}: «${escapeHtml(order.buyerNote)}»</div>` : ''}
+            </div>
+          `;
+          actionsHtml = `
+            <button type="button" class="coupon-act-btn ${order.recipient === 'girl' ? 'primary-girl' : 'primary-guy'} ripple-host" data-coupon-respond="${order.id}">
+              Написать, что хочу взамен
+            </button>
+            <button type="button" class="coupon-act-btn icon-only ripple-host" data-coupon-share="${order.id}" title="Отправить уведомление">↗</button>
+            <button type="button" class="coupon-act-btn danger-soft ripple-host" data-coupon-cancel="${order.id}" title="Отменить">✕</button>
+          `;
+        } else if (order.status === 'pending_task') {
+          statusHtml = `
+            <div class="coupon-status-banner task ${order.recipient === 'guy' ? 'for-guy' : ''}">
+              <strong>⚡ Задание для ${escapeHtml(recipientName)}:</strong> ${escapeHtml(buyerName)} купил(а) купон «${escapeHtml(order.title)}» — нужно выполнить!
+              ${order.buyerNote ? `<div style="margin-top:5px;color:var(--text-secondary);">💬 Пожелание: «${escapeHtml(order.buyerNote)}»</div>` : ''}
+            </div>
+          `;
+          actionsHtml = `
+            <button type="button" class="coupon-act-btn primary-green ripple-host" data-coupon-complete="${order.id}">Выполнено ✓</button>
+            <button type="button" class="coupon-act-btn ripple-host" data-coupon-respond="${order.id}">Указать взамен</button>
+            <button type="button" class="coupon-act-btn icon-only ripple-host" data-coupon-share="${order.id}" title="Отправить уведомление">↗</button>
+            <button type="button" class="coupon-act-btn danger-soft ripple-host" data-coupon-cancel="${order.id}" title="Отменить">✕</button>
+          `;
+        } else if (order.status === 'responded') {
+          const pills = [];
+          if (order.rewardComment) {
+            pills.push(`<span class="coupon-reward-tag">💬 ${escapeHtml(order.rewardComment)}</span>`);
+          }
+          if (Number(order.rewardMoney) > 0) {
+            pills.push(`<span class="coupon-reward-tag money">💵 ${fmtMoney(order.rewardMoney)}</span>`);
+          }
+          statusHtml = `
+            <div class="coupon-status-banner agreed">
+              <strong>✨ ${escapeHtml(recipientName)} ответил(а) на купон:</strong>
+              <div class="coupon-reward-pills">${pills.join('')}</div>
+              ${order.buyerNote ? `<div style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);">Запрос от ${escapeHtml(buyerName)}: «${escapeHtml(order.buyerNote)}»</div>` : ''}
+            </div>
+          `;
+          const moneyForExpense = Number(order.rewardMoney) > 0 ? Number(order.rewardMoney) : 0;
+          actionsHtml = `
+            <button type="button" class="coupon-act-btn primary-green ripple-host" data-coupon-complete="${order.id}">Выполнено ✓</button>
+            ${moneyForExpense > 0 && !order.loggedToExpense ? `<button type="button" class="coupon-act-btn ripple-host" data-coupon-to-expense="${order.id}">+ В траты (${fmtMoney(moneyForExpense)})</button>` : ''}
+            <button type="button" class="coupon-act-btn ripple-host" data-coupon-respond="${order.id}">Изменить</button>
+            <button type="button" class="coupon-act-btn icon-only ripple-host" data-coupon-share="${order.id}" title="Отправить">↗</button>
+          `;
+        }
+
+        return `
+          <article class="coupon-notif-card ${order.couponOwner === 'girl' ? 'is-girl-coupon' : ''} ${isForMe ? 'needs-action ' + targetRoleClass : ''}" style="--stagger:${animate ? Math.min(idx * 55, 260) : 0}ms">
+            <div class="coupon-notif-top">
+              <div class="coupon-notif-left">
+                <div class="coupon-notif-icon ${order.couponOwner}">${getCouponIconSvg(order.icon)}</div>
+                <div style="min-width:0">
+                  <div class="coupon-notif-title">${escapeHtml(order.title)}</div>
+                  <div class="coupon-notif-sub">Купил(а): <strong>${escapeHtml(buyerName)}</strong> · ${fmtDateShort(order.createdAt)}</div>
+                </div>
+              </div>
+              <span class="coupon-price-chip ${order.couponOwner}">${fmtMoney(order.price)}</span>
+            </div>
+            ${statusHtml}
+            <div class="coupon-notif-actions">${actionsHtml}</div>
+          </article>
+        `;
+      };
+
+      const renderShelf = (owner, label) => {
+        const list = coupons.catalog[owner] || [];
+        const cards = list.map((item, idx) => `
+          <button type="button" class="coupon-ticket ${owner} ripple-host" style="--stagger:${animate ? Math.min(idx * 45, 280) : 0}ms" data-coupon-click="${owner}:${item.id}">
+            <span class="coupon-ticket-sheen"></span>
+            <div class="coupon-ticket-top">
+              <span class="coupon-ticket-icon">${getCouponIconSvg(item.icon)}</span>
+              <span class="coupon-ticket-price">${fmtMoney(item.price)}</span>
+            </div>
+            <div class="coupon-ticket-bottom">
+              <span class="coupon-ticket-name">${escapeHtml(item.title)}</span>
+              ${couponEditMode ? '<span class="coupon-edit-badge">✎</span>' : ''}
+            </div>
+          </button>
+        `).join('');
+
+        const addCard = couponEditMode ? `
+          <button type="button" class="coupon-add-card ${owner} ripple-host" data-coupon-add="${owner}">
+            <span style="font-size:22px;line-height:1;">+</span>
+            <span>Новый купон</span>
+          </button>
+        ` : '';
+
+        return `
+          <section class="coupon-shelf">
+            <div class="coupon-section-head">
+              <span class="coupon-section-title ${owner}">● ${escapeHtml(label)}</span>
+              <span style="font-size:11px;color:var(--text-tertiary);">${list.length} шт.</span>
+            </div>
+            <div class="coupon-grid">${cards}${addCard}</div>
+          </section>
+        `;
+      };
+
+      const historyHtml = completedOrders.length > 0 ? `
+        <div class="coupon-history-wrap">
+          <button type="button" class="coupon-history-toggle" id="toggleCouponHistoryBtn">
+            <span>История выполненных (${completedOrders.length})</span>
+            <span>${couponHistoryOpen ? '▴' : '▾'}</span>
+          </button>
+          ${couponHistoryOpen ? completedOrders.slice(0, 20).map(o => {
+            const bName = o.buyer === 'guy' ? gName : fName;
+            const rName = o.recipient === 'guy' ? gName : fName;
+            const rew = [o.rewardComment ? `«${escapeHtml(o.rewardComment)}»` : '', Number(o.rewardMoney) > 0 ? fmtMoney(o.rewardMoney) : ''].filter(Boolean).join(' + ');
+            return `
+              <div class="coupon-history-item">
+                <div class="coupon-history-top">
+                  <span>✓ ${escapeHtml(o.title)}</span>
+                  <span style="color:${o.couponOwner === 'guy' ? 'var(--guy)' : 'var(--girl)'}">${fmtMoney(o.price)}</span>
+                </div>
+                <div class="coupon-history-meta">
+                  ${escapeHtml(bName)} → ${escapeHtml(rName)} · ${fmtDateShort(o.completedAt || o.updatedAt)}
+                  ${rew ? `<br>Взамен: ${rew}` : ''}
+                </div>
+              </div>
+            `;
+          }).join('') : ''}
+        </div>
+      ` : '';
+
+      root.innerHTML = `
+        <div class="coupons-header-bar">
+          <div>
+            <div class="coupons-eyebrow">Магазин желаний</div>
+            <div class="coupons-main-title">Купоны</div>
+          </div>
+          <button type="button" class="coupons-edit-toggle ripple-host ${couponEditMode ? 'active' : ''}" id="toggleCouponEditBtn">
+            <span>✎</span>
+            <span>${couponEditMode ? 'Готово' : 'Цены'}</span>
+          </button>
+        </div>
+
+        <div class="coupon-role-bar" role="group" aria-label="Активный профиль в купонах">
+          <div class="coupon-role-slider ${couponActiveRole === 'girl' ? 'is-girl' : ''}"></div>
+          <button type="button" class="coupon-role-btn guy ${couponActiveRole === 'guy' ? 'active' : ''}" data-set-coupon-role="guy">
+            ${renderPayerPillContent('guy')}
+            ${guyNotifs > 0 ? `<span class="role-notif-pill">${guyNotifs}</span>` : ''}
+          </button>
+          <button type="button" class="coupon-role-btn girl ${couponActiveRole === 'girl' ? 'active' : ''}" data-set-coupon-role="girl">
+            ${renderPayerPillContent('girl')}
+            ${girlNotifs > 0 ? `<span class="role-notif-pill girl">${girlNotifs}</span>` : ''}
+          </button>
+        </div>
+
+        <div class="coupon-notifs-box">
+          <div class="coupon-section-head">
+            <span class="coupon-section-title">
+              ${activeOrders.length > 0 ? '<span class="coupon-pulse-dot"></span>' : ''}
+              Уведомления и активные (${activeOrders.length})
+            </span>
+          </div>
+          ${activeOrders.length > 0
+            ? `<div class="coupon-notif-list">${activeOrders.map((o, i) => renderNotifCard(o, i)).join('')}</div>`
+            : `<div class="coupon-empty-notif">Активных уведомлений нет.<br>Выберите любой купон ниже, чтобы купить его и отправить уведомление.</div>`
+          }
+        </div>
+
+        ${renderShelf('guy', `Купоны · ${gName}`)}
+        ${renderShelf('girl', `Купоны · ${fName}`)}
+        ${historyHtml}
+      `;
+    }
+
+    function openCouponBuySheet(owner, couponId) {
+      const coupon = findCatalogCoupon(owner, couponId);
+      if (!coupon) return;
+      buyingCouponOwner = owner;
+      buyingCouponId = couponId;
+      buyingAsRole = couponActiveRole;
+      document.getElementById('couponBuyerNote').value = '';
+      updateCouponBuySheetUI();
+      openSheet('couponBuySheet');
+    }
+
+    function updateCouponBuySheetUI() {
+      const coupon = findCatalogCoupon(buyingCouponOwner, buyingCouponId);
+      if (!coupon) return;
+      const gName = state.names.guy;
+      const fName = state.names.girl;
+      const recipient = buyingAsRole === 'guy' ? 'girl' : 'guy';
+      const recipientName = recipient === 'guy' ? gName : fName;
+      const buyerName = buyingAsRole === 'guy' ? gName : fName;
+      const isPartnerCoupon = buyingCouponOwner !== buyingAsRole;
+
+      document.getElementById('couponBuyerGuy').innerHTML = renderPayerPillContent('guy');
+      document.getElementById('couponBuyerGirl').innerHTML = renderPayerPillContent('girl');
+      document.getElementById('couponBuyerGuy').classList.toggle('active', buyingAsRole === 'guy');
+      document.getElementById('couponBuyerGirl').classList.toggle('active', buyingAsRole === 'girl');
+      document.getElementById('couponBuyerSlider').classList.toggle('is-girl', buyingAsRole === 'girl');
+
+      document.getElementById('couponBuyHero').innerHTML = `
+        <div class="coupon-hero-preview ${buyingCouponOwner}">
+          <div class="coupon-hero-left">
+            <div class="coupon-notif-icon ${buyingCouponOwner}" style="width:46px;height:46px;border-radius:16px;">${getCouponIconSvg(coupon.icon)}</div>
+            <div style="min-width:0">
+              <div class="coupon-hero-title">${escapeHtml(coupon.title)}</div>
+              <div class="coupon-hero-sub">${buyingCouponOwner === 'guy' ? 'Мужской купон' : 'Женский купон'}</div>
+            </div>
+          </div>
+          <button type="button" class="coupon-hero-price-btn ripple-host" id="quickEditBuyingPriceBtn">
+            <span class="coupon-hero-price-val" style="color:${buyingCouponOwner === 'guy' ? 'var(--guy)' : 'var(--girl)'}">${fmtMoney(coupon.price)}</span>
+            <span class="coupon-hero-price-hint">✎ изменить</span>
+          </button>
+        </div>
+      `;
+
+      const logicBox = document.getElementById('couponBuyLogicBox');
+      if (isPartnerCoupon) {
+        logicBox.innerHTML = `
+          <span class="coupon-logic-badge ${recipient}">⚡ Задание для ${escapeHtml(recipientName)}</span>
+          <div>После покупки <strong>${escapeHtml(recipientName)}</strong> получит уведомление о том, что нужно выполнить «<strong>${escapeHtml(coupon.title)}</strong>» (и при желании сможет указать пожелание или сумму взамен).</div>
+        `;
+      } else {
+        logicBox.innerHTML = `
+          <span class="coupon-logic-badge ${buyingCouponOwner}">🔔 Запрос награды у ${escapeHtml(recipientName)}</span>
+          <div><strong>${escapeHtml(buyerName)}</strong> покупает купон «<strong>${escapeHtml(coupon.title)}</strong>». У <strong>${escapeHtml(recipientName)}</strong> сразу повиснет уведомление: можно написать, что хочется взамен (комментарий) и/или указать сумму денег на выбор.</div>
+        `;
+      }
+
+      const btn = document.getElementById('confirmCouponBuyBtn');
+      btn.className = `submit-btn ${buyingAsRole} ripple-host`;
+      btn.textContent = `Купить купон · ${fmtMoney(coupon.price)}`;
+    }
+
+    function openCouponRespondSheet(orderId) {
+      const order = ensureCouponsState().orders.find(o => o.id === orderId);
+      if (!order) return;
+      respondingOrderId = orderId;
+      const buyerName = order.buyer === 'guy' ? state.names.guy : state.names.girl;
+      const recipientName = order.recipient === 'guy' ? state.names.guy : state.names.girl;
+
+      document.getElementById('couponRespondTitle').textContent = `Ответ · ${recipientName}`;
+      document.getElementById('couponRespondSummary').innerHTML = `
+        <div class="coupon-hero-preview ${order.couponOwner}" style="padding:12px 14px;margin-bottom:12px;">
+          <div class="coupon-hero-left">
+            <div class="coupon-notif-icon ${order.couponOwner}">${getCouponIconSvg(order.icon)}</div>
+            <div style="min-width:0">
+              <div class="coupon-hero-title" style="font-size:16px;">${escapeHtml(order.title)}</div>
+              <div class="coupon-hero-sub">Купил(а) ${escapeHtml(buyerName)} · ${fmtMoney(order.price)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const hasComment = Boolean(order.rewardComment);
+      const hasMoney = Number(order.rewardMoney) > 0;
+      if (hasComment && hasMoney) rewardMode = 'both';
+      else if (hasMoney) rewardMode = 'money';
+      else rewardMode = 'comment';
+
+      document.getElementById('couponRewardComment').value = order.rewardComment || '';
+      document.getElementById('couponRewardMoney').value = hasMoney ? String(order.rewardMoney) : '';
+
+      const presets = [order.price, 300, 500, 1000, 2000].filter((v, i, arr) => v > 0 && arr.indexOf(v) === i);
+      document.getElementById('couponRewardMoneyPresets').innerHTML = presets.map((val, i) => `
+        <button type="button" class="quick-pill ripple-host" data-reward-preset="${val}">${i === 0 && val === order.price ? `Цена (${fmtMoney(val)})` : fmtMoney(val)}</button>
+      `).join('');
+
+      const submitBtn = document.getElementById('confirmCouponRespondBtn');
+      submitBtn.className = `submit-btn ${order.recipient} ripple-host`;
+      updateRewardModeUI();
+      openSheet('couponRespondSheet');
+    }
+
+    function updateRewardModeUI() {
+      document.querySelectorAll('#rewardModeSwitch .reward-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rewardMode === rewardMode);
+      });
+      document.getElementById('rewardCommentBlock').classList.toggle('hidden', rewardMode === 'money');
+      document.getElementById('rewardMoneyBlock').classList.toggle('hidden', rewardMode === 'comment');
+    }
+
+    function openCouponEditSheet(owner, couponId = null, fromBuy = false) {
+      editingCouponOwner = owner;
+      editingCouponId = couponId;
+      returnToBuyAfterEdit = fromBuy;
+
+      const existing = couponId ? findCatalogCoupon(owner, couponId) : null;
+      document.getElementById('couponEditTitle').textContent = existing ? `Настройка · ${existing.title}` : `Новый купон (${owner === 'guy' ? state.names.guy : state.names.girl})`;
+      document.getElementById('couponEditNameInput').value = existing ? existing.title : '';
+      document.getElementById('couponEditPriceInput').value = existing ? String(existing.price) : '500';
+
+      const saveBtn = document.getElementById('saveCouponEditBtn');
+      saveBtn.className = `submit-btn ${owner} ripple-host`;
+      saveBtn.textContent = existing ? 'Сохранить изменения' : 'Добавить купон';
+
+      const delBtn = document.getElementById('deleteCouponEditBtn');
+      delBtn.classList.toggle('hidden', !existing);
+      openSheet('couponEditSheet');
+    }
+
+    // Delegated Coupon Events
+    document.addEventListener('click', async e => {
+      const roleBtn = e.target.closest('[data-set-coupon-role]');
+      if (roleBtn) {
+        haptic(6);
+        couponActiveRole = roleBtn.dataset.setCouponRole === 'girl' ? 'girl' : 'guy';
+        localStorage.setItem(COUPON_ROLE_KEY, couponActiveRole);
+        renderCouponsTab(false);
+        return;
+      }
+
+      if (e.target.closest('#toggleCouponEditBtn')) {
+        haptic(8);
+        couponEditMode = !couponEditMode;
+        renderCouponsTab(false);
+        showToast(couponEditMode ? 'Нажмите на купон, чтобы изменить цену' : 'Режим настройки закрыт', 'var(--guy)');
+        return;
+      }
+
+      if (e.target.closest('#toggleCouponHistoryBtn')) {
+        haptic(5);
+        couponHistoryOpen = !couponHistoryOpen;
+        renderCouponsTab(false);
+        return;
+      }
+
+      const couponClick = e.target.closest('[data-coupon-click]');
+      if (couponClick) {
+        const [owner, id] = couponClick.dataset.couponClick.split(':');
+        if (couponEditMode) openCouponEditSheet(owner, id, false);
+        else openCouponBuySheet(owner, id);
+        return;
+      }
+
+      const couponAdd = e.target.closest('[data-coupon-add]');
+      if (couponAdd) {
+        openCouponEditSheet(couponAdd.dataset.couponAdd, null, false);
+        return;
+      }
+
+      if (e.target.closest('#quickEditBuyingPriceBtn')) {
+        openCouponEditSheet(buyingCouponOwner, buyingCouponId, true);
+        return;
+      }
+
+      const buyerPill = e.target.closest('[data-coupon-buyer]');
+      if (buyerPill) {
+        haptic(6);
+        buyingAsRole = buyerPill.dataset.couponBuyer === 'girl' ? 'girl' : 'guy';
+        updateCouponBuySheetUI();
+        return;
+      }
+
+      const modeBtn = e.target.closest('[data-reward-mode]');
+      if (modeBtn) {
+        haptic(6);
+        rewardMode = modeBtn.dataset.rewardMode;
+        updateRewardModeUI();
+        return;
+      }
+
+      const rewardPreset = e.target.closest('[data-reward-preset]');
+      if (rewardPreset) {
+        haptic(6);
+        document.getElementById('couponRewardMoney').value = rewardPreset.dataset.rewardPreset;
+        return;
+      }
+
+      const editPriceBtn = e.target.closest('[data-edit-price]');
+      if (editPriceBtn) {
+        haptic(6);
+        document.getElementById('couponEditPriceInput').value = editPriceBtn.dataset.editPrice;
+        return;
+      }
+
+      const respondBtn = e.target.closest('[data-coupon-respond]');
+      if (respondBtn) {
+        openCouponRespondSheet(respondBtn.dataset.couponRespond);
+        return;
+      }
+
+      const completeBtn = e.target.closest('[data-coupon-complete]');
+      if (completeBtn) {
+        const id = completeBtn.dataset.couponComplete;
+        const order = ensureCouponsState().orders.find(o => o.id === id);
+        if (!order) return;
+        haptic(16);
+        order.status = 'completed';
+        order.completedAt = Date.now();
+        order.updatedAt = Date.now();
+        saveLocalCache();
+        renderCouponsTab(false);
+        launchConfetti(60);
+        showToast(`Купон «${order.title}» выполнен!`, 'var(--green)');
+        return;
+      }
+
+      const cancelBtn = e.target.closest('[data-coupon-cancel]');
+      if (cancelBtn) {
+        const id = cancelBtn.dataset.couponCancel;
+        const order = ensureCouponsState().orders.find(o => o.id === id);
+        if (!order) return;
+        if (!confirm(`Удалить активный купон «${order.title}»?`)) return;
+        haptic(10);
+        state.coupons.orders = state.coupons.orders.filter(o => o.id !== id);
+        saveLocalCache();
+        renderCouponsTab(false);
+        showToast('Купон отменён', 'var(--red)');
+        return;
+      }
+
+      const toExpBtn = e.target.closest('[data-coupon-to-expense]');
+      if (toExpBtn) {
+        const id = toExpBtn.dataset.couponToExpense;
+        const order = ensureCouponsState().orders.find(o => o.id === id);
+        if (!order || !order.rewardMoney) return;
+        const amount = Math.round(Number(order.rewardMoney));
+        if (amount <= 0) return;
+        haptic(14);
+        const newItem = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          payer: order.buyer,
+          category: 'gifts',
+          amount,
+          note: `Купон: ${order.title}${order.rewardComment ? ' · ' + order.rewardComment.slice(0, 20) : ''}`,
+          ts: Date.now(),
+          guyShare: null
+        };
+        state.expenses.push(newItem);
+        order.loggedToExpense = true;
+        order.updatedAt = Date.now();
+        saveLocalCache();
+        render({ animateLists: false });
+        showToast(`Добавлено в траты: ${fmtMoney(amount)}`, 'var(--green)');
+        pushActionToCloud({ action: 'add', item: newItem });
+        return;
+      }
+
+      const shareBtn = e.target.closest('[data-coupon-share]');
+      if (shareBtn) {
+        const id = shareBtn.dataset.couponShare;
+        const order = ensureCouponsState().orders.find(o => o.id === id);
+        if (!order) return;
+        haptic(8);
+        const bName = order.buyer === 'guy' ? state.names.guy : state.names.girl;
+        const rName = order.recipient === 'guy' ? state.names.guy : state.names.girl;
+        let msg = `🎟 Купон «${order.title}» (${fmtMoney(order.price)})\nКупил(а): ${bName} → Для: ${rName}`;
+        if (order.status === 'pending_reward') {
+          msg += `\n🔔 ${rName}, напиши в приложении, что хочешь взамен (комментарий или сумму ₽)!`;
+        } else if (order.status === 'pending_task') {
+          msg += `\n⚡ ${rName}, новое задание по купону — нужно выполнить!`;
+        } else if (order.status === 'responded') {
+          const rew = [order.rewardComment, Number(order.rewardMoney) > 0 ? fmtMoney(order.rewardMoney) : ''].filter(Boolean).join(' + ');
+          msg += `\n✨ Ответ от ${rName}: ${rew}`;
+        }
+        try {
+          if (navigator.share) await navigator.share({ title: 'Купон', text: msg });
+          else {
+            await navigator.clipboard.writeText(msg);
+            showToast('Уведомление скопировано', 'var(--green)');
+          }
+        } catch (err) {
+          try {
+            await navigator.clipboard.writeText(msg);
+            showToast('Уведомление скопировано', 'var(--green)');
+          } catch (e2) {}
+        }
+        return;
+      }
+    });
+
+    // Confirm Coupon Purchase
+    document.getElementById('confirmCouponBuyBtn').addEventListener('click', () => {
+      const coupon = findCatalogCoupon(buyingCouponOwner, buyingCouponId);
+      if (!coupon) return;
+      haptic(16);
+
+      const buyer = buyingAsRole;
+      const recipient = buyer === 'guy' ? 'girl' : 'guy';
+      const isPartnerCoupon = buyingCouponOwner !== buyer;
+      const buyerNote = document.getElementById('couponBuyerNote').value.trim();
+
+      const order = {
+        id: 'cpn_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        couponId: coupon.id,
+        couponOwner: buyingCouponOwner,
+        title: coupon.title,
+        icon: coupon.icon || 'ticket',
+        price: Number(coupon.price) || 0,
+        buyer,
+        recipient,
+        buyerNote,
+        status: isPartnerCoupon ? 'pending_task' : 'pending_reward',
+        rewardComment: '',
+        rewardMoney: 0,
+        loggedToExpense: false,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+
+      ensureCouponsState().orders.unshift(order);
+      saveLocalCache();
+      closeAllSheets();
+      renderCouponsTab(true);
+      launchConfetti(48);
+
+      const recipientName = recipient === 'guy' ? state.names.guy : state.names.girl;
+      showToast(
+        isPartnerCoupon
+          ? `Уведомление для ${recipientName}: выполнить «${coupon.title}»`
+          : `Уведомление для ${recipientName}: ждёт выбор награды`,
+        buyingCouponOwner === 'guy' ? 'var(--guy)' : 'var(--girl)'
+      );
+    });
+
+    // Confirm Reward Response (comment and/or money)
+    document.getElementById('confirmCouponRespondBtn').addEventListener('click', () => {
+      const order = ensureCouponsState().orders.find(o => o.id === respondingOrderId);
+      if (!order) return;
+
+      const commentVal = rewardMode === 'money' ? '' : document.getElementById('couponRewardComment').value.trim();
+      const moneyVal = rewardMode === 'comment' ? 0 : Math.max(0, Math.round(Number(document.getElementById('couponRewardMoney').value) || 0));
+
+      if (!commentVal && moneyVal <= 0) {
+        showToast('Напишите комментарий или укажите сумму', 'var(--orange)');
+        return;
+      }
+
+      haptic(14);
+      order.rewardComment = commentVal;
+      order.rewardMoney = moneyVal;
+      order.status = 'responded';
+      order.updatedAt = Date.now();
+      saveLocalCache();
+      closeAllSheets();
+      renderCouponsTab(false);
+      showToast('Ответ отправлен партнёру!', 'var(--green)');
+    });
+
+    // Save Edited / New Coupon
+    document.getElementById('saveCouponEditBtn').addEventListener('click', () => {
+      const title = document.getElementById('couponEditNameInput').value.trim();
+      const price = Math.max(0, Math.round(Number(document.getElementById('couponEditPriceInput').value) || 0));
+      if (!title) {
+        showToast('Введите название купона', 'var(--orange)');
+        return;
+      }
+
+      haptic(10);
+      const list = ensureCouponsState().catalog[editingCouponOwner];
+      let savedId = editingCouponId;
+      if (editingCouponId) {
+        const existing = list.find(c => c.id === editingCouponId);
+        if (existing) {
+          existing.title = title;
+          existing.price = price;
+        }
+      } else {
+        savedId = `${editingCouponOwner}_${Date.now().toString(36)}`;
+        list.push({ id: savedId, title, price, icon: 'ticket', builtin: false });
+      }
+
+      saveLocalCache();
+      renderCouponsTab(false);
+
+      if (returnToBuyAfterEdit && savedId) {
+        returnToBuyAfterEdit = false;
+        openCouponBuySheet(editingCouponOwner, savedId);
+      } else {
+        closeAllSheets();
+      }
+      showToast(`Сохранено: ${title} · ${fmtMoney(price)}`, 'var(--green)');
+    });
+
+    // Delete Coupon from Catalog
+    document.getElementById('deleteCouponEditBtn').addEventListener('click', () => {
+      if (!editingCouponId) return;
+      const list = ensureCouponsState().catalog[editingCouponOwner];
+      const existing = list.find(c => c.id === editingCouponId);
+      if (!existing) return;
+      if (!confirm(`Удалить купон «${existing.title}» из магазина?`)) return;
+
+      haptic(12);
+      state.coupons.catalog[editingCouponOwner] = list.filter(c => c.id !== editingCouponId);
+      saveLocalCache();
+      closeAllSheets();
+      renderCouponsTab(false);
+      showToast('Купон удалён из магазина', 'var(--red)');
+    });
+
+    // Cross-tab instant sync if opened in 2 tabs of same browser
+    window.addEventListener('storage', e => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        render({ animateLists: false });
+      }
+    });
 
     // Boot Sequence with Stylish Splash Screen
     applyTheme(false);
